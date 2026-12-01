@@ -28,29 +28,27 @@ export default function CookieConsent() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-[5.5rem] z-[100] mx-auto animate-in fade-in slide-in-from-bottom-3 duration-300 sm:inset-x-0 sm:bottom-5 sm:w-[380px]"
+      className="fixed inset-x-3 bottom-[4.5rem] z-[100] mx-auto max-w-[860px] animate-in fade-in slide-in-from-bottom-3 duration-300 sm:inset-x-24 sm:bottom-4"
     >
-      <div className="rounded-2xl border border-border bg-popover/95 p-5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl">
-        <p className="text-sm font-medium text-foreground">Cookies</p>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-          We use essential cookies to run the site. &quot;Accept all&quot; allows
-          personalised ads, &quot;Essential only&quot; shows non-personalised ads. No analytics tracking cookies.{" "}
-          <Link href="/cookie-policy" className="text-foreground underline underline-offset-4">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-border bg-popover/95 px-4 py-3 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl md:flex-row md:items-center md:gap-4 md:py-2.5 md:pl-5 md:pr-2.5">
+        <p className="text-[12.5px] leading-snug text-muted-foreground md:flex-1">
+          We use essential cookies to run the site. &quot;Accept all&quot; allows personalised ads; &quot;Essential only&quot; shows non-personalised ones. No analytics tracking cookies.{" "}
+          <Link href="/cookie-policy" className="whitespace-nowrap text-foreground underline underline-offset-4">
             Cookie policy
           </Link>
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="grid flex-shrink-0 grid-cols-2 gap-2 md:flex">
           <button
             type="button"
             onClick={() => choose("essential-only")}
-            className="h-9 rounded-full border border-border text-[13px] font-medium text-foreground hover:bg-muted transition-colors"
+            className="h-8 whitespace-nowrap rounded-full border border-border px-3.5 text-[12.5px] font-medium text-foreground transition-colors hover:bg-muted"
           >
             Essential only
           </button>
           <button
             type="button"
             onClick={() => choose("accepted")}
-            className="h-9 rounded-full bg-foreground text-[13px] font-medium text-background hover:opacity-90 transition-opacity"
+            className="h-8 whitespace-nowrap rounded-full bg-foreground px-3.5 text-[12.5px] font-medium text-background transition-opacity hover:opacity-90"
           >
             Accept all
           </button>
