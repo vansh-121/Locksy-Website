@@ -805,10 +805,10 @@ export default function UninstallClient({
                                 </p>
                             )}
 
-                            <div className="mt-10 grid grid-cols-2 gap-4 border-t border-border pt-6 text-sm text-muted-foreground md:grid-cols-4">
+                            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-t border-border pt-6 text-sm text-muted-foreground">
                                 {["30-second install", "No credit card", "No account required", "100% offline"].map(
                                     (b) => (
-                                        <div key={b} className="flex items-center justify-center gap-2">
+                                        <div key={b} className="flex items-center justify-center gap-2 whitespace-nowrap">
                                             <Check className="h-4 w-4 flex-shrink-0 text-highlight" />
                                             <span>{b}</span>
                                         </div>
