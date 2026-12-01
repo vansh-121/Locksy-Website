@@ -1,5 +1,10 @@
 import { MetadataRoute } from 'next'
 import { blogPosts, NOINDEX_SLUGS } from '@/lib/blog-data'
+import { RELEASES } from '@/lib/changelog'
+import { COMPARISONS } from '@/lib/comparisons'
+
+// Bump when lib/comparisons.ts content changes.
+const COMPARE_UPDATED = '2026-11-24'
 
 const siteUrl = 'https://www.locksy.dev'
 
@@ -8,7 +13,7 @@ const siteUrl = 'https://www.locksy.dev'
 // builds — "everything changed today, every crawl" trains Google to distrust the
 // signal. Bump this when the home / security / guide / pricing / tools pages get a
 // meaningful content update. Legal pages carry their own explicit dates below.
-const LAST_UPDATED = '2026-09-15'
+const LAST_UPDATED = '2026-12-01'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     // Static pages
@@ -120,6 +125,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: new Date(LAST_UPDATED),
             changeFrequency: 'weekly',
             priority: 0.9,
+        },
+        {
+            url: `${siteUrl}/compare`,
+            lastModified: new Date(COMPARE_UPDATED),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        ...COMPARISONS.map((c) => ({
+            url: `${siteUrl}/compare/${c.slug}`,
+            lastModified: new Date(COMPARE_UPDATED),
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+        })),
+        {
+            // Last-modified follows the newest release in lib/changelog.ts.
+            url: `${siteUrl}/changelog`,
+            lastModified: new Date(RELEASES[0].date),
+            changeFrequency: 'weekly',
+            priority: 0.7,
         },
     ]
 

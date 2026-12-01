@@ -1,6 +1,7 @@
 import type React from "react"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Inter, DM_Sans, Geist_Mono } from "next/font/google"
 import "./globals.css"
+import { prePaintBrowserScript } from "@/lib/browsers"
 import {
   metadata as seoMetadata,
   jsonLdWebsite,
@@ -14,12 +15,14 @@ import ChatSupport from "@/components/chat-support"
 import WhatsAppFloat from "@/components/whatsapp-float"
 import WhatsAppDialog from "@/components/whatsapp-dialog"
 import CookieConsent from "@/components/cookie-consent"
+import AdsenseLoader from "@/components/adsense-loader"
 import SocialProofToast from "@/components/social-proof-toast"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from "@vercel/analytics/next"
 
-const geist = Geist({ subsets: ["latin"] })
-const geistMono = Geist_Mono({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" })
 
 export const metadata = seoMetadata
 
@@ -29,20 +32,28 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="overflow-x-hidden" suppressHydrationWarning>
+    <html lang="en" className="overflow-x-clip" suppressHydrationWarning>
       <head>
         {/* Prevent flash of dismissed sale banner & maintain hero spacing before React hydration */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{document.cookie='locksy_banner_dismissed=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';if(sessionStorage.getItem('locksy_banner_dismissed')==='true'||Date.now()>=1790812800000){document.documentElement.classList.add('banner-dismissed');document.write('<style id="banner-dismiss-style">#top-announcement-banner{display:none!important;}html.banner-dismissed #hero-section{padding-top:7rem!important;}@media(min-width:768px){html.banner-dismissed #hero-section{padding-top:8rem!important;}}@media(min-width:1024px){html.banner-dismissed #hero-section{padding-top:8rem!important;}}html.banner-dismissed .page-top-offset{padding-top:5.75rem!important;}@media(min-width:768px){html.banner-dismissed .page-top-offset{padding-top:7rem!important;}}</style>');}}catch(e){}`,
+            __html: `try{document.cookie='locksy_banner_dismissed=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';if(sessionStorage.getItem('locksy_banner_dismissed')==='true'||Date.now()>=1790812800000){document.documentElement.classList.add('banner-dismissed');document.write('<style id="banner-dismiss-style">#top-announcement-banner{display:none!important;}</style>');}}catch(e){}`,
           }}
         />
+        {/* Detect the browser before first paint so install buttons don't flash "Chrome" */}
+        <script dangerouslySetInnerHTML={{ __html: prePaintBrowserScript() }} />
         {/* RSS Feed Auto-Discovery */}
         <link
           rel="alternate"
           type="application/rss+xml"
           title="Locksy Blog RSS Feed"
           href="https://www.locksy.dev/feed.xml"
+        />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Locksy Changelog RSS Feed"
+          href="https://www.locksy.dev/changelog/feed.xml"
         />
         {/* LLM & AI Context Auto-Discovery */}
         <link
@@ -82,16 +93,23 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdHowToInstall) }}
         />
+        {/* AdSense site verification (works without the script being in <head>). */}
+        <meta name="google-adsense-account" content="ca-pub-8214980075451384" />
 
       </head>
-      <body className={`${geist.className} overflow-x-hidden`} suppressHydrationWarning>
+      <body
+        className={`${inter.variable} ${dmSans.variable} ${geistMono.variable} font-sans overflow-x-clip`}
+        suppressHydrationWarning
+      >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange={false}
         >
           {children}
+          {/* Google AdSense on every page; personalised only after "Accept all". */}
+          <AdsenseLoader />
           <SocialProofToast />
           <WhatsAppFloat />
           <WhatsAppDialog />
