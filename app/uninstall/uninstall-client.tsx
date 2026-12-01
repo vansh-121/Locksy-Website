@@ -268,7 +268,11 @@ export default function UninstallClient({
             {/* ══ 1. HERO — the loss, stated as a present-tense fact ═════════ */}
             <PageHero
                 eyebrow="Locksy has been removed"
-                title="Your tabs are unprotected now."
+                title={
+                    <>
+                        Your tabs are <span className="text-red-600 dark:text-red-400">unprotected</span> now.
+                    </>
+                }
                 description="Every tab you were protecting — banking, email, work — is open to anyone who picks up your device. Putting that back takes about thirty seconds."
             >
                 {/* Primary CTA. Until detection resolves it points at the browser
