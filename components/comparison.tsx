@@ -61,19 +61,19 @@ export default function Comparison() {
           {/* Device lock vs Locksy */}
           <div className="flex flex-col gap-4">
             <div className="surface flex-1 overflow-hidden">
-              <div className="grid grid-cols-2 border-b border-border text-sm">
-                <div className="px-5 py-4 text-muted-foreground">Device lock</div>
-                <div className="border-l border-border px-5 py-4 font-medium text-foreground">Locksy</div>
+              <div className="grid grid-cols-2 border-b border-border text-xs sm:text-sm">
+                <div className="px-3.5 py-3.5 text-muted-foreground sm:px-5 sm:py-4">Device lock</div>
+                <div className="border-l border-border px-3.5 py-3.5 font-medium text-foreground sm:px-5 sm:py-4">Locksy</div>
               </div>
               {DEVICE_LOCK.map((r) => (
-                <div key={r.device} className="grid grid-cols-2 border-b border-border text-sm last:border-b-0">
-                  <div className="flex gap-2.5 px-5 py-3.5 text-muted-foreground">
-                    <X className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
-                    {r.device}
+                <div key={r.device} className="grid grid-cols-2 border-b border-border text-xs sm:text-sm last:border-b-0">
+                  <div className="flex gap-2 px-3.5 py-3 text-muted-foreground sm:gap-2.5 sm:px-5 sm:py-3.5">
+                    <X className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                    <span className="min-w-0">{r.device}</span>
                   </div>
-                  <div className="flex gap-2.5 border-l border-border px-5 py-3.5 text-foreground">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
-                    {r.locksy}
+                  <div className="flex gap-2 border-l border-border px-3.5 py-3 text-foreground sm:gap-2.5 sm:px-5 sm:py-3.5">
+                    <Check className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-highlight sm:h-4 sm:w-4" aria-hidden="true" />
+                    <span className="min-w-0">{r.locksy}</span>
                   </div>
                 </div>
               ))}

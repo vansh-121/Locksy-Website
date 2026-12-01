@@ -156,7 +156,7 @@ export default function Features() {
                 { keys: ["Alt", "Shift", "8"], label: "Lock all tabs" },
                 { keys: ["Alt", "Shift", "7"], label: "Toggle stealth" },
               ].map((s) => (
-                <div key={s.label} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background px-3 py-2">
+                <div key={s.label} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2">
                   <dt className="text-xs text-muted-foreground">{s.label}</dt>
                   <dd className="flex gap-1">
                     {s.keys.map((k) => (

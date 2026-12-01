@@ -225,10 +225,10 @@ export default function BrowserPrivacyScoreClient() {
                   <div className="mt-5 rounded-xl border border-amber-500/25 bg-amber-500/10 p-4">
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       The other two make <strong className="font-medium text-foreground">outbound requests to Google</strong>:
-                      a <code className="font-mono text-[0.9em] text-foreground">HEAD</code> probe to{" "}
-                      <code className="font-mono text-[0.9em] text-foreground">pagead2.googlesyndication.com</code> to detect a content
+                      a <code className="break-all font-mono text-[0.9em] text-foreground">HEAD</code> probe to{" "}
+                      <code className="break-all font-mono text-[0.9em] text-foreground">pagead2.googlesyndication.com</code> to detect a content
                       blocker, and a STUN request to{" "}
-                      <code className="font-mono text-[0.9em] text-foreground">stun.l.google.com:19302</code> for the WebRTC leak test —{" "}
+                      <code className="break-all font-mono text-[0.9em] text-foreground">stun.l.google.com:19302</code> for the WebRTC leak test —{" "}
                       <strong className="font-medium text-foreground">which lets that server observe your public IP address</strong>.
                       That is unavoidable: a browser-based WebRTC test has to expose your address to a STUN server
                       in order to report whether it is exposed. Nothing is sent to us or stored anywhere.

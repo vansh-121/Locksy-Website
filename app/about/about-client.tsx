@@ -387,14 +387,14 @@ export default function AboutClient({ guideCount }: { guideCount: number }) {
                                     Join thousands of users who trust Locksy to keep their browser tabs safe.
                                     Free forever, no account needed.
                                 </p>
-                                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                                     {/* Points at the visitor's own store */}
-                                    <SmartInstallButton label="Add to {name}, it's free" size="lg" />
+                                    <SmartInstallButton label="Add to {name}, it's free" size="lg" className="w-full sm:w-auto" />
                                     <a
                                         href="https://github.com/vansh-121/Locksy"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="btn-secondary btn-lg"
+                                        className="btn-secondary btn-lg w-full sm:w-auto"
                                     >
                                         <Github className="h-5 w-5" />
                                         View Source

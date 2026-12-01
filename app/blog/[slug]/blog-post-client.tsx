@@ -305,7 +305,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                                         code: ({ children, className }) => {
                                             const isInline = !className
                                             return isInline ? (
-                                                <code className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
+                                                <code className="break-words rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
                                                     {children}
                                                 </code>
                                             ) : (
@@ -362,7 +362,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                                             return (
                                                 <a
                                                     href={safeHref}
-                                                    className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                                                    className="break-words text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
                                                     target={safeHref?.startsWith('http') ? '_blank' : undefined}
                                                     rel={safeHref?.startsWith('http') ? 'noopener noreferrer' : undefined}
                                                 >

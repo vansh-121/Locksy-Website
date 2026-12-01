@@ -129,7 +129,7 @@ const STEPS: Step[] = [
           </span>
         </div>
         <div className="flex justify-end px-4 py-4">
-          <div className="w-60 rounded-xl border border-border bg-card p-2 text-sm">
+          <div className="w-full max-w-[240px] rounded-xl border border-border bg-card p-2 text-sm">
             <p className="px-2 pb-2 pt-1 text-[11px] text-muted-foreground">Extensions</p>
             <div className="flex items-center justify-between rounded-lg bg-muted px-2 py-2">
               <span className="flex items-center gap-2 text-foreground">
@@ -225,7 +225,7 @@ const STEPS: Step[] = [
             },
             { icon: MousePointerClick, title: "Right-click", detail: <span className="text-xs text-muted-foreground">Lock this tab</span> },
           ].map(({ icon: Icon, title, detail }) => (
-            <div key={title} className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-background px-4 py-3.5">
+            <div key={title} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-background px-3 py-3.5 sm:px-4">
               <span className="flex items-center gap-3 text-sm text-foreground">
                 <Icon className="h-4 w-4 text-highlight" aria-hidden="true" />
                 {title}

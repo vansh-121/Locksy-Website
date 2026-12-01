@@ -102,7 +102,7 @@ export default function ChangelogPage() {
                               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                               {k.label}
                             </span>
-                            <span className="text-foreground/90">
+                            <span className="min-w-0 flex-1 text-foreground/90">
                               {c.text}
                               {c.pro && (
                                 <span className="ml-2 inline-flex rounded-full border border-border px-2 py-px align-middle text-[10px] font-medium text-muted-foreground">

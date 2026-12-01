@@ -336,7 +336,7 @@ export default function PasswordStrengthCheckerClient() {
               },
             ].map((band) => (
               <div key={band.title} className="p-6">
-                <div className="flex items-baseline justify-between gap-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="flex items-center gap-2.5 text-base font-semibold text-foreground">
                     <span className={`h-2 w-2 flex-shrink-0 rounded-full ${band.dot}`} aria-hidden="true" />
                     {band.title}

@@ -205,9 +205,9 @@ export default function SuccessClient() {
                 >
                     {/* Order Reference Pill */}
                     {checkoutId && (
-                        <div className="inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 text-xs md:text-sm">
+                        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border border-border bg-card px-4 py-2 text-xs sm:rounded-full md:text-sm">
                             <span className="text-muted-foreground">Order Reference:</span>
-                            <code className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-foreground">
+                            <code className="break-all rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-foreground">
                                 {checkoutId}
                             </code>
                             <button

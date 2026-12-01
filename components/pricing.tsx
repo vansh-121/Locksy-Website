@@ -114,10 +114,10 @@ export default function Pricing({ hideHeader = false, className = "" }: PricingP
                       onClick={() => setShowInstallMenu(false)}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${i === 0 ? "bg-highlight/10 ring-1 ring-highlight/30" : "hover:bg-muted"}`}
                     >
-                      <img src={b.icon} alt="" className="h-5 w-5 object-contain" />
-                      <span className="flex-1 text-sm text-foreground">{b.name === "your browser" ? "This browser" : b.name}</span>
-                      <span className="text-xs text-muted-foreground">{b.store}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
+                      <img src={b.icon} alt="" className="h-5 w-5 flex-shrink-0 object-contain" />
+                      <span className="min-w-0 flex-1 truncate text-sm text-foreground">{b.name === "your browser" ? "This browser" : b.name}</span>
+                      <span className="hidden text-xs text-muted-foreground sm:inline">{b.store}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
                     </a>
                   ))}
                 </div>
@@ -192,7 +192,7 @@ export default function Pricing({ hideHeader = false, className = "" }: PricingP
             {showAll ? "Show fewer features" : "Compare all features"}
             <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
           </button>
-          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-muted-foreground">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Secure checkout via Polar.sh · See our{" "}
             <a href="/refund-policy" className="underline underline-offset-4 hover:text-foreground">

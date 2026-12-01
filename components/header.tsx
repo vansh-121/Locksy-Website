@@ -290,7 +290,7 @@ export default function Header() {
               href={PRO_CHECKOUT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary h-11"
+              className="btn-primary h-11 px-3 sm:px-6"
               onClick={() => setIsMenuOpen(false)}
             >
               Get Pro
@@ -299,7 +299,7 @@ export default function Header() {
               href="https://github.com/sponsors/vansh-121"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary h-11"
+              className="btn-secondary h-11 px-3 sm:px-6"
               onClick={() => setIsMenuOpen(false)}
             >
               Sponsor
