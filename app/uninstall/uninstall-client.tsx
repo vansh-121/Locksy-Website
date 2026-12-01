@@ -291,7 +291,7 @@ export default function UninstallClient({
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
 
-                <div className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+                <div className="mt-3 flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
                     <span className="flex items-center gap-1.5">
                         <Check className="h-4 w-4 flex-shrink-0 text-highlight" />
                         Free forever
@@ -306,7 +306,7 @@ export default function UninstallClient({
                     </span>
                 </div>
 
-                <p className="w-full text-sm text-muted-foreground">
+                <p className="mt-1 w-full text-sm text-muted-foreground">
                     {browser ? "Different browser? " : "Chrome, Edge or Firefox — "}
                     <a href="#restore" className="text-foreground underline underline-offset-4">
                         pick yours here
