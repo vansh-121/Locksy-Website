@@ -264,9 +264,9 @@ export default function Hero() {
             Password protect &amp; lock your <span className="text-highlight">browser tabs</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg text-pretty">
-            Locksy locks any tab, or a whole website, behind your password or fingerprint in one click.
-            It runs entirely on your device and needs no account.
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg text-balance">
+            Lock any tab or website behind your password or fingerprint in one click.
+            Runs entirely on your device, with no account.
           </p>
 
           {/* CTAs */}
