@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { ArrowRight, Play, Star, Check } from "lucide-react"
 import { ALL_BROWSERS, PRIMARY_BROWSERS } from "@/lib/browsers"
-import { useVisitorBrowser, StoreNote } from "@/components/install-buttons"
+import { useVisitorBrowser, StoreNote, BrowserIcon, BrowserName, storeHref } from "@/components/install-buttons"
 
 declare global {
   interface Window {
@@ -225,7 +225,8 @@ export default function Hero() {
   const visitor = useVisitorBrowser()
   const browser = visitor.browser
   // Other browsers, minus any that share this visitor's store page.
-  const others = ALL_BROWSERS.filter((b) => b.id !== browser.id)
+  // Before detection every browser is listed and CSS hides the visitor's own.
+  const others = visitor.detected ? ALL_BROWSERS.filter((b) => b.id !== browser.id) : ALL_BROWSERS
 
   return (
     <section id="hero-section" className="relative overflow-hidden pt-24 pb-20 md:pt-28 md:pb-28">
@@ -272,14 +273,14 @@ export default function Hero() {
           {/* CTAs */}
           <div id="download" className="mt-9 flex scroll-mt-32 flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={browser.url}
+              href={storeHref(visitor)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary btn-glow btn-lg w-full sm:w-auto"
-              data-browser={browser.id}
+              data-browser={visitor.detected ? browser.id : undefined}
             >
-              <img src={browser.icon} alt="" className="h-5 w-5 object-contain" />
-              Add to {browser.name}, it&apos;s free
+              <BrowserIcon visitor={visitor} />
+              <span>Add to <BrowserName visitor={visitor} />, it&apos;s free</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <a href="#how-it-works" className="btn-secondary btn-lg w-full sm:w-auto">
@@ -296,6 +297,7 @@ export default function Hero() {
             {others.map((b) => (
               <a
                 key={b.id}
+                data-lb-hide={visitor.detected ? undefined : b.id}
                 href={b.url}
                 target="_blank"
                 rel="noopener noreferrer"

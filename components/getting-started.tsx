@@ -14,8 +14,8 @@ import {
   Puzzle,
   Keyboard,
 } from "lucide-react"
-import { type BrowserLink } from "@/lib/browsers"
-import { useVisitorBrowser } from "@/components/install-buttons"
+import { type VisitorBrowser } from "@/lib/browsers"
+import { useVisitorBrowser, BrowserIcon, BrowserName, BrowserStoreName, storeHref } from "@/components/install-buttons"
 import { GUIDE_PDF_PATH } from "@/lib/guide-paths"
 import ProductShot from "@/components/product-shot"
 
@@ -28,7 +28,7 @@ import ProductShot from "@/components/product-shot"
 
 // ── Small mock UI pieces ─────────────────────────────────────────────────────
 
-function Window({ children, url = "example.com" }: { children: ReactNode; url?: string }) {
+function Window({ children, url = "example.com" }: { children: ReactNode; url?: ReactNode }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-background">
       <div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
@@ -76,7 +76,7 @@ interface Step {
   title: string
   short: string
   body: ReactNode
-  visual: (browser: BrowserLink) => ReactNode
+  visual: (visitor: VisitorBrowser) => ReactNode
 }
 
 const STEPS: Step[] = [
@@ -90,16 +90,16 @@ const STEPS: Step[] = [
         Brave, Opera, Vivaldi, Arc, Comet, Yandex and other Chromium browsers install from the Chrome Web Store; Zen, LibreWolf, Floorp and Waterfox use Firefox Add-ons.
       </>
     ),
-    visual: (browser) => (
-      <Window url={new URL(browser.url).hostname}>
+    visual: (visitor) => (
+      <Window url={<BrowserStoreName visitor={visitor} host />}>
         <div className="flex flex-col items-center gap-4 px-6 py-10 text-center">
-          <img src={browser.icon} alt="" className="h-10 w-10 object-contain" />
+          <BrowserIcon visitor={visitor} className="h-10 w-10" />
           <div>
             <p className="font-display text-base font-semibold text-foreground">Locksy: Tab Locker</p>
-            <p className="mt-1 text-xs text-muted-foreground">{browser.store}</p>
+            <p className="mt-1 text-xs text-muted-foreground"><BrowserStoreName visitor={visitor} /></p>
           </div>
-          <a href={browser.url} target="_blank" rel="noopener noreferrer" className="btn-primary btn-glow h-10 px-5">
-            Add to {browser.name}
+          <a href={storeHref(visitor)} target="_blank" rel="noopener noreferrer" className="btn-primary btn-glow h-10 px-5">
+            Add to <BrowserName visitor={visitor} />
           </a>
         </div>
       </Window>
@@ -269,7 +269,7 @@ const STEPS: Step[] = [
 
 export default function GettingStarted() {
   const [active, setActive] = useState(0)
-  const { browser } = useVisitorBrowser()
+  const visitor = useVisitorBrowser()
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
 
@@ -384,7 +384,7 @@ export default function GettingStarted() {
               {step.body}
             </p>
 
-            <div className="mt-6 flex-1">{step.visual(browser)}</div>
+            <div className="mt-6 flex-1">{step.visual(visitor)}</div>
 
             <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-5">
               <button

@@ -184,6 +184,38 @@
       0 12px 40px -8px color-mix(in srgb, var(--highlight) 65%, transparent);
   }
 
+  /* Install-button placeholders shown until React detects the browser.
+     The inline script from lib/browsers.ts (prePaintBrowserScript) fills these
+     before the first paint, so the right browser shows immediately. */
+  .lb-name::before { content: var(--lb-name, "Chrome"); }
+  .lb-store::before { content: var(--lb-store, "Chrome Web Store"); }
+  .lb-host::before { content: var(--lb-host, "chromewebstore.google.com"); }
+  .lb-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    background: var(--lb-icon, url(/browsers/chrome.png)) center / contain no-repeat;
+  }
+  /* "Also on" items for the detected browser (by id) or its store are hidden. */
+  html:not([data-lb]) [data-lb-hide="chrome"],
+  html[data-lb="chrome"] [data-lb-hide="chrome"],
+  html[data-lb="edge"] [data-lb-hide="edge"],
+  html[data-lb="firefox"] [data-lb-hide="firefox"],
+  html[data-lb="brave"] [data-lb-hide="brave"],
+  html[data-lb="opera"] [data-lb-hide="opera"],
+  html[data-lb="vivaldi"] [data-lb-hide="vivaldi"],
+  html[data-lb="arc"] [data-lb-hide="arc"],
+  html[data-lb="comet"] [data-lb-hide="comet"],
+  html:not([data-lb-store]) [data-lb-hide-store="chrome"],
+  html[data-lb-store="chrome"] [data-lb-hide-store="chrome"],
+  html[data-lb-store="edge"] [data-lb-hide-store="edge"],
+  html[data-lb-store="firefox"] [data-lb-hide-store="firefox"] {
+    display: none !important;
+  }
+  /* Dot separators between the visible "Also for" text links. */
+  .lb-dots > * + *::before { content: "·"; margin-right: 0.375rem; }
+  html:not([data-lb-store]) .lb-dots > [data-lb-hide-store="edge"]::before,
+  html[data-lb-store="chrome"] .lb-dots > [data-lb-hide-store="edge"]::before { content: none; }
+
   .btn-lg {
     @apply h-14 px-8 text-base;
   }

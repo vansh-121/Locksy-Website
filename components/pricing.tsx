@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react"
 import { Check, Minus, ChevronDown, ArrowUpRight, ShieldCheck } from "lucide-react"
 import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
 import { ALL_BROWSERS } from "@/lib/browsers"
-import { useVisitorBrowser } from "@/components/install-buttons"
+import { useVisitorBrowser, BrowserIcon, BrowserName } from "@/components/install-buttons"
 import SectionHeading from "@/components/section-heading"
 
 interface PricingProps {
@@ -53,7 +53,8 @@ export default function Pricing({ hideHeader = false, className = "" }: PricingP
   const [showAll, setShowAll] = useState(false)
   const [showInstallMenu, setShowInstallMenu] = useState(false)
   const installRef = useRef<HTMLDivElement>(null)
-  const { browser } = useVisitorBrowser()
+  const visitor = useVisitorBrowser()
+  const { browser } = visitor
   // The visitor's browser first in the store menu.
   const storeList = [browser, ...ALL_BROWSERS.filter((b) => b.id !== browser.id)]
 
@@ -98,8 +99,8 @@ export default function Pricing({ hideHeader = false, className = "" }: PricingP
                 aria-expanded={showInstallMenu}
                 className="btn-secondary w-full"
               >
-                <img src={browser.icon} alt="" className="h-4 w-4 object-contain" />
-                Add to {browser.name}
+                <BrowserIcon visitor={visitor} className="h-4 w-4" />
+                <span>Add to <BrowserName visitor={visitor} /></span>
                 <ChevronDown className={`h-4 w-4 transition-transform ${showInstallMenu ? "rotate-180" : ""}`} />
               </button>
               {showInstallMenu && (

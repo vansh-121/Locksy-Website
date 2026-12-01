@@ -1,7 +1,7 @@
 'use client'
 
 import { Lock } from 'lucide-react'
-import { useVisitorBrowser, OtherStoreLinks, StoreNote } from '@/components/install-buttons'
+import { useVisitorBrowser, OtherStoreLinks, StoreNote, BrowserIcon, BrowserName, storeHref } from '@/components/install-buttons'
 import { getBrowser, type BrowserLink } from '@/lib/browsers'
 
 /**
@@ -61,14 +61,14 @@ export function MidArticleInstallCta() {
 
                 <div className="flex w-full flex-shrink-0 flex-col items-start gap-3 md:w-auto md:items-end">
                     <a
-                        href={b.url}
+                        href={storeHref(visitor)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary btn-glow h-11 w-full md:w-auto"
-                        data-browser={b.id}
+                        data-browser={visitor.detected ? b.id : undefined}
                     >
-                        <img src={b.icon} alt="" className="h-5 w-5 object-contain" />
-                        Add to {b.name}, it&apos;s free
+                        <BrowserIcon visitor={visitor} />
+                        <span>Add to <BrowserName visitor={visitor} />, it&apos;s free</span>
                     </a>
                     <OtherStoreLinks className="text-xs text-muted-foreground" />
                     <StoreNote visitor={visitor} className="max-w-xs md:text-right" />
@@ -94,14 +94,14 @@ export function TocInstallWidget() {
                     Free on-device encryption for Chrome, Edge &amp; Firefox.
                 </p>
                 <a
-                    href={b.url}
+                    href={storeHref(visitor)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary btn-glow btn-sm w-full"
-                    data-browser={b.id}
+                    data-browser={visitor.detected ? b.id : undefined}
                 >
-                    <img src={b.icon} alt="" className="h-4 w-4 object-contain" />
-                    Add to {b.name}
+                    <BrowserIcon visitor={visitor} className="h-4 w-4" />
+                    <span>Add to <BrowserName visitor={visitor} /></span>
                 </a>
                 <OtherStoreLinks className="mt-3 w-full justify-center text-[11px] text-muted-foreground" />
             </div>

@@ -7,14 +7,15 @@ import {
   detectVisitor,
   orderedStores,
   usesChromeStore,
+  PRIMARY_BROWSERS,
   type BrowserLink,
   type VisitorBrowser,
 } from "@/lib/browsers"
 
 /**
  * Detects the visitor's browser after mount. The server and the first client
- * render both use Chrome, so hydration always matches; the buttons then
- * reorder themselves. Detection runs once per page and is shared.
+ * render both use the undetected default, so hydration always matches; the
+ * buttons then switch to real markup. Detection runs once per page and is shared.
  */
 let cached: VisitorBrowser | null = null
 
@@ -25,6 +26,46 @@ export function useVisitorBrowser(): VisitorBrowser {
     setVisitor(cached)
   }, [])
   return visitor
+}
+
+/**
+ * Pre-hydration placeholders. Until detection runs, these render empty
+ * elements that CSS fills from variables set by the inline script in
+ * <head> (prePaintBrowserScript in lib/browsers.ts), so the first paint
+ * already shows the visitor's browser instead of "Chrome". Server and first
+ * client render are identical, so hydration still matches.
+ */
+export function BrowserName({ visitor, menuLabel = false }: { visitor: VisitorBrowser; menuLabel?: boolean }) {
+  if (!visitor.detected) return <span className="lb-name" />
+  const name = visitor.browser.name
+  return <>{menuLabel && name === "your browser" ? "This browser" : name}</>
+}
+
+export function BrowserIcon({ visitor, className = "h-5 w-5" }: { visitor: VisitorBrowser; className?: string }) {
+  if (!visitor.detected) return <span aria-hidden="true" className={`lb-icon ${className}`} />
+  return <img src={visitor.browser.icon} alt="" className={`${className} object-contain`} />
+}
+
+/** Store name, or its host name with `host`, with the same placeholder behaviour. */
+export function BrowserStoreName({ visitor, host = false }: { visitor: VisitorBrowser; host?: boolean }) {
+  if (!visitor.detected) return <span className={host ? "lb-host" : "lb-store"} />
+  return <>{host ? new URL(visitor.browser.url).hostname : visitor.browser.store}</>
+}
+
+/** Before detection, link to /install, which redirects to the right store. */
+export const storeHref = (visitor: VisitorBrowser) => (visitor.detected ? visitor.browser.url : "/install")
+
+/** A label template with `{name}` replaced by the browser name. */
+export function BrowserLabel({ template, visitor }: { template: string; visitor: VisitorBrowser }) {
+  if (!template.includes("{name}")) return <>{template}</>
+  const [before, after = ""] = template.split("{name}")
+  return (
+    <span>
+      {before}
+      <BrowserName visitor={visitor} />
+      {after}
+    </span>
+  )
 }
 
 /**
@@ -44,18 +85,18 @@ export function SmartInstallButton({
   className?: string
   arrow?: boolean
 }) {
-  const { browser } = useVisitorBrowser()
+  const visitor = useVisitorBrowser()
   const sizeClass = size === "lg" ? "btn-lg" : size === "sm" ? "btn-sm" : ""
   return (
     <a
-      href={browser.url}
+      href={storeHref(visitor)}
       target="_blank"
       rel="noopener noreferrer"
       className={`${variant === "primary" ? "btn-primary btn-glow" : "btn-secondary"} ${sizeClass} ${className}`}
-      data-browser={browser.id}
+      data-browser={visitor.detected ? visitor.browser.id : undefined}
     >
-      <img src={browser.icon} alt="" className="h-5 w-5 object-contain" />
-      {label.replace("{name}", browser.name)}
+      <BrowserIcon visitor={visitor} />
+      <BrowserLabel template={label} visitor={visitor} />
       {arrow && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
     </a>
   )
@@ -119,7 +160,8 @@ export default function InstallButtons({
 }: InstallButtonsProps) {
   const visitor = useVisitorBrowser()
   const stores = orderedStores(visitor.browser)
-  const [primary, ...others] = stores
+  // Before detection, list every store and let CSS hide the visitor's own.
+  const others = visitor.detected ? stores.slice(1) : PRIMARY_BROWSERS
   const sizeClass = size === "lg" ? "btn-lg" : size === "sm" ? "btn-sm" : ""
   const width = fullWidthOnMobile ? "w-full sm:w-auto" : ""
   const label = (tpl: string, b: BrowserLink) => tpl.replace("{name}", b.name)
@@ -132,14 +174,14 @@ export default function InstallButtons({
         }`}
       >
         <a
-          href={primary.url}
+          href={storeHref(visitor)}
           target="_blank"
           rel="noopener noreferrer"
           className={`btn-primary btn-glow ${sizeClass} ${width}`}
-          data-browser={primary.id}
+          data-browser={visitor.detected ? visitor.browser.id : undefined}
         >
-          <img src={primary.icon} alt="" className="h-5 w-5 object-contain" />
-          {label(primaryLabel, primary)}
+          <BrowserIcon visitor={visitor} />
+          <BrowserLabel template={primaryLabel} visitor={visitor} />
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
         {variant === "row" &&
@@ -151,6 +193,7 @@ export default function InstallButtons({
               rel="noopener noreferrer"
               className={`btn-secondary ${sizeClass} ${width}`}
               data-browser={b.id}
+              data-lb-hide-store={visitor.detected ? undefined : b.id}
             >
               <img src={b.icon} alt="" className="h-5 w-5 object-contain" />
               {label(secondaryLabel, b)}
@@ -162,6 +205,9 @@ export default function InstallButtons({
   )
 }
 
+const LINK_CLASS =
+  "text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+
 /**
  * Inline "also on" text links to the other stores, for places where one
  * primary button is enough (sidebars, blog callouts).
@@ -169,17 +215,31 @@ export default function InstallButtons({
 export function OtherStoreLinks({ className = "", label = "Also for:" }: { className?: string; label?: string }) {
   const visitor = useVisitorBrowser()
   const [, ...others] = orderedStores(visitor.browser)
+
+  if (!visitor.detected) {
+    // All three stores; CSS hides the visitor's own and fixes the separators.
+    return (
+      <span className={`inline-flex flex-wrap items-center gap-1.5 ${className}`}>
+        <span>{label}</span>
+        <span className="lb-dots inline-flex flex-wrap items-center gap-1.5">
+          {PRIMARY_BROWSERS.map((b) => (
+            <span key={b.id} data-lb-hide-store={b.id}>
+              <a href={b.url} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                {b.name}
+              </a>
+            </span>
+          ))}
+        </span>
+      </span>
+    )
+  }
+
   return (
     <span className={`inline-flex flex-wrap items-center gap-1.5 ${className}`}>
       <span>{label}</span>
       {others.map((b, i) => (
         <span key={b.id} className="inline-flex items-center gap-1.5">
-          <a
-            href={b.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-          >
+          <a href={b.url} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
             {b.name}
           </a>
           {i < others.length - 1 && <span aria-hidden="true">·</span>}

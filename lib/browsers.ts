@@ -238,6 +238,42 @@ export function detectVisitor(): VisitorBrowser {
   }
   return { ...DEFAULT_VISITOR, detected: true }
 }
+/**
+ * Inline <head> script that guesses the visitor's browser before the first
+ * paint, so install buttons don't show "Chrome" until React hydrates.
+ *
+ * It sets data-lb / data-lb-store on <html> and CSS variables (--lb-name,
+ * --lb-icon, --lb-store, --lb-host) that the placeholder markup in
+ * components/install-buttons.tsx reads through CSS (see globals.css). After
+ * hydration, detectVisitor() above takes over and React renders real markup.
+ * Keep the order of checks in sync with detectVisitor().
+ */
+export function prePaintBrowserScript(): string {
+  const data = Object.fromEntries(
+    [...ALL_BROWSERS, ...DETECT_ONLY].map((b) => [b.id, [b.name, b.icon, b.store, new URL(b.url).hostname]]),
+  )
+  const brands = KNOWN_BRANDS.map(([re, id]) => [re.source, re.flags, id])
+  return `(function(){try{
+var B=${JSON.stringify(data)},K=${JSON.stringify(brands)},n=navigator,u=n.userAgent,d=document.documentElement,id="chrome",nm=null;
+var v=parseInt((/(?:Chrome|Chromium)\\/(\\d+)/.exec(u)||[])[1],10);
+if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1)||/\\bDdg\\/|DuckDuckGo\\//.test(u)){id="chrome"}
+else if(/Firefox\\//.test(u)||/Android/.test(u)){id="firefox"}
+else if(v<${MIN_CHROMIUM}){id=/Edg\\//.test(u)?"edge":"chrome"}
+else if(/Edg\\//.test(u)){id="edge"}
+else if(/OPR\\//.test(u)){id="opera"}
+else if(/YaBrowser\\//.test(u)){id="yandex"}
+else if(/Vivaldi/.test(u)){id="vivaldi"}
+else if(n.brave){id="brave"}
+else if(getComputedStyle(d).getPropertyValue("--arc-palette-title")){id="arc"}
+else if(!isNaN(v)){id="chromium";var bs=(n.userAgentData&&n.userAgentData.brands)||[],own=null;
+for(var i=0;i<bs.length;i++){var s=String(bs[i].brand||"").trim();if(s&&!/^(Chromium|Not.?A.?Brand.*|Not\\)A;Brand)$/i.test(s)){own=s;break}}
+if(own){id=null;for(var j=0;j<K.length;j++){if(new RegExp(K[j][0],K[j][1]).test(own)){id=K[j][2];break}}if(!id){id="chromium";nm=own.replace(/["\\\\]/g,"").slice(0,40)}}}
+var b=B[id],st=d.style;d.setAttribute("data-lb",id);d.setAttribute("data-lb-store",id==="edge"||id==="firefox"?id:"chrome");
+st.setProperty("--lb-name",JSON.stringify(nm||b[0]));st.setProperty("--lb-icon","url("+b[1]+")");
+st.setProperty("--lb-store",JSON.stringify(b[2]));st.setProperty("--lb-host",JSON.stringify(b[3]));
+}catch(e){}})()`
+}
+
 /** Backwards-compatible helper: just the browser link. */
 export function detectBrowser(): BrowserLink {
   return detectVisitor().browser

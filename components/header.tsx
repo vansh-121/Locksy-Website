@@ -8,7 +8,7 @@ import { ChevronDown, Menu, X, ArrowUpRight, Wrench, BookOpen, LifeBuoy, History
 import { ThemeToggle } from "@/components/theme-toggle"
 import { PRO_CHECKOUT_URL } from "@/lib/pro"
 import { ALL_BROWSERS, LOCKSY_LOGO_URL, type BrowserLink } from "@/lib/browsers"
-import { useVisitorBrowser } from "@/components/install-buttons"
+import { useVisitorBrowser, BrowserIcon, BrowserName, storeHref } from "@/components/install-buttons"
 
 const NAV_LINKS = [
   { label: "Features", href: "/#features" },
@@ -86,7 +86,8 @@ export default function Header() {
   const resourcesRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname() ?? ""
   const isResourceActive = RESOURCE_LINKS.some((item) => isLinkActive(item.href, pathname))
-  const { browser } = useVisitorBrowser()
+  const visitor = useVisitorBrowser()
+  const { browser } = visitor
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12)
@@ -225,8 +226,8 @@ export default function Header() {
               aria-haspopup="menu"
               className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-foreground pl-3.5 pr-4 text-sm font-medium text-background hover:opacity-90 transition-opacity"
             >
-              <img src={browser.icon} alt="" className="h-4 w-4 object-contain" />
-              Add to {browser.name}
+              <BrowserIcon visitor={visitor} className="h-4 w-4" />
+              <span>Add to <BrowserName visitor={visitor} /></span>
               <ChevronDown className={`h-4 w-4 transition-transform ${showInstall ? "rotate-180" : ""}`} />
             </button>
             {showInstall && (
@@ -241,13 +242,13 @@ export default function Header() {
         <div className="flex items-center gap-1.5 min-[1180px]:hidden">
           {/* Tablets have room for the install button next to the menu */}
           <a
-            href={browser.url}
+            href={storeHref(visitor)}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-full bg-foreground pl-3 pr-4 text-sm font-medium text-background hover:opacity-90 transition-opacity sm:inline-flex"
           >
-            <img src={browser.icon} alt="" className="h-4 w-4 object-contain" />
-            Add to {browser.name}
+            <BrowserIcon visitor={visitor} className="h-4 w-4" />
+            <span>Add to <BrowserName visitor={visitor} /></span>
           </a>
           <ThemeToggle />
           <button
