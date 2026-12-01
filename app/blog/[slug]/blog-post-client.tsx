@@ -15,6 +15,7 @@ import BlogToc, { extractHeadings } from '@/components/blog-toc'
 import { Breadcrumbs } from '@/components/page-shell'
 import { slugify } from '@/lib/utils'
 import { MidArticleInstallCta, useDetectedBrowser } from '@/components/browser-install-cta'
+import AdSlot from '@/components/ad-slot'
 import InstallButtons from '@/components/install-buttons'
 
 interface BlogPostClientProps {
@@ -48,6 +49,16 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
         if (h2s.length < 2) return null
         return h2s[Math.floor(h2s.length / 2)]?.id ?? null
     }, [headings])
+    // In-article ads go before an H2, never the one that gets the install box:
+    // one about a third of the way in, and a second near the end of long posts.
+    const adH2Ids = useMemo(() => {
+        const h2s = headings.filter((h) => h.level === 2).map((h) => h.id)
+        if (h2s.length < 3) return new Set<string>()
+        const picks = [Math.max(1, Math.floor(h2s.length / 3))]
+        const words = post.content.split(/\s+/).length
+        if (words > 2000 && h2s.length >= 6) picks.push(Math.floor(h2s.length * 0.8))
+        return new Set(picks.map((i) => h2s[i]).filter((id) => id && id !== midH2Id))
+    }, [headings, midH2Id, post.content])
 
     // In-article store links are rewritten to the visitor's own store.
     const detected = useDetectedBrowser()
@@ -211,6 +222,11 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                         smaller screens BlogToc's collapsible panel renders in-flow
                         above the article. */}
                     <div className="mx-auto mt-12 grid max-w-[720px] gap-10 xl:max-w-none xl:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] xl:gap-12">
+                        {/* Left gutter on wide screens: one sticky vertical ad. */}
+                        <div className="hidden xl:col-start-1 xl:row-start-1 xl:flex xl:items-start xl:justify-end">
+                            <AdSlot kind="rail" className="sticky top-28 w-[160px] 2xl:w-[300px]" />
+                        </div>
+
                         {headings.length > 0 && (
                             <aside className="xl:col-start-3 xl:row-start-1 xl:max-w-[240px]">
                                 <BlogToc headings={headings} />
@@ -252,6 +268,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
 
                                             return (
                                                 <>
+                                                    {adH2Ids.has(headingId) && <AdSlot kind="in-article" className="my-12" />}
                                                     {isMidArticle && <MidArticleInstallCta />}
                                                     <h2 id={headingId} className="mt-14 mb-4 scroll-mt-28 text-2xl font-semibold leading-tight text-foreground md:text-3xl text-balance">
                                                         {children}
@@ -519,6 +536,9 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                             </div>
                         </section>
                     )}
+
+                    {/* Recommended-content ad, after the article and its own related posts. */}
+                    <AdSlot kind="multiplex" className="mx-auto mt-16 max-w-[1000px]" />
                 </div>
             </main>
 

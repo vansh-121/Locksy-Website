@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Fragment, useState, useEffect } from 'react'
 import Link from 'next/link'
 import type { BlogPost, BlogPostSummary } from '@/lib/blog-data'
 import { Filter, Search, BookOpen, ArrowUpRight, Eye, X, ChevronDown } from 'lucide-react'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 import { PageHero } from '@/components/page-shell'
+import AdSlot from '@/components/ad-slot'
 
 interface BlogClientProps {
     posts: (BlogPost | BlogPostSummary)[]
@@ -294,9 +295,9 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
                             {/* Blog Posts Grid */}
                             {visibleGridPosts.length > 0 && (
                                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                                    {visibleGridPosts.map((post) => (
+                                    {visibleGridPosts.map((post, i) => (
+                                        <Fragment key={post.slug}>
                                         <Link
-                                            key={post.slug}
                                             href={`/blog/${post.slug}`}
                                             className="surface group flex flex-col overflow-hidden transition-colors hover:border-foreground/20"
                                         >
@@ -321,6 +322,11 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
                                                 <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">{post.description}</p>
                                             </div>
                                         </Link>
+                                        {/* Full-width ad after every 6th card (two rows on desktop). */}
+                                        {(i + 1) % 6 === 0 && i < visibleGridPosts.length - 1 && (
+                                            <AdSlot kind="display" className="md:col-span-2 lg:col-span-3" />
+                                        )}
+                                        </Fragment>
                                     ))}
                                 </div>
                             )}

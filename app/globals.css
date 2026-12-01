@@ -211,6 +211,10 @@
   html[data-lb-store="firefox"] [data-lb-hide-store="firefox"] {
     display: none !important;
   }
+  /* AdSense units (components/ad-slot.tsx): collapse when Google has no ad to
+     show, or when an ad blocker removes the unit, instead of leaving a gap. */
+  .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
+
   /* Dot separators between the visible "Also for" text links. */
   .lb-dots > * + *::before { content: "·"; margin-right: 0.375rem; }
   html:not([data-lb-store]) .lb-dots > [data-lb-hide-store="edge"]::before,

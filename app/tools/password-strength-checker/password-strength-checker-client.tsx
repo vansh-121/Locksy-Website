@@ -6,6 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import ProUpgradeCard from "@/components/pro-upgrade-card"
 import SupportChatCTA from "@/components/support-chat-cta"
+import AdSlot from "@/components/ad-slot"
 import CTASection from "@/components/cta-section"
 import { PageHero, PageSection } from "@/components/page-shell"
 import SectionHeading from "@/components/section-heading"
@@ -246,6 +247,11 @@ export default function PasswordStrengthCheckerClient() {
             </div>
           </div>
         </section>
+
+        {/* Ad below the tool, away from its install button. */}
+        <div className="mx-auto max-w-3xl px-4 md:px-6">
+          <AdSlot kind="display" />
+        </div>
 
         {/* ── How the score is calculated ───────────────────────────── */}
         <PageSection width="narrow">
