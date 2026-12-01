@@ -1,5 +1,5 @@
-import RefundPolicyPage, { metadata as refundMetadata } from "../refund-policy/page"
+import { permanentRedirect } from "next/navigation"
 
-export const metadata = refundMetadata
-
-export default RefundPolicyPage
+export default function RefundsRedirectPage() {
+  permanentRedirect("/refund-policy")
+}

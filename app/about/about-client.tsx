@@ -18,6 +18,10 @@ const MILESTONES = [
     { year: "May 2026", title: "v3.0 — Intruder Detection", desc: "Weekly privacy reports, startup session lock, and local-only webcam capture on failed unlocks." },
     { year: "Jun 2026", title: "v3.1 — Privacy Blur Shield", desc: "Automatic focus-loss blur, password and card field masking, and per-site blur rules." },
     { year: "Aug 2026", title: "v3.3 — Recovery & Sessions", desc: "Master Recovery Key for offline account reset, plus bounded sessions with re-auth on sensitive actions." },
+    { year: "Aug 2026", title: "v3.4 — Firefox for Android", desc: "Official Firefox for Android support with phone-adapted layouts and larger tap targets." },
+    { year: "Sep 2026", title: "v3.5 — Device Manager & URL Paths", desc: "Self-serve Pro device slot management (up to 5 devices) and granular URL path locking with wildcards." },
+    { year: "Oct 2026", title: "v3.6 — Screen Share Shield", desc: "Automatic protection during Meet, Zoom, and Teams calls, masking tab titles, favicons, and sensitive pages." },
+    { year: "Nov 2026", title: "v3.7 — Locksy Themes", desc: "Six flicker-free color themes plus single-use cryptographic challenges for biometric unlock." },
 ]
 
 const VALUES = [

@@ -30,6 +30,8 @@ const RESOURCE_LINKS = [
 const MOBILE_LINKS = [
   ...NAV_LINKS,
   { label: "Tools", href: "/tools" },
+  { label: "Guide", href: "/guide" },
+  { label: "Changelog", href: "/changelog" },
   { label: "Support", href: "/contact" },
 ]
 

@@ -21,14 +21,22 @@ const formatDate = (date: string) =>
         year: 'numeric',
     })
 
+const PAGE_SIZE = 12
+
 export function BlogClient({ posts, categories, tags }: BlogClientProps) {
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
     const [selectedTag, setSelectedTag] = useState<string | null>(null)
     const [showTags, setShowTags] = useState(false)
+    const [sortBy, setSortBy] = useState<'latest' | 'popular'>('latest')
+    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
     // Real view counts, batch-fetched once for all posts (read-only — the listing
     // never increments). Empty until loaded, or if Upstash isn't configured.
     const [views, setViews] = useState<Record<string, number>>({})
+
+    useEffect(() => {
+        setVisibleCount(PAGE_SIZE)
+    }, [searchQuery, selectedCategory, selectedTag, sortBy])
 
     useEffect(() => {
         if (posts.length === 0) return
@@ -61,9 +69,13 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
         return matchesSearch && matchesCategory && matchesTag
     })
 
-    const sortedPosts = [...filteredPosts].sort((a, b) =>
-        new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
-    )
+    const sortedPosts = [...filteredPosts].sort((a, b) => {
+        if (sortBy === 'popular') {
+            const diff = (views[b.slug] ?? 0) - (views[a.slug] ?? 0)
+            if (diff !== 0) return diff
+        }
+        return new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+    })
 
     const handleClearFilters = () => {
         setSelectedCategory(null)
@@ -72,10 +84,12 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
     }
 
     const hasFilters = Boolean(selectedCategory || selectedTag || searchQuery)
-    // The newest post is featured only on the unfiltered listing; once the
-    // reader filters, every match goes into the grid.
-    const featuredPost = !hasFilters ? sortedPosts[0] : undefined
+    // The newest post is featured only on the unfiltered latest listing; once the
+    // reader filters or sorts by popularity, every match goes into the grid.
+    const featuredPost = !hasFilters && sortBy === 'latest' ? sortedPosts[0] : undefined
     const gridPosts = featuredPost ? sortedPosts.slice(1) : sortedPosts
+    const visibleGridPosts = gridPosts.slice(0, visibleCount)
+    const hasMorePosts = gridPosts.length > visibleCount
 
     const pill = (active: boolean) =>
         `inline-flex h-9 items-center rounded-full border px-4 text-sm transition-colors ${active
@@ -196,10 +210,36 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
                         )}
                     </div>
 
-                    {/* Results Count */}
-                    <p className="mb-6 text-sm text-muted-foreground">
-                        {sortedPosts.length} {sortedPosts.length === 1 ? 'article' : 'articles'} found
-                    </p>
+                    {/* Results Count & Sort */}
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-sm text-muted-foreground">
+                            {sortedPosts.length} {sortedPosts.length === 1 ? 'article' : 'articles'} found
+                        </p>
+                        <div className="inline-flex items-center gap-1 rounded-full border border-border p-1" role="group" aria-label="Sort articles">
+                            <button
+                                type="button"
+                                aria-pressed={sortBy === 'latest'}
+                                onClick={() => setSortBy('latest')}
+                                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${sortBy === 'latest'
+                                    ? 'bg-foreground text-background'
+                                    : 'text-muted-foreground hover:text-foreground'
+                                    }`}
+                            >
+                                Latest
+                            </button>
+                            <button
+                                type="button"
+                                aria-pressed={sortBy === 'popular'}
+                                onClick={() => setSortBy('popular')}
+                                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${sortBy === 'popular'
+                                    ? 'bg-foreground text-background'
+                                    : 'text-muted-foreground hover:text-foreground'
+                                    }`}
+                            >
+                                Most Popular
+                            </button>
+                        </div>
+                    </div>
 
                     {sortedPosts.length === 0 ? (
                         <div className="surface mx-auto max-w-2xl px-6 py-16 text-center">
@@ -252,9 +292,9 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
                             )}
 
                             {/* Blog Posts Grid */}
-                            {gridPosts.length > 0 && (
+                            {visibleGridPosts.length > 0 && (
                                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                                    {gridPosts.map((post) => (
+                                    {visibleGridPosts.map((post) => (
                                         <Link
                                             key={post.slug}
                                             href={`/blog/${post.slug}`}
@@ -282,6 +322,18 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
                                             </div>
                                         </Link>
                                     ))}
+                                </div>
+                            )}
+
+                            {hasMorePosts && (
+                                <div className="mt-10 flex justify-center">
+                                    <button
+                                        type="button"
+                                        onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                                        className="btn-secondary"
+                                    >
+                                        Show more articles ({gridPosts.length - visibleCount} remaining)
+                                    </button>
                                 </div>
                             )}
                         </>

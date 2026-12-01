@@ -13,7 +13,7 @@ const siteUrl = 'https://www.locksy.dev'
 // builds — "everything changed today, every crawl" trains Google to distrust the
 // signal. Bump this when the home / security / guide / pricing / tools pages get a
 // meaningful content update. Legal pages carry their own explicit dates below.
-const LAST_UPDATED = '2026-09-15'
+const LAST_UPDATED = '2026-12-01'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     // Static pages

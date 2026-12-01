@@ -14,7 +14,10 @@ import {
     CircleAlert,
     LoaderCircle,
     User,
-    MessageCircle
+    MessageCircle,
+    KeyRound,
+    MonitorSmartphone,
+    Receipt
 } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -207,6 +210,38 @@ Timestamp: ${new Date().toISOString()}
                                     <p className="mt-1.5 text-sm text-muted-foreground">{action.description}</p>
                                 </a>
                             ))}
+                        </div>
+                    </PageSection>
+
+                    {/* Pro License & Device Recovery Help */}
+                    <PageSection>
+                        <SectionHeading
+                            eyebrow="Self-Serve Recovery"
+                            title="Pro License & Device Recovery Help"
+                            description="Most password, license key, and device slot issues can be resolved directly in Locksy without waiting for a reply."
+                        />
+                        <div className="mt-10 grid gap-4 md:grid-cols-3">
+                            <div className="surface p-6">
+                                <IconTile icon={KeyRound} />
+                                <h3 className="mt-5 text-lg font-semibold text-foreground">Forgot Master Password</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Use your 16-character <strong className="font-medium text-foreground">Master Recovery Key</strong> to reset your password 100% offline. Because Locksy stores nothing on any server, we cannot reset passwords remotely without your recovery key.
+                                </p>
+                            </div>
+                            <div className="surface p-6">
+                                <IconTile icon={MonitorSmartphone} />
+                                <h3 className="mt-5 text-lg font-semibold text-foreground">5-Device Limit Reached</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Locksy Pro works on up to 5 devices. Open the Locksy popup and go to <strong className="font-medium text-foreground">Settings → Pro → Device Manager</strong> to see active slots and remove an old browser or machine yourself.
+                                </p>
+                            </div>
+                            <div className="surface p-6">
+                                <IconTile icon={Receipt} />
+                                <h3 className="mt-5 text-lg font-semibold text-foreground">Lost Pro License Key</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    Search your inbox for your purchase receipt from <strong className="font-medium text-foreground">Polar.sh</strong> to copy your license key. If you no longer have access to that email, send us your purchase details using the form below.
+                                </p>
+                            </div>
                         </div>
                     </PageSection>
 
