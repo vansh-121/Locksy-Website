@@ -5,26 +5,13 @@ import Image from "next/image"
 import { ExternalLink, Smartphone, X } from "lucide-react"
 import WhatsAppIcon from "./whatsapp-icon"
 import { WHATSAPP_CHANNEL_URL } from "@/lib/social-links"
-import { onConsentDecided } from "@/lib/consent"
 
 export default function WhatsAppFloat() {
   const [isOpen, setIsOpen] = useState(false)
-  // Hidden until the cookie choice is made and the visitor has scrolled past
-  // the first screen, so the hero isn't crowded by floating buttons.
-  const [consented, setConsented] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  // Always visible, like the chat button. The cookie card sits bottom centre
+  // (raised on phones), so it doesn't cover this corner.
   const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => onConsentDecided(() => setConsented(true)), [])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
-
-  const visible = consented && (scrolled || isOpen)
+  const visible = true
 
   // Close on Escape or click outside
   useEffect(() => {

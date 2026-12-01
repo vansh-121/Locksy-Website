@@ -1,10 +1,7 @@
 /**
- * Crisp live chat. The widget loads in two cases:
- *  - automatically, once the visitor has answered the cookie card
- *    (components/chat-support.tsx), so the launcher never covers the card;
- *  - immediately, when the visitor clicks a "Start a chat" button, because
- *    they asked for it. Without this, the click only queued a command and
- *    nothing happened until a cookie choice was made.
+ * Crisp live chat. The launcher loads on every page
+ * (components/chat-support.tsx), and "Start a chat" buttons call openChat(),
+ * which also loads it if it isn't there yet.
  */
 const CRISP_SRC = "https://client.crisp.chat/l.js"
 

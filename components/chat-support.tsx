@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect } from "react"
-import { onConsentDecided } from "@/lib/consent"
 import { loadCrisp } from "@/lib/chat"
 
 export default function ChatSupport() {
@@ -12,12 +11,9 @@ export default function ChatSupport() {
       }
       return
     }
-    // Show the launcher once the cookie choice is made, so it never sits on top
-    // of the cookie card in the same corner. "Start a chat" buttons load the
-    // widget straight away through openChat() in lib/chat.ts.
-    return onConsentDecided(() => {
-      loadCrisp()
-    })
+    // Chat is always available, whatever the cookie choice. The cookie card
+    // sits bottom centre, so it doesn't cover the launcher in the corner.
+    loadCrisp()
   }, [])
 
   return null

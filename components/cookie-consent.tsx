@@ -16,7 +16,8 @@ export default function CookieConsent() {
   }, [])
 
   const choose = (value: ConsentChoice) => {
-    // Also tells the chat launcher and WhatsApp button they may appear now.
+    // The card sits bottom centre (raised above the chat button on phones),
+    // so it never covers the chat or WhatsApp buttons in the corners.
     setConsent(value)
     setShowBanner(false)
   }
@@ -27,7 +28,7 @@ export default function CookieConsent() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-3 z-[100] animate-in fade-in slide-in-from-bottom-3 duration-300 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[380px]"
+      className="fixed inset-x-3 bottom-[5.5rem] z-[100] mx-auto animate-in fade-in slide-in-from-bottom-3 duration-300 sm:inset-x-0 sm:bottom-5 sm:w-[380px]"
     >
       <div className="rounded-2xl border border-border bg-popover/95 p-5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl">
         <p className="text-sm font-medium text-foreground">Cookies</p>
