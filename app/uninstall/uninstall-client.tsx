@@ -38,6 +38,7 @@ import SectionHeading from "@/components/section-heading"
 import { PageHero, PageSection, IconTile } from "@/components/page-shell"
 import { useVisitorBrowser, StoreNote } from "@/components/install-buttons"
 import { orderedStores } from "@/lib/browsers"
+import { openChat } from "@/lib/chat"
 
 // Store links and detection are shared with the rest of the site
 // (lib/browsers.ts). Brave, Opera, Vivaldi and Arc resolve to the Chrome Web
@@ -252,11 +253,7 @@ export default function UninstallClient({
         }
     }
 
-    const openChat = () => {
-        if (typeof window !== "undefined" && (window as any).$crisp) {
-            ; (window as any).$crisp.push(["do", "chat:open"])
-        }
-    }
+
 
     // Reused by the hero, the rebuttal panel and the thank-you state.
     const restoreHref = browser ? browser.url : "#restore"

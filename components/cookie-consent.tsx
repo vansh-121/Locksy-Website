@@ -32,8 +32,8 @@ export default function CookieConsent() {
       <div className="rounded-2xl border border-border bg-popover/95 p-5 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl">
         <p className="text-sm font-medium text-foreground">Cookies</p>
         <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-          We use essential cookies to run the site, plus optional ones from YouTube and Google AdSense embeds. No analytics
-          tracking cookies.{" "}
+          We use essential cookies to run the site. &quot;Accept all&quot; allows
+          personalised ads, &quot;Essential only&quot; shows non-personalised ads. No analytics tracking cookies.{" "}
           <Link href="/cookie-policy" className="text-foreground underline underline-offset-4">
             Cookie policy
           </Link>

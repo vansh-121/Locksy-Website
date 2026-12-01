@@ -4,14 +4,10 @@ import Link from "next/link"
 import { MessageCircle, Mail, BookOpen } from "lucide-react"
 import WhatsAppIcon from "@/components/whatsapp-icon"
 import { WHATSAPP_CHANNEL_URL, openWhatsAppChannel } from "@/lib/social-links"
+import { openChat } from "@/lib/chat"
 
 /** "Still have questions?" band with the real support channels. */
 export default function SupportChatCTA() {
-  const openChat = () => {
-    if (typeof window !== "undefined" && (window as any).$crisp) {
-      ;(window as any).$crisp.push(["do", "chat:open"])
-    }
-  }
 
   const channels = [
     { icon: BookOpen, title: "User guide", desc: "Step-by-step setup for every feature.", href: "/guide" },
