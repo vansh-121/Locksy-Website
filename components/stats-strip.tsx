@@ -20,6 +20,12 @@ export default function StatsStrip() {
               <span className="eyebrow-dot" aria-hidden="true" />
               What Locksy does
             </span>
+            <h2 className="mt-5 text-3xl font-semibold leading-[1.1] text-foreground sm:text-4xl text-balance">
+              Privacy for the tabs you keep open.
+            </h2>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Built for open offices, shared laptops, and live screen shares — without closing your work.
+            </p>
           </div>
           <p className="font-display text-2xl font-medium leading-snug tracking-tight text-foreground md:text-[2rem] text-balance">
             We keep the tabs you care about private, whether someone walks past your desk, borrows
