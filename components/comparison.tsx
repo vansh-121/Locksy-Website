@@ -1,11 +1,15 @@
 import Link from "next/link"
-import { Check, X } from "lucide-react"
+import { Check, X, ArrowUpRight } from "lucide-react"
 import SectionHeading from "@/components/section-heading"
 
 const DEVICE_LOCK = [
   { device: "Locks the whole computer to hide one tab", locksy: "Locks only the tabs you choose" },
   { device: "Everything is visible while you're logged in", locksy: "Protects tabs while you keep working" },
   { device: "Interrupts screen sharing, calls and music", locksy: "Everything else keeps running" },
+  { device: "Can't hand your laptop to someone briefly", locksy: "They can use it; private tabs stay locked" },
+  { device: "No per-website or URL path rules", locksy: "Auto-locks specific domains & URL paths" },
+  { device: "No screen-share tab masking", locksy: "Masks sensitive tabs & titles during calls" },
+  { device: "No intruder photo or attempt log", locksy: "Local webcam snaps & attempt logs" },
   { device: "Takes 5–10 seconds to lock and unlock", locksy: "One click or one shortcut" },
 ]
 
@@ -53,49 +57,73 @@ export default function Comparison() {
           </Link>
         </p>
 
-        <div className="mt-14 grid items-start gap-4 lg:grid-cols-2">
+        <div className="mt-14 grid items-stretch gap-4 lg:grid-cols-2">
           {/* Device lock vs Locksy */}
-          <div className="surface overflow-hidden">
-            <div className="grid grid-cols-2 border-b border-border text-sm">
-              <div className="px-5 py-4 text-muted-foreground">Device lock</div>
-              <div className="border-l border-border px-5 py-4 font-medium text-foreground">Locksy</div>
-            </div>
-            {DEVICE_LOCK.map((r) => (
-              <div key={r.device} className="grid grid-cols-2 border-b border-border text-sm last:border-b-0">
-                <div className="flex gap-2.5 px-5 py-4 text-muted-foreground">
-                  <X className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
-                  {r.device}
-                </div>
-                <div className="flex gap-2.5 border-l border-border px-5 py-4 text-foreground">
-                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
-                  {r.locksy}
-                </div>
+          <div className="flex flex-col gap-4">
+            <div className="surface flex-1 overflow-hidden">
+              <div className="grid grid-cols-2 border-b border-border text-sm">
+                <div className="px-5 py-4 text-muted-foreground">Device lock</div>
+                <div className="border-l border-border px-5 py-4 font-medium text-foreground">Locksy</div>
               </div>
-            ))}
+              {DEVICE_LOCK.map((r) => (
+                <div key={r.device} className="grid grid-cols-2 border-b border-border text-sm last:border-b-0">
+                  <div className="flex gap-2.5 px-5 py-3.5 text-muted-foreground">
+                    <X className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                    {r.device}
+                  </div>
+                  <div className="flex gap-2.5 border-l border-border px-5 py-3.5 text-foreground">
+                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
+                    {r.locksy}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              href="/compare/os-lock-screen"
+              className="surface group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:border-foreground/20"
+            >
+              <p className="text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">Use both together:</span> Win+L / Cmd+Ctrl+Q when you walk away, Locksy while you&apos;re at your desk.
+              </p>
+              <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
+            </Link>
           </div>
 
           {/* Feature table */}
-          <div className="surface overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th scope="col" className="px-5 py-4 text-left font-normal text-muted-foreground">Feature</th>
-                  <th scope="col" className="px-3 py-4 text-center font-medium text-foreground">Locksy</th>
-                  <th scope="col" className="px-3 py-4 text-center font-normal text-muted-foreground">Browser profiles</th>
-                  <th scope="col" className="px-3 py-4 text-center font-normal text-muted-foreground">Tab managers</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((row) => (
-                  <tr key={row} className="border-b border-border last:border-b-0">
-                    <td className="px-5 py-3 text-foreground">{row}</td>
-                    <td className="px-3 py-3 text-center"><Yes /></td>
-                    <td className="px-3 py-3 text-center"><No /></td>
-                    <td className="px-3 py-3 text-center"><No /></td>
+          <div className="flex flex-col gap-4">
+            <div className="surface flex-1 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th scope="col" className="px-5 py-4 text-left font-normal text-muted-foreground">Feature</th>
+                    <th scope="col" className="px-3 py-4 text-center font-medium text-foreground">Locksy</th>
+                    <th scope="col" className="px-3 py-4 text-center font-normal text-muted-foreground">Browser profiles</th>
+                    <th scope="col" className="px-3 py-4 text-center font-normal text-muted-foreground">Tab managers</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {ROWS.map((row) => (
+                    <tr key={row} className="border-b border-border last:border-b-0">
+                      <td className="px-5 py-3 text-foreground">{row}</td>
+                      <td className="px-3 py-3 text-center"><Yes /></td>
+                      <td className="px-3 py-3 text-center"><No /></td>
+                      <td className="px-3 py-3 text-center"><No /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <Link
+              href="/compare"
+              className="surface group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:border-foreground/20"
+            >
+              <p className="text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">See all comparisons:</span> Browser profiles, tab managers, incognito mode &amp; password managers.
+              </p>
+              <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>
