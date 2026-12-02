@@ -10,7 +10,7 @@ export type ShotName = "locked" | "biometric" | "popup" | "recovery"
 const SIZES: Record<ShotName, { w: number; h: number }> = {
   locked: { w: 1012, h: 700 },
   biometric: { w: 1012, h: 700 },
-  popup: { w: 420, h: 432 },
+  popup: { w: 420, h: 416 },
   recovery: { w: 420, h: 600 },
 }
 
