@@ -6,6 +6,8 @@
  * plain language. When a new version ships, add it to the TOP of this list.
  */
 
+import { CHRISTMAS_THEME_RELEASED } from "@/lib/seasonal"
+
 export type ChangeKind = "new" | "improved" | "fixed" | "security"
 
 export interface ChangeItem {
@@ -24,7 +26,24 @@ export interface Release {
   changes: ChangeItem[]
 }
 
+/** 3.7.5 is listed once it is live in the stores (lib/seasonal.ts). */
+const RELEASE_3_7_5: Release = {
+  version: "3.7.5",
+  date: "2026-12-02",
+  title: "Redesign and a Christmas theme",
+  summary: "A cleaner look across every Locksy screen, plus a seasonal Christmas theme for Pro.",
+  changes: [
+    { kind: "new", text: "Christmas theme: a red lock screen with snow, jingle bells, a decorated tree and Santa.", pro: true },
+    { kind: "improved", text: "New look across the lock screen, popup and settings pages, with line icons instead of emoji." },
+    { kind: "improved", text: "Clearer buttons: one main action per screen, with tinted secondary actions." },
+    { kind: "improved", text: "Classic Light now uses a soft indigo-white background instead of the bright purple gradient." },
+    { kind: "fixed", text: "The recovery screen no longer cuts off the Reset Password button." },
+    { kind: "security", text: "Fonts are bundled with the extension, so Locksy pages no longer load anything from Google Fonts." },
+  ],
+}
+
 export const RELEASES: Release[] = [
+  ...(CHRISTMAS_THEME_RELEASED ? [RELEASE_3_7_5] : []),
   {
     version: "3.7.0",
     date: "2026-11-09",

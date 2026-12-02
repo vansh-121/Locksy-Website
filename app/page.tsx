@@ -10,6 +10,7 @@ import Security from "@/components/security"
 import Comparison from "@/components/comparison"
 import Testimonials from "@/components/testimonials"
 import Pricing from "@/components/pricing"
+import { ChristmasThemeSection } from "@/components/christmas-season"
 import FAQ from "@/components/faq"
 import ToolsShowcase from "@/components/tools-showcase"
 import LatestBlogPosts from "@/components/latest-blog-posts"
@@ -36,7 +37,8 @@ export default function Home() {
         <Security />
         <Comparison />
         <Testimonials />
-        <Pricing />
+        <ChristmasThemeSection />
+          <Pricing />
         <WhatsNew />
         <FAQ />
         <ToolsShowcase />

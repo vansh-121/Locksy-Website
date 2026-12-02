@@ -1,3 +1,4 @@
+import { CHRISTMAS_THEME_RELEASED, THEME_COUNT_WORD } from "@/lib/seasonal"
 import {
   Globe,
   Fingerprint,
@@ -37,7 +38,7 @@ const MORE_FEATURES = [
   { icon: ShieldAlert, title: "Brute-force protection", desc: "Repeated wrong guesses trigger escalating delays that stop automated cracking tools." },
   { icon: VenetianMask, title: "Incognito support", desc: "Works in private windows with the same protection." },
   { icon: WifiOff, title: "100% offline", desc: "Your password and settings are stored on your device. Nothing is sent to a server." },
-  { icon: Palette, title: "Six themes", desc: "Classic Light and Dark, Ocean, Forest, Ember and Rose, rendered without flicker." },
+  { icon: Palette, title: `${THEME_COUNT_WORD} themes`, desc: CHRISTMAS_THEME_RELEASED ? "Classic Light and Dark, Ocean, Forest, Ember, Rose and Christmas, rendered without flicker." : "Classic Light and Dark, Ocean, Forest, Ember and Rose, rendered without flicker." },
   { icon: UserX, title: "No account required", desc: "Install, set a password and start locking tabs in about 30 seconds." },
   { icon: KeyRound, title: "Master Recovery Key", desc: "A 16-character key resets a forgotten password, fully offline. Save it when you set up." },
   { icon: TimerReset, title: "Smart Sessions", desc: "Choose how long the popup stays unlocked, up to 60 minutes. Sensitive actions still ask again. Pro." },

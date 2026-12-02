@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import { Check, Minus, ChevronDown, ArrowUpRight, ShieldCheck } from "lucide-react"
 import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
+import { CHRISTMAS_THEME_RELEASED, THEME_COUNT } from "@/lib/seasonal"
 import { ALL_BROWSERS } from "@/lib/browsers"
 import { useVisitorBrowser, BrowserIcon, BrowserName } from "@/components/install-buttons"
 import SectionHeading from "@/components/section-heading"
@@ -46,7 +47,8 @@ const PRO_FEATURES = [
   "Stealth mode disguise",
   "Weekly privacy reports",
   "Custom lock screen messages",
-  "All 6 themes",
+  `All ${THEME_COUNT} themes`,
+  ...(CHRISTMAS_THEME_RELEASED ? ["New: seasonal Christmas theme"] : []),
 ]
 
 export default function Pricing({ hideHeader = false, className = "" }: PricingProps = {}) {
