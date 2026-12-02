@@ -13,7 +13,7 @@ import {
 } from "@/lib/metadata"
 import { guide, guideToc, guideFaqItems, GUIDE_PDF_PATH } from "@/lib/guide-data"
 import GuideToc from "./guide-toc"
-import GuideBlocks from "./guide-blocks"
+import GuideBlocks, { Priced } from "./guide-blocks"
 import { PageHero } from "@/components/page-shell"
 import { Download } from "lucide-react"
 
@@ -115,7 +115,7 @@ export default function GuidePage() {
                   </div>
 
                   <p className="mb-8 border-l-2 border-highlight pl-4 text-base leading-relaxed text-foreground/80 md:text-lg">
-                    {chapter.summary}
+                    <Priced text={chapter.summary} />
                   </p>
 
                   <GuideBlocks blocks={chapter.blocks} />

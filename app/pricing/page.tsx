@@ -24,6 +24,7 @@ import SectionHeading from "@/components/section-heading"
 import { IconTile, PageHero, PageSection } from "@/components/page-shell"
 import { generatePageMetadata, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/metadata"
 import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
+import { OfferNote, OfferPrice, ProPrice } from "@/components/offer-banner"
 
 export const metadata: Metadata = generatePageMetadata(
     "Pricing — Free Core & $4.99 Lifetime Pro",
@@ -216,7 +217,7 @@ const FEATURE_CATEGORIES = [
                 desc: "Recurring subscription vs. one-off ownership",
                 free: "Free Forever ($0)",
                 freeType: "badge",
-                pro: "$4.99 Lifetime (Pay once)",
+                pro: "One-time lifetime payment",
                 proType: "highlight",
             },
             {
@@ -243,7 +244,7 @@ const PRICING_FAQ = [
     {
         question: "Is Locksy Pro really a one-time payment or a subscription?",
         answer:
-            "Locksy Pro is strictly a single, one-time payment of $4.99 for a lifetime license. There are zero recurring fees, no annual renewals, and no surprise charges. Once purchased, your license key is yours forever.",
+            "Locksy Pro is strictly a single, one-time payment for a lifetime license. There are zero recurring fees, no annual renewals, and no surprise charges. Once purchased, your license key is yours forever.",
     },
     {
         question: "Can I try Locksy before upgrading to Pro?",
@@ -399,7 +400,7 @@ export default function PricingPage() {
                     description={
                         <>
                             Get zero-knowledge tab protection with offline biometric unlock free forever.
-                            Upgrade to Pro for just <strong className="font-medium text-foreground">{PRO_PRICE} once</strong> to lift every cap across up to 5 devices.
+                            Upgrade to Pro for just <strong className="font-medium text-foreground"><ProPrice /> once</strong> to lift every cap across up to 5 devices.
                             No subscriptions, no accounts, and zero tracking.
                         </>
                     }
@@ -407,7 +408,7 @@ export default function PricingPage() {
                         <>
                             <span className="inline-flex items-center gap-2">
                                 <CreditCard className="h-4 w-4 text-highlight" aria-hidden="true" />
-                                {PRO_PRICE} One-Time Payment
+                                <ProPrice /> One-Time Payment
                             </span>
                             <span className="inline-flex items-center gap-2">
                                 <Laptop className="h-4 w-4 text-highlight" aria-hidden="true" />
@@ -604,7 +605,7 @@ export default function PricingPage() {
                                     rel="noopener noreferrer"
                                     className="btn-primary w-full sm:w-auto"
                                 >
-                                    Get Locksy Pro — {PRO_PRICE} Lifetime
+                                    Get Locksy Pro — <ProPrice /> Lifetime
                                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </a>
                                 <SmartInstallButton label="Add to {name}, free" variant="secondary" arrow={false} className="w-full sm:w-auto" />

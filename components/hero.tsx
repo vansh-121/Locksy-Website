@@ -5,6 +5,7 @@ import { ArrowRight, Play, Star, Check } from "lucide-react"
 import { ALL_BROWSERS, PRIMARY_BROWSERS } from "@/lib/browsers"
 import { useVisitorBrowser, StoreNote, BrowserIcon, BrowserName, storeHref } from "@/components/install-buttons"
 import { ChristmasBanner } from "@/components/christmas-season"
+import { OfferBanner } from "@/components/offer-banner"
 
 declare global {
   interface Window {
@@ -245,6 +246,8 @@ export default function Hero() {
           {/* Social proof pill: real store numbers only */}
           {/* Seasonal: shows 1 Dec – 6 Jan once the Christmas theme is released (lib/seasonal.ts) */}
           <ChristmasBanner />
+          {/* Running offer from public/offers.json */}
+          <OfferBanner />
           <a
             href="#testimonials"
             className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card/70 py-1.5 pl-2 pr-4 text-xs text-muted-foreground backdrop-blur transition-colors hover:text-foreground sm:text-sm"

@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation"
 import { POLAR_CHECKOUT_URL } from "@/lib/pro"
+import { activeOffer, checkoutUrlWithOffer } from "@/lib/offers"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -11,6 +12,10 @@ export const metadata: Metadata = {
     },
 }
 
+// Evaluated per request, so an offer starts and ends on its own dates.
+export const dynamic = "force-dynamic"
+
 export default function CheckoutPage() {
-    redirect(POLAR_CHECKOUT_URL)
+    // Pre-fill the running offer's code (Polar's `discount_code` parameter).
+    redirect(checkoutUrlWithOffer(POLAR_CHECKOUT_URL, activeOffer()))
 }

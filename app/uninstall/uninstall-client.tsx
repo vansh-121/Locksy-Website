@@ -39,6 +39,7 @@ import { PageHero, PageSection, IconTile } from "@/components/page-shell"
 import { useVisitorBrowser, StoreNote } from "@/components/install-buttons"
 import { orderedStores } from "@/lib/browsers"
 import { openChat } from "@/lib/chat"
+import { OfferNote, OfferPrice, ProPrice } from "@/components/offer-banner"
 
 // Store links and detection are shared with the rest of the site
 // (lib/browsers.ts). Brave, Opera, Vivaldi and Arc resolve to the Chrome Web
@@ -102,7 +103,7 @@ const REASONS = [
         id: "limits",
         icon: Lock,
         label: "I hit the free limits",
-        headline: "Pro lifts every one of them. $4.99, once.",
+        headline: "Pro lifts every one of them. One payment, once.",
         body: "Three domain locks becomes unlimited. Five biometric unlocks a day becomes unlimited. Three intruder snapshots becomes unlimited. Plus stealth mode, custom timers and 1-click unlock all. One payment, no subscription, yours forever.",
         chapter: "free-vs-pro",
         chapterTitle: "What's free and what's Pro",
@@ -455,7 +456,7 @@ export default function UninstallClient({
                                                                     className="inline-flex items-center gap-1.5 text-sm font-medium text-highlight underline underline-offset-4"
                                                                 >
                                                                     <Sparkles className="h-4 w-4 flex-shrink-0" />
-                                                                    Get Pro — $4.99 once
+                                                                    Get Pro — <ProPrice /> once
                                                                     <ArrowRight className="h-3.5 w-3.5 flex-shrink-0" />
                                                                 </a>
                                                             )}

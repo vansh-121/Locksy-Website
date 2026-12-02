@@ -16,6 +16,7 @@ import {
 } from "lucide-react"
 
 import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
+import { OfferNote, OfferPrice, ProPrice } from "@/components/offer-banner"
 
 /**
  * Every Pro unlock that maps onto a free-tier limit, ordered so the `was`
@@ -69,7 +70,7 @@ export default function ProUpgradeCard({
                 {eyebrow}
               </span>
               <h2 className="mt-5 max-w-md text-3xl font-semibold leading-[1.1] text-foreground md:text-4xl text-balance">
-                Every limit removed, for {PRO_PRICE} once
+                Every limit removed, for <ProPrice /> once
               </h2>
               <p className="mt-4 max-w-xl text-muted-foreground">
                 No subscription and no trial. One payment unlocks everything, for good.
@@ -90,7 +91,10 @@ export default function ProUpgradeCard({
 
             <div className="flex flex-col justify-center rounded-2xl border border-border bg-background/60 p-6 text-center">
               <p className="text-sm text-muted-foreground">Lifetime license</p>
-              <p className="mt-2 font-display text-5xl font-semibold tracking-tight text-foreground">{PRO_PRICE}</p>
+              <p className="mt-2 flex justify-center">
+                <OfferPrice className="font-display text-5xl font-semibold tracking-tight text-foreground" />
+              </p>
+              <OfferNote className="mt-2 text-xs text-muted-foreground" showDetail={false} />
               <p className="mt-1 text-sm text-muted-foreground">One-time · up to 5 devices</p>
               <a href={PRO_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full">
                 Get Locksy Pro

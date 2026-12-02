@@ -7,6 +7,24 @@
 import { Lightbulb, Sparkles, TriangleAlert } from "lucide-react"
 import type { GuideBlock } from "@/lib/guide-data"
 import GuideDownloads from "@/components/guide-downloads"
+import { ProPrice } from "@/components/offer-banner"
+import { OFFERS } from "@/lib/offers"
+
+/** Guide text with the regular Pro price swapped for the live price (offers.json). */
+export function Priced({ text }: { text: string }) {
+  const parts = text.split(OFFERS.regularPrice)
+  if (parts.length === 1) return <>{text}</>
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {i > 0 && <ProPrice />}
+          {part}
+        </span>
+      ))}
+    </>
+  )
+}
 
 // Same look as the shared `Callout` in components/page-shell.tsx, but rendered
 // here so the callout title can stay an <h3> (Callout renders its title as <p>).
@@ -20,7 +38,7 @@ const CALLOUT_STYLES = {
 const SHORTCUT_RE = /^(?:(?:Alt|Shift|Option|Ctrl|Control|Cmd|Command|Meta)\s*\+\s*)+[A-Za-z0-9]+$/i
 
 function CellContent({ value }: { value: string }) {
-  if (!SHORTCUT_RE.test(value)) return <>{value}</>
+  if (!SHORTCUT_RE.test(value)) return <Priced text={value} />
   const keys = value.split("+").map((k) => k.trim())
   return (
     <span className="inline-flex flex-wrap items-center gap-1" aria-label={value}>
@@ -44,7 +62,7 @@ function Steps({ items }: { items: { title: string; body: string }[] }) {
           </span>
           <div className="min-w-0 pt-1.5">
             <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{item.body}</p>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground"><Priced text={item.body} /></p>
           </div>
         </li>
       ))}
@@ -119,7 +137,7 @@ export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
           case "prose":
             return (
               <p key={idx} className="text-[15px] leading-relaxed text-muted-foreground md:text-base">
-                {block.body}
+                <Priced text={block.body} />
               </p>
             )
 
@@ -142,7 +160,7 @@ export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                 <div className="min-w-0 text-sm leading-relaxed text-muted-foreground">
                   <p className="text-xs text-muted-foreground">{style.label}</p>
                   <h3 className="mt-0.5 font-sans text-[15px] font-medium tracking-normal text-foreground">{block.title}</h3>
-                  <p className="mt-1">{block.body}</p>
+                  <p className="mt-1"><Priced text={block.body} /></p>
                 </div>
               </aside>
             )
@@ -154,7 +172,7 @@ export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                 {block.items.map((item) => (
                   <div key={item.q} className="py-5">
                     <dt className="font-medium text-foreground">{item.q}</dt>
-                    <dd className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{item.a}</dd>
+                    <dd className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground"><Priced text={item.a} /></dd>
                   </div>
                 ))}
               </dl>

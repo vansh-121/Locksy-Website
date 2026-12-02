@@ -4,12 +4,14 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Gift, X } from "lucide-react"
 import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
+import { activeOffer } from "@/lib/offers"
 import {
   CHRISTMAS_PREVIEW_PARAM,
   CHRISTMAS_THEME_RELEASED,
   christmasSeasonLabel,
   inChristmasSeason,
 } from "@/lib/seasonal"
+import { ProPrice } from "@/components/offer-banner"
 
 const DISMISS_KEY = "locksy-christmas-banner-dismissed"
 
@@ -46,7 +48,8 @@ export function ChristmasBanner() {
     }
   }, [season])
 
-  if (!season || dismissed) return null
+  // While an offer runs, the offer pill mentions the theme instead (offer-banner.tsx).
+  if (!season || dismissed || activeOffer()) return null
 
   const dismiss = () => {
     setDismissed(true)
@@ -107,7 +110,7 @@ export function ChristmasThemeSection() {
               </ul>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href={PRO_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="btn-primary whitespace-nowrap">
-                  Get Pro, {PRO_PRICE} lifetime
+                  Get Pro, <ProPrice /> lifetime
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link href="/pricing" className="btn-secondary whitespace-nowrap">
