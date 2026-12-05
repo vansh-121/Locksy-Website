@@ -215,6 +215,19 @@
      show, or when an ad blocker removes the unit, instead of leaving a gap. */
   .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 
+  /* Offer and seasonal promos (lib/promo-prepaint.ts sets the html attributes
+     before the first paint, so the right variant shows immediately). */
+  html:not([data-offer]) .promo-offer,
+  html[data-offer] .promo-no-offer,
+  html:not([data-offer]) .promo-offer-banner,
+  html[data-offer-hidden] .promo-offer-banner,
+  html:not([data-xmas]) .promo-xmas,
+  html:not([data-xmas]) .promo-xmas-banner,
+  html[data-xmas-hidden] .promo-xmas-banner,
+  html[data-offer]:not([data-offer-hidden]) .promo-xmas-banner {
+    display: none !important;
+  }
+
   /* Dot separators between the visible "Also for" text links. */
   .lb-dots > * + *::before { content: "·"; margin-right: 0.375rem; }
   html:not([data-lb-store]) .lb-dots > [data-lb-hide-store="edge"]::before,

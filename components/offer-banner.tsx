@@ -1,63 +1,42 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { Tag, X } from "lucide-react"
-import { activeOffer, OFFERS, type Offer } from "@/lib/offers"
+import { OFFERS, validOffer } from "@/lib/offers"
+import { OFFER_DISMISS_KEY } from "@/lib/promo-prepaint"
 import { PRO_CHECKOUT_URL } from "@/lib/pro"
-import { useChristmasSeason } from "@/components/christmas-season"
 
-const DISMISS_KEY = "locksy-offer-dismissed"
-
-/**
- * The running offer from public/offers.json, decided in the browser (the site
- * is pre-rendered, so the date must be checked client-side). Null on the
- * server and the first client render, so hydration always matches.
+/*
+ * Offer markup is always in the pre-rendered HTML. Which parts show is decided
+ * before the first paint by the <head> script in lib/promo-prepaint.ts (it sets
+ * data-offer on <html>) and the .promo-* rules in app/globals.css, so prices
+ * and the pill never switch after the page appears.
  */
-export function useActiveOffer(): Offer | null {
-  const [offer, setOffer] = useState<Offer | null>(null)
-  useEffect(() => setOffer(activeOffer()), [])
-  return offer
-}
+const OFFER = validOffer(OFFERS.offer) ? OFFERS.offer : null
 
-/** One-line offer pill above the hero. Dismissed per offer id. */
+/** One-line offer pill above the hero. Closing it hides it for this offer. */
 export function OfferBanner() {
-  const offer = useActiveOffer()
-  const christmas = useChristmasSeason()
-  const [dismissed, setDismissed] = useState(true)
-
-  useEffect(() => {
-    if (!offer) return
-    try {
-      setDismissed(localStorage.getItem(DISMISS_KEY) === offer.id)
-    } catch {
-      setDismissed(false)
-    }
-  }, [offer])
-
-  if (!offer || dismissed) return null
-
+  if (!OFFER) return null
   const dismiss = () => {
-    setDismissed(true)
+    document.documentElement.setAttribute("data-offer-hidden", "")
     try {
-      localStorage.setItem(DISMISS_KEY, offer.id)
+      localStorage.setItem(OFFER_DISMISS_KEY, OFFER.id)
     } catch {
       /* storage can be disabled */
     }
   }
-
   return (
-    <div className="mb-3 flex justify-center">
-      <div className="inline-flex items-center gap-1 rounded-full border border-highlight/30 bg-highlight/10 py-1 pl-3 pr-1 text-sm text-foreground">
+    <div className="promo-offer-banner mb-3 flex justify-center px-2">
+      <div className="inline-flex max-w-full items-center gap-1 rounded-full border border-highlight/30 bg-highlight/10 py-1 pl-3 pr-1 text-xs text-foreground sm:text-sm">
         <Tag className="h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
-        <a href={PRO_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="ml-1.5 hover:underline underline-offset-4">
-          {offer.badge}: {offer.percentOff}% off with code <strong className="font-semibold">{offer.code}</strong>
-          {christmas ? " · includes the new Christmas theme" : ""}
+        <a href={PRO_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="ml-1.5 min-w-0 text-left hover:underline underline-offset-4">
+          {OFFER.badge}: {OFFER.percentOff}% off with code <strong className="font-semibold">{OFFER.code}</strong>
+          <span className="promo-xmas hidden sm:inline"> · includes the new Christmas theme</span>
         </a>
         <button
           type="button"
           onClick={dismiss}
-          aria-label={`Hide the ${offer.badge} announcement`}
-          className="ml-1 flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+          aria-label={`Hide the ${OFFER.badge} announcement`}
+          className="ml-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -66,36 +45,38 @@ export function OfferBanner() {
   )
 }
 
-/** Pro price with the offer applied: "$4.99" or a struck "$4.99" + "$4.49". */
+/** Pro price with the offer applied: "$4.99", or a struck "$4.99" + "$4.49". */
 export function OfferPrice({ className = "" }: { className?: string }) {
-  const offer = useActiveOffer()
-  if (!offer) return <span className={className}>{OFFERS.regularPrice}</span>
+  if (!OFFER) return <span className={className}>{OFFERS.regularPrice}</span>
   return (
-    <span className="inline-flex items-baseline gap-2">
-      <span className="text-2xl font-medium text-muted-foreground line-through decoration-1">{OFFERS.regularPrice}</span>
-      <span className={className}>{offer.price}</span>
-    </span>
+    <>
+      <span className={`promo-no-offer ${className}`}>{OFFERS.regularPrice}</span>
+      <span className="promo-offer inline-flex items-baseline gap-x-1.5 sm:gap-x-2">
+        <span className="text-lg font-medium text-muted-foreground line-through decoration-1 sm:text-2xl">{OFFERS.regularPrice}</span>
+        <span className={className}>{OFFER.price}</span>
+      </span>
+    </>
   )
 }
 
 /** Small note under the price while an offer runs. */
 export function OfferNote({ className = "", showDetail = true }: { className?: string; showDetail?: boolean }) {
-  const offer = useActiveOffer()
-  if (!offer) return null
+  if (!OFFER) return null
   return (
-    <p className={className}>
-      <span className="rounded-full bg-highlight/10 px-2 py-0.5 text-xs font-medium text-highlight">{offer.badge}</span>
-      {showDetail ? <>{" "}{offer.detail}</> : null}
+    <p className={`promo-offer ${className}`}>
+      <span className="rounded-full bg-highlight/10 px-2 py-0.5 text-xs font-medium text-highlight">{OFFER.badge}</span>
+      {showDetail ? <>{" "}{OFFER.detail}</> : null}
     </p>
   )
 }
 
-/**
- * The Pro price as plain text: the offer price while an offer runs, else the
- * regular price. Use inside sentences and button labels. The first render
- * shows the regular price (pre-rendered HTML), then switches after mount.
- */
+/** The Pro price as text: the offer price while an offer runs, else the regular price. */
 export function ProPrice() {
-  const offer = useActiveOffer()
-  return <>{offer ? offer.price : OFFERS.regularPrice}</>
+  if (!OFFER) return <>{OFFERS.regularPrice}</>
+  return (
+    <>
+      <span className="promo-no-offer">{OFFERS.regularPrice}</span>
+      <span className="promo-offer">{OFFER.price}</span>
+    </>
+  )
 }

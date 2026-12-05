@@ -158,7 +158,7 @@ export default function Pricing({ hideHeader = false, className = "" }: PricingP
                 Lifetime license
               </span>
             </div>
-            <p className="relative mt-4 flex items-baseline gap-2">
+            <p className="relative mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <OfferPrice className="font-display text-5xl font-semibold tracking-tight text-foreground" />
               <span className="text-sm text-muted-foreground">one-time</span>
             </p>

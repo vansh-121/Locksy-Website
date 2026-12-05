@@ -1,78 +1,43 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Gift, X } from "lucide-react"
-import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
-import { activeOffer } from "@/lib/offers"
-import {
-  CHRISTMAS_PREVIEW_PARAM,
-  CHRISTMAS_THEME_RELEASED,
-  christmasSeasonLabel,
-  inChristmasSeason,
-} from "@/lib/seasonal"
+import { PRO_CHECKOUT_URL } from "@/lib/pro"
+import { christmasSeasonLabel } from "@/lib/seasonal"
+import { XMAS_DISMISS_KEY } from "@/lib/promo-prepaint"
 import { ProPrice } from "@/components/offer-banner"
 
-const DISMISS_KEY = "locksy-christmas-banner-dismissed"
-
-/**
- * True while the Christmas promotion should show. Decided after mount (the
- * site is pre-rendered, so the date has to be checked in the browser); the
- * server and first client render both show nothing, so hydration matches.
+/*
+ * The Christmas pill and section are always in the pre-rendered HTML; the
+ * <head> script in lib/promo-prepaint.ts sets data-xmas on <html> in season
+ * (or with ?preview=christmas), and the .promo-xmas* rules in app/globals.css
+ * show them, so nothing pops in after the page appears.
  */
-export function useChristmasSeason(): boolean {
-  const [on, setOn] = useState(false)
-  useEffect(() => {
-    let preview = false
-    try {
-      preview = new URLSearchParams(window.location.search).get("preview") === CHRISTMAS_PREVIEW_PARAM
-    } catch {
-      /* no URL API */
-    }
-    setOn(preview || (CHRISTMAS_THEME_RELEASED && inChristmasSeason()))
-  }, [])
-  return on
-}
 
-/** One-line announcement above the hero headline. Dismissed for the season. */
+/** One-line announcement above the hero headline. Closing it hides it for the season. */
 export function ChristmasBanner() {
-  const season = useChristmasSeason()
-  const [dismissed, setDismissed] = useState(true)
-
-  useEffect(() => {
-    if (!season) return
-    try {
-      setDismissed(localStorage.getItem(DISMISS_KEY) === christmasSeasonLabel())
-    } catch {
-      setDismissed(false)
-    }
-  }, [season])
-
-  // While an offer runs, the offer pill mentions the theme instead (offer-banner.tsx).
-  if (!season || dismissed || activeOffer()) return null
-
   const dismiss = () => {
-    setDismissed(true)
+    document.documentElement.setAttribute("data-xmas-hidden", "")
     try {
-      localStorage.setItem(DISMISS_KEY, christmasSeasonLabel())
+      localStorage.setItem(XMAS_DISMISS_KEY, christmasSeasonLabel())
     } catch {
       /* storage can be disabled */
     }
   }
 
   return (
-    <div className="mb-4 flex justify-center">
-      <div className="inline-flex items-center gap-1 rounded-full border border-[#b3122b]/30 bg-[#b3122b]/10 py-1 pl-3 pr-1 text-sm text-foreground">
+    <div className="promo-xmas-banner mb-4 flex justify-center px-2">
+      <div className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#b3122b]/30 bg-[#b3122b]/10 py-1 pl-3 pr-1 text-xs text-foreground sm:text-sm">
         <Gift className="h-4 w-4 flex-shrink-0 text-[#e0455a]" aria-hidden="true" />
-        <Link href="#christmas-theme" className="ml-1.5 hover:underline underline-offset-4">
-          New: a Christmas theme for your lock screen. Included with Pro
+        <Link href="#christmas-theme" className="ml-1.5 min-w-0 text-left hover:underline underline-offset-4">
+          New: a Christmas theme for your lock screen<span className="hidden sm:inline">. Included with Pro</span>
         </Link>
-        <ArrowRight className="ml-1 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+        <ArrowRight className="ml-1 hidden h-3.5 w-3.5 flex-shrink-0 text-muted-foreground sm:block" aria-hidden="true" />
         <button
           type="button"
           onClick={dismiss}
           aria-label="Hide the Christmas theme announcement"
-          className="ml-1 flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="ml-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -83,11 +48,8 @@ export function ChristmasBanner() {
 
 /** Homepage section with real screenshots of the Christmas theme. */
 export function ChristmasThemeSection() {
-  const season = useChristmasSeason()
-  if (!season) return null
-
   return (
-    <section id="christmas-theme" className="relative scroll-mt-24 py-14 md:py-20">
+    <section id="christmas-theme" className="promo-xmas relative scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="surface overflow-hidden p-6 md:p-10">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr]">

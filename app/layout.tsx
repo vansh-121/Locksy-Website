@@ -2,6 +2,7 @@ import type React from "react"
 import { Inter, DM_Sans, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { prePaintBrowserScript } from "@/lib/browsers"
+import { prePaintPromoScript } from "@/lib/promo-prepaint"
 import {
   metadata as seoMetadata,
   jsonLdWebsite,
@@ -42,6 +43,8 @@ export default function RootLayout({
         />
         {/* Detect the browser before first paint so install buttons don't flash "Chrome" */}
         <script dangerouslySetInnerHTML={{ __html: prePaintBrowserScript() }} />
+        {/* Decide offer and seasonal promos before first paint (no price or banner flash) */}
+        <script dangerouslySetInnerHTML={{ __html: prePaintPromoScript() }} />
         {/* RSS Feed Auto-Discovery */}
         <link
           rel="alternate"
