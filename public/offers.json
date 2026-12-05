@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "regularPrice": "$4.99",
+  "offer": {
+    "id": "xmas-2026",
+    "code": "XMAS10",
+    "percentOff": 10,
+    "price": "$4.49",
+    "badge": "Christmas offer",
+    "headline": "10% off Locksy Pro",
+    "detail": "Code XMAS10 is applied at checkout.",
+    "startsAt": "2026-12-01T00:00:00Z",
+    "endsAt": "2027-01-06T23:59:59Z"
+  }
+}

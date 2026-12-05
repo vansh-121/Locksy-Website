@@ -3,6 +3,8 @@
 import { useState, useRef, useEffect } from "react"
 import { Check, Minus, ChevronDown, ArrowUpRight, ShieldCheck } from "lucide-react"
 import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
+import { OfferNote, OfferPrice } from "@/components/offer-banner"
+import { CHRISTMAS_THEME_RELEASED, THEME_COUNT } from "@/lib/seasonal"
 import { ALL_BROWSERS } from "@/lib/browsers"
 import { useVisitorBrowser, BrowserIcon, BrowserName } from "@/components/install-buttons"
 import SectionHeading from "@/components/section-heading"
@@ -46,7 +48,8 @@ const PRO_FEATURES = [
   "Stealth mode disguise",
   "Weekly privacy reports",
   "Custom lock screen messages",
-  "All 6 themes",
+  `All ${THEME_COUNT} themes`,
+  ...(CHRISTMAS_THEME_RELEASED ? ["New: seasonal Christmas theme"] : []),
 ]
 
 export default function Pricing({ hideHeader = false, className = "" }: PricingProps = {}) {
@@ -155,11 +158,12 @@ export default function Pricing({ hideHeader = false, className = "" }: PricingP
                 Lifetime license
               </span>
             </div>
-            <p className="relative mt-4 flex items-baseline gap-2">
-              <span className="font-display text-5xl font-semibold tracking-tight text-foreground">{PRO_PRICE}</span>
+            <p className="relative mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <OfferPrice className="font-display text-5xl font-semibold tracking-tight text-foreground" />
               <span className="text-sm text-muted-foreground">one-time</span>
             </p>
             <p className="relative mt-2 text-sm text-muted-foreground">Pay once, use on up to 5 devices for life.</p>
+            <OfferNote className="relative mt-3 text-sm text-muted-foreground" />
 
             <a
               href={PRO_CHECKOUT_URL}
@@ -167,7 +171,7 @@ export default function Pricing({ hideHeader = false, className = "" }: PricingP
               rel="noopener noreferrer"
               className="btn-primary relative mt-8 w-full"
             >
-              Get Locksy Pro for {PRO_PRICE}
+              Get Locksy Pro
             </a>
 
             <div className="relative my-8 h-px bg-border" />

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { ArrowRight, Play, Star, Check } from "lucide-react"
 import { ALL_BROWSERS, PRIMARY_BROWSERS } from "@/lib/browsers"
 import { useVisitorBrowser, StoreNote, BrowserIcon, BrowserName, storeHref } from "@/components/install-buttons"
+import { ChristmasBanner } from "@/components/christmas-season"
 
 declare global {
   interface Window {
@@ -229,7 +230,7 @@ export default function Hero() {
   const others = visitor.detected ? ALL_BROWSERS.filter((b) => b.id !== browser.id) : ALL_BROWSERS
 
   return (
-    <section id="hero-section" className="relative overflow-hidden pt-24 pb-20 md:pt-28 md:pb-28">
+    <section id="hero-section" className="hero-top-offset relative overflow-hidden pb-20 md:pb-28">
       {/* Background: dotted grid fading out + top brand glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]" />
@@ -241,6 +242,8 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 md:px-6">
         <div className="mx-auto max-w-3xl text-center">
+          {/* Seasonal: shows 1 Dec – 6 Jan once the Christmas theme is released (lib/seasonal.ts) */}
+          <ChristmasBanner />
           {/* Social proof pill: real store numbers only */}
           <a
             href="#testimonials"

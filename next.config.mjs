@@ -38,16 +38,21 @@ const nextConfig = {
         destination: '/refund-policy',
         permanent: true,
       },
-      // Branded checkout route forwarding to Polar.sh
-      {
-        source: '/checkout',
-        destination: 'https://buy.polar.sh/polar_cl_h8dabKldTUY7gf2g9MfFicCSIn0Ghc34SadGc3xl1cI',
-        permanent: false,
-      },
+      // /checkout is handled by app/checkout/page.tsx, which forwards to Polar
+      // with the running offer's discount code (public/offers.json).
     ]
   },
   async headers() {
     return [
+      // The extension reads the current offer from here (src/js/remote-offers.js).
+      // Public data only; short cache so a changed offer shows within minutes.
+      {
+        source: '/offers.json',
+        headers: [
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Cache-Control', value: 'public, max-age=300, must-revalidate' },
+        ],
+      },
       {
         source: '/(.*)',
         headers: [

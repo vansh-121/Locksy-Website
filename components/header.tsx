@@ -6,6 +6,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronDown, Menu, X, ArrowUpRight, Wrench, BookOpen, LifeBuoy, History, Info, HelpCircle } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { TopAnnouncementBanner } from "@/components/top-announcement-banner"
 import { PRO_CHECKOUT_URL } from "@/lib/pro"
 import { ALL_BROWSERS, LOCKSY_LOGO_URL, type BrowserLink } from "@/lib/browsers"
 import { useVisitorBrowser, BrowserIcon, BrowserName, storeHref } from "@/components/install-buttons"
@@ -128,7 +129,9 @@ export default function Header() {
   }, [showInstall, showResources])
 
   return (
-    <header suppressHydrationWarning className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+    <header suppressHydrationWarning className="fixed inset-x-0 top-0 z-50">
+      <TopAnnouncementBanner />
+      <div className="px-3 pt-3 md:px-6 md:pt-4">
       <div
         className={`mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border px-3 py-2 pl-4 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 ${isScrolled || isMenuOpen
           ? "border-black/[0.08] bg-white/75 shadow-[0_10px_34px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.75)] dark:border-white/[0.14] dark:bg-[#0d0f14]/70 dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)]"
@@ -265,7 +268,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="mx-auto mt-2 max-w-5xl overflow-y-auto rounded-3xl border border-black/[0.08] bg-white/85 p-3 shadow-[0_16px_40px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.14] dark:bg-[#101218]/80 dark:shadow-[0_20px_48px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] min-[1180px]:hidden max-h-[calc(100vh-6rem)] animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="mx-auto mt-2 max-w-5xl overflow-y-auto rounded-3xl border border-black/[0.08] bg-white/85 p-3 shadow-[0_16px_40px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.14] dark:bg-[#101218]/80 dark:shadow-[0_20px_48px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] min-[1180px]:hidden max-h-[calc(100vh-6rem-var(--promo-bar-height))] animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col" aria-label="Mobile">
             {MOBILE_LINKS.map((l) => {
               const active = isLinkActive(l.href, pathname)
@@ -307,6 +310,7 @@ export default function Header() {
           </div>
         </div>
       )}
+      </div>
     </header>
   )
 }
