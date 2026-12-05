@@ -224,7 +224,9 @@
   html:not([data-xmas]) .promo-xmas,
   html[data-xmas] .promo-no-xmas,
   html:not([data-xmas]) .promo-xmas-banner,
+  html:not([data-xmas]) .promo-xmas-pill,
   html[data-xmas-hidden] .promo-xmas-banner,
+  html[data-xmas-hidden] .promo-xmas-pill,
   html[data-offer] .promo-xmas-banner {
     display: none !important;
   }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { ArrowRight, Play, Star, Check } from "lucide-react"
 import { ALL_BROWSERS, PRIMARY_BROWSERS } from "@/lib/browsers"
 import { useVisitorBrowser, StoreNote, BrowserIcon, BrowserName, storeHref } from "@/components/install-buttons"
+import { ChristmasBanner } from "@/components/christmas-season"
 
 declare global {
   interface Window {
@@ -241,6 +242,8 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 md:px-6">
         <div className="mx-auto max-w-3xl text-center">
+          {/* Seasonal: shows 1 Dec – 6 Jan once the Christmas theme is released (lib/seasonal.ts) */}
+          <ChristmasBanner />
           {/* Social proof pill: real store numbers only */}
           <a
             href="#testimonials"
