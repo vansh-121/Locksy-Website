@@ -19,7 +19,7 @@ export function ChristmasBanner() {
   const dismiss = () => {
     document.documentElement.setAttribute("data-xmas-hidden", "")
     try {
-      localStorage.setItem(XMAS_DISMISS_KEY, christmasSeasonLabel())
+      sessionStorage.setItem(XMAS_DISMISS_KEY, christmasSeasonLabel())
     } catch {
       /* storage can be disabled */
     }

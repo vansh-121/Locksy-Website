@@ -19,7 +19,7 @@ export function OfferBanner() {
   const dismiss = () => {
     document.documentElement.setAttribute("data-offer-hidden", "")
     try {
-      localStorage.setItem(OFFER_DISMISS_KEY, OFFER.id)
+      sessionStorage.setItem(OFFER_DISMISS_KEY, OFFER.id)
     } catch {
       /* storage can be disabled */
     }

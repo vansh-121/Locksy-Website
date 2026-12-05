@@ -24,7 +24,7 @@ export function TopAnnouncementBanner() {
     if (!OFFER) return
     document.documentElement.setAttribute("data-offer-hidden", "")
     try {
-      localStorage.setItem(OFFER_DISMISS_KEY, OFFER.id)
+      sessionStorage.setItem(OFFER_DISMISS_KEY, OFFER.id)
     } catch {
       /* storage can be disabled */
     }
@@ -33,7 +33,7 @@ export function TopAnnouncementBanner() {
   const dismissXmas = () => {
     document.documentElement.setAttribute("data-xmas-hidden", "")
     try {
-      localStorage.setItem(XMAS_DISMISS_KEY, christmasSeasonLabel())
+      sessionStorage.setItem(XMAS_DISMISS_KEY, christmasSeasonLabel())
     } catch {
       /* storage can be disabled */
     }
