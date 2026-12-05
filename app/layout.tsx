@@ -35,12 +35,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="overflow-x-clip" suppressHydrationWarning>
       <head>
-        {/* Prevent flash of dismissed sale banner & maintain hero spacing before React hydration */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{document.cookie='locksy_banner_dismissed=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';if(sessionStorage.getItem('locksy_banner_dismissed')==='true'||Date.now()>=1790812800000){document.documentElement.classList.add('banner-dismissed');document.write('<style id="banner-dismiss-style">#top-announcement-banner{display:none!important;}</style>');}}catch(e){}`,
-          }}
-        />
         {/* Detect the browser before first paint so install buttons don't flash "Chrome" */}
         <script dangerouslySetInnerHTML={{ __html: prePaintBrowserScript() }} />
         {/* Decide offer and seasonal promos before first paint (no price or banner flash) */}
@@ -124,3 +118,4 @@ export default function RootLayout({
     </html>
   )
 }
+

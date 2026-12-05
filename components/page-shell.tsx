@@ -159,7 +159,7 @@ export function DocLayout({
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 md:px-6 md:pb-24 lg:grid-cols-[220px_1fr] lg:gap-16">
       <aside className="hidden lg:block">
-        <nav aria-label="On this page" className="sticky top-28">
+        <nav aria-label="On this page" className="sticky top-[calc(7rem+var(--promo-bar-height))]">
           <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">On this page</p>
           <ol className="mt-4 space-y-2 border-l border-border">
             {toc.map((t, i) => (

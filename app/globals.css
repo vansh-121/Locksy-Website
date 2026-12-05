@@ -222,10 +222,52 @@
   html:not([data-offer]) .promo-offer-banner,
   html[data-offer-hidden] .promo-offer-banner,
   html:not([data-xmas]) .promo-xmas,
+  html[data-xmas] .promo-no-xmas,
   html:not([data-xmas]) .promo-xmas-banner,
   html[data-xmas-hidden] .promo-xmas-banner,
-  html[data-offer]:not([data-offer-hidden]) .promo-xmas-banner {
+  html[data-offer] .promo-xmas-banner {
     display: none !important;
+  }
+
+  /* Site-wide top announcement bar (default brand blue; festive crimson during Christmas). */
+  .promo-top-bar-offer {
+    background-color: color-mix(in srgb, var(--background) 92%, var(--highlight) 8%);
+    border-bottom: 1px solid color-mix(in srgb, var(--highlight) 25%, var(--border));
+    box-shadow: 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+  }
+  .promo-top-bar-offer .promo-bar-badge {
+    background-color: color-mix(in srgb, var(--highlight) 18%, transparent);
+    color: var(--highlight);
+  }
+  .promo-top-bar-offer .promo-bar-cta {
+    color: var(--highlight);
+  }
+
+  html[data-xmas] .promo-top-bar-offer,
+  .promo-top-bar-xmas {
+    background-color: color-mix(in srgb, var(--background) 93%, #b3122b 7%);
+    border-bottom: 1px solid color-mix(in srgb, #b3122b 20%, var(--border));
+    box-shadow: 0 1px 2px -1px rgba(179, 18, 43, 0.1);
+  }
+  html.dark[data-xmas] .promo-top-bar-offer,
+  html.dark .promo-top-bar-xmas {
+    background-color: color-mix(in srgb, var(--background) 93%, #ff8596 7%);
+    border-bottom: 1px solid color-mix(in srgb, #ff8596 20%, var(--border));
+    box-shadow: 0 1px 2px -1px rgba(255, 133, 150, 0.1);
+  }
+  html[data-xmas] .promo-top-bar-offer .promo-bar-badge {
+    background-color: rgba(179, 18, 43, 0.15);
+    color: #b3122b;
+  }
+  html.dark[data-xmas] .promo-top-bar-offer .promo-bar-badge {
+    background-color: rgba(255, 133, 150, 0.18);
+    color: #ff8596;
+  }
+  html[data-xmas] .promo-top-bar-offer .promo-bar-cta {
+    color: #b3122b;
+  }
+  html.dark[data-xmas] .promo-top-bar-offer .promo-bar-cta {
+    color: #ff8596;
   }
 
   /* Dot separators between the visible "Also for" text links. */
@@ -352,49 +394,44 @@ html.transitioning *::after {
   .animate-marquee-up { animation: none; }
 }
 
-/* ── Page offset below the fixed header ─────────────────────────────────
-   The early-bird announcement banner ended on Oct 1 2026, so the layout
-   script always adds `banner-dismissed`. The non-dismissed values are kept
-   for any future banner. */
+/* ── Page offset below the fixed header & optional top promo bar ─────────── */
 :root {
-  --header-height: 108px;
-  --page-top-spacing: 8rem;
+  --promo-bar-height: 0px;
+  --header-height: calc(72px + var(--promo-bar-height));
+  --page-top-spacing: calc(6.5rem + var(--promo-bar-height));
 }
 
 @media (min-width: 768px) {
   :root {
-    --header-height: 136px;
-    --page-top-spacing: 10rem;
+    --header-height: calc(80px + var(--promo-bar-height));
+    --page-top-spacing: calc(8rem + var(--promo-bar-height));
   }
 }
 
-html.banner-dismissed {
-  --header-height: 72px;
-  --page-top-spacing: 6.5rem;
+html[data-offer]:not([data-offer-hidden]),
+html[data-xmas]:not([data-xmas-hidden]):not([data-offer]) {
+  --promo-bar-height: 44px;
+}
+
+@media (min-width: 640px) {
+  html[data-offer]:not([data-offer-hidden]),
+  html[data-xmas]:not([data-xmas-hidden]):not([data-offer]) {
+    --promo-bar-height: 40px;
+  }
+}
+
+.hero-top-offset {
+  padding-top: calc(6rem + var(--promo-bar-height));
+  transition: padding-top 0.25s ease-out;
 }
 
 @media (min-width: 768px) {
-  html.banner-dismissed {
-    --header-height: 80px;
-    --page-top-spacing: 8rem;
+  .hero-top-offset {
+    padding-top: calc(7rem + var(--promo-bar-height));
   }
 }
 
 .page-top-offset {
   padding-top: var(--page-top-spacing) !important;
   transition: padding-top 0.25s ease-out;
-}
-
-html.banner-dismissed #top-announcement-banner {
-  display: none !important;
-}
-
-html.banner-dismissed .page-top-offset {
-  padding-top: 6.5rem !important;
-}
-
-@media (min-width: 768px) {
-  html.banner-dismissed .page-top-offset {
-    padding-top: 8rem !important;
-  }
 }
