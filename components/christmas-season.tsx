@@ -29,8 +29,8 @@ export function ChristmasBanner() {
     <div className="promo-xmas-pill mb-4 flex justify-center px-2">
       <div className="inline-flex max-w-full items-center gap-1 rounded-full border border-highlight/30 bg-highlight/10 py-1 pl-3 pr-1 text-xs text-foreground sm:text-sm">
         <Gift className="h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
-        <Link href="#christmas-theme" className="ml-1.5 min-w-0 text-left hover:underline underline-offset-4">
-          New: a Christmas theme for your lock screen<span className="hidden sm:inline">. Included with Pro</span>
+        <Link href="#christmas-theme" className="ml-1.5 min-w-0 text-left hover:underline underline-offset-4 font-medium text-highlight">
+          New: a Christmas theme for your lock screen<span className="hidden sm:inline font-normal text-foreground/80">. Included with Pro</span>
         </Link>
         <ArrowRight className="ml-1 hidden h-3.5 w-3.5 flex-shrink-0 text-highlight/80 sm:block" aria-hidden="true" />
         <button
