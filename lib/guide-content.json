@@ -1,6 +1,6 @@
 {
-  "version": "3.7.5",
-  "updated": "2026-12-02",
+  "version": "3.7.6",
+  "updated": "2026-12-05",
   "title": "Locksy User Guide",
   "tagline": "Everything Locksy does, in plain English — from installing it to locking your first tab to catching someone who tries to snoop.",
   "chapters": [
@@ -400,7 +400,7 @@
             ["Webcam intruder photos", "3 stored", "Unlimited"],
             ["Real-time intruder alerts", "—", "Yes"],
             ["Privacy Blur Shield", "Basic auto-masking", "Custom strength, per-site rules, trusted list"],
-            ["Color Themes", "Classic Light & Dark", "All 6 Palettes (Classic, Ocean, Forest, Ember, Rose)"],
+            ["Color Themes", "Classic Light & Dark", "All 7 Palettes (Classic, Ocean, Forest, Ember, Rose, Christmas)"],
             ["Stealth Mode", "—", "Yes"],
             ["Startup Session Lock", "—", "Yes"],
             ["Weekly Privacy Reports", "—", "Yes"],
