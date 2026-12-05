@@ -47,41 +47,41 @@ export function TopAnnouncementBanner() {
           aria-label={OFFER.badge}
           className="promo-offer-banner promo-top-bar promo-top-bar-offer relative w-full border-b backdrop-blur-xl"
         >
-          <div className="mx-auto flex min-h-10 max-w-6xl items-center justify-center px-10 py-1.5 sm:px-12">
+          <div className="mx-auto flex h-10 max-w-6xl items-center justify-between gap-2 pl-3 pr-1.5 sm:justify-center sm:px-12">
             <a
               href={PRO_CHECKOUT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs sm:text-[13px]"
+              className="group flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap text-xs sm:flex-initial sm:gap-2 sm:text-[13px]"
             >
-              <Gift className="promo-xmas h-3.5 w-3.5 shrink-0 text-[#c81d38] dark:text-[#ff6b7f]" aria-hidden="true" />
-              <Tag className="promo-no-xmas h-3.5 w-3.5 shrink-0 text-highlight" aria-hidden="true" />
+              <Gift className="promo-xmas hidden h-3.5 w-3.5 shrink-0 text-[#c81d38] dark:text-[#ff6b7f] min-[400px]:inline-block" aria-hidden="true" />
+              <Tag className="promo-no-xmas hidden h-3.5 w-3.5 shrink-0 text-highlight min-[400px]:inline-block" aria-hidden="true" />
               <span className="promo-bar-badge inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-medium">
                 {OFFER.badge}
               </span>
-              <span className="text-foreground/90">
-                {OFFER.percentOff}% off Pro
-                <span className="hidden sm:inline"> ({OFFER.price} lifetime)</span>
-                {" "}with code{" "}
+              <span className="min-w-0 truncate text-foreground/90">
+                {OFFER.percentOff}% off
+                <span className="hidden sm:inline"> Pro ({OFFER.price} lifetime) with code</span>
+                <span className="sm:hidden"> ·</span>{" "}
                 <strong className="font-mono font-semibold text-foreground">{OFFER.code}</strong>
                 <span className="promo-xmas hidden lg:inline text-muted-foreground">
                   {" "}· includes the Christmas theme
                 </span>
               </span>
-              <span className="promo-bar-cta inline-flex shrink-0 items-center gap-1 font-medium underline-offset-4 group-hover:underline">
+              <span className="promo-bar-cta inline-flex shrink-0 items-center gap-0.5 font-medium underline-offset-4 group-hover:underline sm:gap-1">
                 Get Pro
                 <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </a>
+            <button
+              type="button"
+              onClick={dismissOffer}
+              aria-label={`Hide the ${OFFER.badge} banner`}
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground sm:absolute sm:right-3 sm:top-1/2 sm:-translate-y-1/2"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={dismissOffer}
-            aria-label={`Hide the ${OFFER.badge} banner`}
-            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground sm:right-3"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
         </div>
       )}
 
@@ -90,33 +90,36 @@ export function TopAnnouncementBanner() {
         aria-label="Christmas theme announcement"
         className="promo-xmas-banner promo-top-bar promo-top-bar-xmas relative w-full border-b backdrop-blur-xl"
       >
-        <div className="mx-auto flex min-h-10 max-w-6xl items-center justify-center px-10 py-1.5 sm:px-12">
+        <div className="mx-auto flex h-10 max-w-6xl items-center justify-between gap-2 pl-3 pr-1.5 sm:justify-center sm:px-12">
           <Link
             href="/#christmas-theme"
-            className="group inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs sm:text-[13px]"
+            className="group flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap text-xs sm:flex-initial sm:gap-2 sm:text-[13px]"
           >
-            <Gift className="h-3.5 w-3.5 shrink-0 text-[#c81d38] dark:text-[#ff6b7f]" aria-hidden="true" />
+            <Gift className="hidden h-3.5 w-3.5 shrink-0 text-[#c81d38] dark:text-[#ff6b7f] min-[400px]:inline-block" aria-hidden="true" />
             <span className="inline-flex shrink-0 items-center rounded-full bg-[#b3122b]/15 px-2 py-0.5 text-[11px] font-medium text-[#a31027] dark:bg-[#e0455a]/20 dark:text-[#ff8596]">
               New
             </span>
-            <span className="text-foreground/90">
-              Christmas theme for your lock screen
-              <span className="hidden sm:inline text-muted-foreground"> · Included with Pro</span>
+            <span className="min-w-0 truncate text-foreground/90">
+              Christmas theme
+              <span className="hidden sm:inline"> for your lock screen</span>
+              <span className="sm:hidden text-muted-foreground"> · Pro</span>
+              <span className="hidden md:inline text-muted-foreground"> · Included with Pro</span>
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1 font-medium text-[#b3122b] underline-offset-4 group-hover:underline dark:text-[#ff8596]">
-              See preview
+            <span className="inline-flex shrink-0 items-center gap-0.5 font-medium text-[#b3122b] underline-offset-4 group-hover:underline dark:text-[#ff8596] sm:gap-1">
+              <span className="hidden sm:inline">See preview</span>
+              <span className="sm:hidden">Preview</span>
               <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
           </Link>
+          <button
+            type="button"
+            onClick={dismissXmas}
+            aria-label="Hide the Christmas theme banner"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground sm:absolute sm:right-3 sm:top-1/2 sm:-translate-y-1/2"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={dismissXmas}
-          aria-label="Hide the Christmas theme banner"
-          className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground sm:right-3"
-        >
-          <X className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
       </div>
     </>
   )

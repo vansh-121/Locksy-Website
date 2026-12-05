@@ -412,14 +412,7 @@ html.transitioning *::after {
 
 html[data-offer]:not([data-offer-hidden]),
 html[data-xmas]:not([data-xmas-hidden]):not([data-offer]) {
-  --promo-bar-height: 44px;
-}
-
-@media (min-width: 640px) {
-  html[data-offer]:not([data-offer-hidden]),
-  html[data-xmas]:not([data-xmas-hidden]):not([data-offer]) {
-    --promo-bar-height: 40px;
-  }
+  --promo-bar-height: 41px;
 }
 
 .hero-top-offset {
