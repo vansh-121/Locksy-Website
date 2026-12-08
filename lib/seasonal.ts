@@ -10,7 +10,7 @@
  *
  * Preview before release: add ?preview=christmas to any URL.
  */
-export const CHRISTMAS_THEME_RELEASED = false
+export const CHRISTMAS_THEME_RELEASED = true
 
 /** Number of themes in the extension (Christmas adds one). */
 export const THEME_COUNT = CHRISTMAS_THEME_RELEASED ? 7 : 6
