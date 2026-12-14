@@ -17,7 +17,8 @@ import {
     MessageCircle,
     KeyRound,
     MonitorSmartphone,
-    Receipt
+    Receipt,
+    Building2
 } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -71,10 +72,10 @@ const QUICK_ACTIONS = [
         href: "https://github.com/vansh-121/Locksy/issues",
     },
     {
-        title: "General Support",
-        description: "Need help with Locksy?",
-        icon: Heart,
-        href: "mailto:support@locksy.dev",
+        title: "Team & Enterprise",
+        description: "15–50+ device licenses & invoices",
+        icon: Building2,
+        href: "/enterprise#inquiry",
     },
     {
         title: "WhatsApp Channel",
@@ -230,9 +231,9 @@ Timestamp: ${new Date().toISOString()}
                             </div>
                             <div className="surface p-6">
                                 <IconTile icon={MonitorSmartphone} />
-                                <h3 className="mt-5 text-lg font-semibold text-foreground">5-Device Limit Reached</h3>
+                                <h3 className="mt-5 text-lg font-semibold text-foreground">Device Limit Reached</h3>
                                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                                    Locksy Pro works on up to 5 devices. Open the Locksy popup and go to <strong className="font-medium text-foreground">Settings → Pro → Device Manager</strong> to see active slots and remove an old browser or machine yourself.
+                                    Locksy Pro covers 5 devices, Team covers 15, and Business covers 50. Open the Locksy popup and go to <strong className="font-medium text-foreground">Settings → Pro → Device Manager</strong> to see active seats and release an old browser or machine yourself.
                                 </p>
                             </div>
                             <div className="surface p-6">

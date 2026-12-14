@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { label: "Features", href: "/#features" },
   { label: "Security", href: "/security" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Teams", href: "/enterprise" },
   { label: "Compare", href: "/compare" },
   { label: "Blog", href: "/blog" },
 ]
