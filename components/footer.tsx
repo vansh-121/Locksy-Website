@@ -179,6 +179,15 @@ export default function Footer() {
             >
               <img src="https://sellwithboost.com/badge/listing-dark.svg" alt="Listed on Sell With Boost" style={{ height: "32px", width: "auto" }} />
             </a>
+            <a
+              href="https://buildlist.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-80 hover:opacity-100 transition-opacity"
+              title="Featured on Buildlist"
+            >
+              <img src="https://buildlist.io/badge.svg" alt="Featured on Buildlist" style={{ height: "32px", width: "auto" }} />
+            </a>
           </div>
         </div>
       </div>
