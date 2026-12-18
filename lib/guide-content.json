@@ -203,7 +203,7 @@
           "head": ["If you want to…", "Use", "Plan"],
           "rows": [
             ["Be covered when you step away from your desk", "Auto-Lock Timer", "Free (10 min) / Pro (custom)"],
-            ["Keep tabs shut during work hours or overnight", "Scheduled Locking", "Free"],
+            ["Keep tabs shut during work hours or overnight", "Scheduled Locking", "Pro"],
             ["Protect tabs your browser restores on launch", "Startup Session Lock", "Pro"],
             ["Always protect a particular website", "Domain Lock (chapter 5)", "Free (3) / Pro (unlimited)"]
           ]
@@ -384,7 +384,7 @@
       "blocks": [
         {
           "type": "prose",
-          "body": "You can protect your tabs properly without paying anything. The free plan includes password locking, biometric unlock, right-click menus, scheduled locking and incognito support. Pro lifts the limits and adds the automation features below. It's a single $4.99 payment, once, for good."
+          "body": "You can protect your tabs properly without paying anything. The free plan includes password locking, biometric unlock, right-click menus, auto-lock and incognito support. Pro lifts the limits and adds the automation features below. It's a single $4.99 payment, once, for good."
         },
         {
           "type": "table",
@@ -396,7 +396,7 @@
             ["Domain locks", "3 sites", "Unlimited"],
             ["Lock All Tabs shortcut", "3 uses total", "Unlimited"],
             ["Auto-lock timer", "Fixed 10 minutes", "Any length, up to 8 hours"],
-            ["Scheduled locking", "Yes", "Yes"],
+            ["Scheduled locking", "—", "Yes"],
             ["Webcam intruder photos", "3 stored", "Unlimited"],
             ["Real-time intruder alerts", "—", "Yes"],
             ["Privacy Blur Shield", "Basic auto-masking", "Custom strength, per-site rules, trusted list"],
