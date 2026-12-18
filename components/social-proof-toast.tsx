@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2, X, ArrowUpRight } from "lucide-react"
-import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
+import { PRO_CHECKOUT_URL } from "@/lib/pro"
+import { ProPrice } from "@/components/offer-banner"
 import { LOCKSY_LOGO_URL } from "@/lib/browsers"
 
 interface BuyerProfile {
@@ -54,9 +55,9 @@ const BUYER_PROFILES: BuyerProfile[] = [
   { name: "Faisal A.", location: "Dubai, UAE", flag: "🇦🇪" },
 ]
 
-const PURCHASE_ACTIONS = [
+const PURCHASE_ACTIONS: React.ReactNode[] = [
   "Purchased Locksy Pro Lifetime",
-  `Unlocked Locksy Pro (${PRO_PRICE})`,
+  <>Unlocked Locksy Pro (<ProPrice />)</>,
   "Claimed Lifetime Pro License",
   "Purchased Locksy Pro (5 Devices)",
   "Upgraded to Lifetime Pro",
@@ -67,7 +68,7 @@ interface PurchaseEvent {
   name: string
   location: string
   flag: string
-  action: string
+  action: React.ReactNode
   timeAgo: string
 }
 

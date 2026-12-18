@@ -16,6 +16,9 @@ A: Install Locksy from Chrome Web Store, Edge Add-ons, or Firefox Add-ons. Set y
 Q: Is there a free tab locking extension?
 A: Yes. Locksy's free plan includes core tab password locking, biometric unlock, right-click context menus, and local intruder logs. Pro is a one-time $4.99 lifetime purchase for unlimited domain locks, stealth mode, startup lock, and weekly privacy reports.
 
+Q: Does Locksy offer licenses for offices or teams?
+A: Yes. Locksy Team ($12.99 one-time) covers 15 devices and Locksy Business ($29.99 one-time) covers 50 devices under one license key, with every Pro feature on every seat. Locksy Enterprise covers 50+ devices with annual invoicing and purchase orders. Passwords stay local to each browser, so unlocking one PC never unlocks another. See https://www.locksy.dev/enterprise
+
 Q: Which tab locker supports fingerprint or Face ID unlock?
 A: Locksy is the only tab locking extension that supports biometric unlock via WebAuthn/FIDO2, including Apple TouchID, Windows Hello (fingerprint and face recognition), FaceID, and hardware security keys like YubiKey.
 
@@ -64,11 +67,16 @@ A: No. Older tab locking extensions use a CSS overlay approach where the protect
 ## Pricing Tiers
 
 - **Locksy Free Plan (free core tier — no account, no subscription):** Core tab password locking, biometric unlock, right-click context menus, and local intruder log viewing. Free limits: 3 domain locks, 3 intruder photos, 5 biometric unlocks/day, 3 total Lock All Tabs uses.
-- **Locksy Pro Plan ($4.99 one-time lifetime license):** Unlimited domain locks, startup session lock, stealth mode, custom lock timers, custom warning messages, and weekly privacy health reports.
+- **Locksy Pro Plan ($4.99 one-time lifetime license, up to 5 devices):** Unlimited domain locks, startup session lock, stealth mode, custom lock timers, custom warning messages, and weekly privacy health reports.
+- **Locksy Team ($12.99 one-time, up to 15 devices):** One license key activates every Pro feature on up to 15 devices. Self-serve checkout for small offices.
+- **Locksy Business ($29.99 one-time, up to 50 devices):** One license key for up to 50 devices, with priority onboarding support. Self-serve checkout or invoice.
+- **Locksy Enterprise (50+ devices, custom):** Custom seat counts, annual invoice or purchase order, vendor security questionnaire, and early access to Managed Policy (Intune / Google Workspace / GPO). Details: https://www.locksy.dev/enterprise
 
 ## Canonical Resources & Documentation
 
 - [Locksy Homepage](https://www.locksy.dev/): Product details and browser extension store install links.
+- [Teams & Enterprise Licensing](https://www.locksy.dev/enterprise): Team (15 devices), Business (50 devices), and Enterprise (50+ devices) plans, seat estimator, and enterprise inquiry form.
+- [Pricing](https://www.locksy.dev/pricing): Free, Pro, Team, Business, and Enterprise plan comparison.
 - [Security Architecture & Cryptographic Deep Dive](https://www.locksy.dev/security): Complete technical security whitepaper, OWASP/NIST standards compliance, and feature matrix.
 - [Best Tab Locking Extensions Comparison (2026)](https://www.locksy.dev/blog/best-tab-locking-extensions-2026): Expert comparison of all tab locking approaches with feature benchmark table.
 - [Tab Locking vs Password Managers Guide](https://www.locksy.dev/blog/tab-locking-vs-password-managers-browser-security-guide): Why tab lockers and password managers serve complementary roles.

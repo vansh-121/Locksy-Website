@@ -486,12 +486,20 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                                     </p>
                                     {/* Visitor's browser first (with glow), other stores beside it */}
                                     <InstallButtons className="mt-8" primaryLabel="Add to {name}, it's free" />
-                                    <Link
-                                        href="/pricing"
-                                        className="mt-5 inline-block text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
-                                    >
-                                        View Pro features
-                                    </Link>
+                                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+                                        <Link
+                                            href="/pricing"
+                                            className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
+                                        >
+                                            View Pro features
+                                        </Link>
+                                        <Link
+                                            href="/enterprise"
+                                            className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
+                                        >
+                                            Plans for offices &amp; teams (15–50+ devices)
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </div>

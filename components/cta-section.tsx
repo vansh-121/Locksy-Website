@@ -33,6 +33,14 @@ export default function CTASection() {
               </Link>
             </p>
 
+            <p className="mx-auto mt-8 max-w-lg text-sm text-muted-foreground">
+              Rolling Locksy out across an office, clinic, or school? One license key covers 15 devices, 50 devices, or 50+ on
+              invoice.{" "}
+              <Link href="/enterprise" className="font-medium text-foreground underline underline-offset-4">
+                See Team &amp; Enterprise plans
+              </Link>
+            </p>
+
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <Link href="/contact" className="hover:text-foreground transition-colors">Contact support</Link>
               <Link href="/privacy-policy" className="hover:text-foreground transition-colors">Privacy policy</Link>

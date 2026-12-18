@@ -67,7 +67,7 @@ export default function SuccessClient() {
             step: "03",
             icon: Key,
             title: "Paste & Unlock Pro",
-            description: "Click 'Activate License' (or Settings → License), paste your key, and click Activate. All Pro features unlock instantly on up to 5 devices."
+            description: "Click 'Activate License' (or Settings → License), paste your key, and click Activate. All Pro features unlock instantly on every device your plan covers (Pro 5, Team 15, Business 50)."
         }
     ]
 
@@ -245,7 +245,7 @@ export default function SuccessClient() {
 
                             <span className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground md:self-auto">
                                 <Laptop className="h-3.5 w-3.5 text-highlight" aria-hidden="true" />
-                                <span>Works across 5 devices</span>
+                                <span>Pro 5 · Team 15 · Business 50 devices</span>
                             </span>
                         </div>
 
@@ -296,7 +296,7 @@ export default function SuccessClient() {
                             Everything Unlocked in Your <span className="text-highlight">Lifetime License</span>
                         </h2>
                         <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
-                            You now own every single premium tab privacy and security feature across 5 devices with zero subscription renewals.
+                            You now own every premium tab privacy and security feature on every device your key covers, with zero subscription renewals.
                         </p>
                     </div>
 

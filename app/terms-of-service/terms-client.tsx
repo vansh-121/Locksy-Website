@@ -22,7 +22,7 @@ export default function TermsOfServiceClient() {
             icon: Globe,
             title: "Description of Service",
             content: [
-                "Locksy is a browser extension that provides password-based tab protection for all major browsers, including Chrome, Edge, Firefox, Brave, Opera, and Vivaldi. It is available in a Free Core version with an optional lifetime Pro upgrade.",
+                "Locksy is a browser extension that provides password-based tab protection for all major browsers, including Chrome, Edge, Firefox, Brave, Opera, and Vivaldi. It is available in a Free Core version with an optional lifetime Pro upgrade (up to 5 devices), plus multi-seat Team (15 devices), Business (50 devices), and Enterprise (50+ devices) licenses for organizations.",
                 "The Extension allows users to lock browser tabs with a master password, set auto-lock timers, schedule locking periods, lock entire domains, use biometric authentication (via WebAuthn/FIDO2), right-click context menus for quick locking, stealth mode to disguise locked tabs, and toggle between light and dark themes.",
                 "All data processing occurs entirely on the user's device. No personal data, passwords, or browsing activity is transmitted to any external server."
             ]

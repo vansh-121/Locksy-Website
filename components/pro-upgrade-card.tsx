@@ -1,6 +1,8 @@
 import Link from "next/link"
 import {
+  ArrowRight,
   Blend,
+  Building2,
   Camera,
   Clock,
   EyeOff,
@@ -15,7 +17,7 @@ import {
   Zap,
 } from "lucide-react"
 
-import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
+import { BUSINESS_PRICE, PRO_CHECKOUT_URL, PRO_PRICE, TEAM_PRICE } from "@/lib/pro"
 import { OfferNote, OfferPrice, ProPrice } from "@/components/offer-banner"
 
 /**
@@ -106,6 +108,19 @@ export default function ProUpgradeCard({
               <Link href="/pricing" className="mt-3 text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground">
                 Compare free and Pro
               </Link>
+              <div className="mt-5 border-t border-border pt-4 text-left">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+                  <Building2 className="h-3.5 w-3.5 flex-shrink-0 text-highlight" aria-hidden="true" />
+                  Buying for an office?
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  One key for 15 devices ({TEAM_PRICE}), 50 devices ({BUSINESS_PRICE}), or 50+ on invoice.
+                </p>
+                <Link href="/enterprise" className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline">
+                  See Team &amp; Enterprise plans
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

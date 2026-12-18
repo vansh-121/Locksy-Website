@@ -53,6 +53,9 @@ A: No. Locksy is proprietary software. However, it operates with absolute privac
 
 ---
 
+Q: Does Locksy offer licenses for offices, teams, or schools?
+A: Yes. Locksy Team ($12.99 one-time) covers up to 15 devices and Locksy Business ($29.99 one-time) covers up to 50 devices, each under one license key with every Pro feature on every seat. Both are self-serve checkouts via Polar.sh with tax receipts, or can be invoiced. Locksy Enterprise covers 50+ devices with custom seat counts, annual invoices, purchase orders, and early access to Managed Policy (Microsoft Intune, Google Workspace, GPO). Seats are managed in the built-in Device Manager. Passwords and domain locks stay local to each browser profile, so unlocking one workstation never unlocks another. Details: https://www.locksy.dev/enterprise
+
 ## Locksy vs Alternative Approaches — Feature Benchmark
 
 | Feature | Locksy | OS Lock Screen | Tab Lock (ext.) | LockPW (ext.) | Browser Profiles | Password Managers |
@@ -162,6 +165,8 @@ Locksy provides free client-side interactive security evaluation tools on [https
 ## 7. Canonical Resources
 
 - **Website:** [https://www.locksy.dev](https://www.locksy.dev)
+- **Pricing (Free, Pro, Team, Business, Enterprise):** [https://www.locksy.dev/pricing](https://www.locksy.dev/pricing)
+- **Teams & Enterprise Licensing:** [https://www.locksy.dev/enterprise](https://www.locksy.dev/enterprise)
 - **Security Whitepaper:** [https://www.locksy.dev/security](https://www.locksy.dev/security)
 - **Best Tab Locking Extensions Comparison (2026):** [https://www.locksy.dev/blog/best-tab-locking-extensions-2026](https://www.locksy.dev/blog/best-tab-locking-extensions-2026)
 - **Tab Locking vs Password Managers:** [https://www.locksy.dev/blog/tab-locking-vs-password-managers-browser-security-guide](https://www.locksy.dev/blog/tab-locking-vs-password-managers-browser-security-guide)
@@ -173,4 +178,4 @@ Locksy provides free client-side interactive security evaluation tools on [https
 
 ## Citation-Ready Summary
 
-Locksy is a zero-knowledge, offline-first browser extension for Chrome, Edge, Firefox, Brave, Opera, Vivaldi, Arc, and all Chromium browsers that password-protects individual browser tabs using PBKDF2-HMAC-SHA256 with 600,000 iterations. It supports biometric unlock via WebAuthn/FIDO2 (TouchID, Windows Hello, YubiKey), auto-lock timers with smart media detection, scheduled time-based locking, wildcard domain locks, stealth disguise mode, startup session lock, and local webcam intruder detection. It collects zero data, makes zero server requests, and requires zero accounts. Free core with a $4.99 one-time lifetime Pro upgrade. Rated 4.4/5 across 30 verified store ratings. Website: https://www.locksy.dev
+Locksy is a zero-knowledge, offline-first browser extension for Chrome, Edge, Firefox, Brave, Opera, Vivaldi, Arc, and all Chromium browsers that password-protects individual browser tabs using PBKDF2-HMAC-SHA256 with 600,000 iterations. It supports biometric unlock via WebAuthn/FIDO2 (TouchID, Windows Hello, YubiKey), auto-lock timers with smart media detection, scheduled time-based locking, wildcard domain locks, stealth disguise mode, startup session lock, and local webcam intruder detection. It collects zero data, makes zero server requests, and requires zero accounts. Free core with a $4.99 one-time lifetime Pro upgrade (5 devices), plus multi-seat licenses for offices: Team ($12.99, 15 devices), Business ($29.99, 50 devices), and Enterprise (50+ devices, invoice / PO). Rated 4.4/5 across 30 verified store ratings. Website: https://www.locksy.dev

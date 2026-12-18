@@ -9,7 +9,11 @@ export interface FAQItem {
 export const faqData: FAQItem[] = [
   {
     question: "How many devices can I use my Locksy Pro license on?",
-    answer: "Each Locksy Pro Lifetime license allows up to 5 active device/browser installations at the same time. You can use it across your personal laptop, desktop, and work computers. If you ever upgrade, reset, or reinstall your OS, you can easily free up and transfer slots using the built-in Device Manager inside the Locksy popup.",
+    answer: "Each Locksy Pro Lifetime license allows up to 5 active device/browser installations at the same time. You can use it across your personal laptop, desktop, and work computers. If you ever upgrade, reset, or reinstall your OS, you can easily free up and transfer slots using the built-in Device Manager inside the Locksy popup. Need more than 5? Locksy Team covers 15 devices and Locksy Business covers 50 under one key.",
+  },
+  {
+    question: "Does Locksy have plans for offices, teams, and schools?",
+    answer: "Yes. Locksy Team ($12.99 one-time) covers up to 15 devices and Locksy Business ($29.99 one-time) covers up to 50 devices, each under a single license key with every Pro feature on every seat. Both are self-serve checkouts with tax receipts. Locksy Enterprise covers 50+ devices with custom seat counts, annual invoices, and purchase orders. Seats are managed from the built-in Device Manager, and passwords stay local to each browser, so unlocking one PC never unlocks another. See the Teams & Enterprise page at locksy.dev/enterprise.",
   },
 
   {
@@ -106,7 +110,7 @@ export const faqData: FAQItem[] = [
   },
   {
     question: "Can I use Locksy on my work computer?",
-    answer: "Absolutely! Locksy is perfect for shared or work computers. Lock sensitive tabs when stepping away, and no one can access them without your password. It's 100% offline and private.",
+    answer: "Absolutely! Locksy is perfect for shared or work computers. Lock sensitive tabs when stepping away, and no one can access them without your password. It's 100% offline and private. If your company wants it on every workstation, the Team (15 devices), Business (50 devices), and Enterprise (50+ devices) plans cover the whole office with one license key.",
   },
   {
     question: "What is Locksy's threat model, and what are its limits?",
