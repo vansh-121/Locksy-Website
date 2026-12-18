@@ -32,7 +32,7 @@ import {
 import { Callout, IconTile, PageHero, PageSection, RelatedLinks } from "@/components/page-shell"
 import SectionHeading from "@/components/section-heading"
 import SeatEstimator from "@/components/seat-estimator"
-import { TEAM_PLANS, type PlanKey } from "@/lib/pro"
+import { BUSINESS_CHECKOUT_URL, TEAM_CHECKOUT_URL, TEAM_PLANS, type PlanKey } from "@/lib/pro"
 import { ENTERPRISE_FAQ } from "@/lib/enterprise-data"
 
 const IT_PILLARS = [
@@ -137,16 +137,45 @@ const MANAGED_POLICY_SAMPLE = `{
   "settingsLocked": true
 }`
 
+const INQUIRY_NEEDS = [
+  { value: "custom-seats", label: "Custom seat count (50+ devices)" },
+  { value: "invoice", label: "Invoice / Purchase Order (PO)" },
+  { value: "security-review", label: "Security review / vendor questionnaire" },
+  { value: "mdm", label: "Managed Policy / MDM early access" },
+  { value: "other", label: "Something else" },
+] as const
+
+type InquiryNeed = (typeof INQUIRY_NEEDS)[number]["value"]
+
+const BILLING_OPTIONS = [
+  "Invoice / Purchase Order (PO)",
+  "Card payment (custom-priced checkout)",
+  "Not sure yet",
+] as const
+
+function needLabel(need: InquiryNeed): string {
+  return INQUIRY_NEEDS.find((n) => n.value === need)?.label ?? need
+}
+
+/**
+ * Team & Business packs are bought directly via Polar. If a visitor still lands
+ * here with one of those plans (e.g. "Need an invoice?" from the seat estimator,
+ * or /checkout fallback), treat it as an invoice/PO request for that seat count.
+ */
+function needForPlan(plan: PlanKey): InquiryNeed {
+  return plan === "team" || plan === "business" ? "invoice" : "custom-seats"
+}
+
 function normalizePlan(raw: string | null): PlanKey {
   const v = (raw ?? "").toLowerCase()
   if (v === "team" || v === "business" || v === "enterprise" || v === "pro") return v
-  return "team"
+  return "enterprise"
 }
 
 function QueryPrefill({
   onSync,
 }: {
-  onSync: (plan: PlanKey, seats: string, isEnterprise: boolean) => void
+  onSync: (plan: PlanKey, seats: string) => void
 }) {
   const searchParams = useSearchParams()
 
@@ -157,14 +186,14 @@ function QueryPrefill({
 
     const resolvedPlan = normalizePlan(planParam)
     const parsedSeats = seatsParam
-      ? Math.max(1, Number.parseInt(seatsParam, 10) || 15)
-      : resolvedPlan === "business"
-        ? 50
-        : resolvedPlan === "enterprise"
-          ? 100
-          : 15
+      ? Math.max(1, Number.parseInt(seatsParam, 10) || 50)
+      : resolvedPlan === "team"
+        ? 15
+        : resolvedPlan === "business"
+          ? 50
+          : 100
 
-    onSync(resolvedPlan, String(parsedSeats), resolvedPlan === "enterprise")
+    onSync(resolvedPlan, String(parsedSeats))
   }, [searchParams, onSync])
 
   return null
@@ -175,30 +204,28 @@ export default function EnterpriseClient() {
     name: "",
     email: "",
     company: "",
-    seats: "15",
-    plan: "team" as PlanKey,
-    pathway: "Self-serve license key",
+    seats: "",
+    need: "custom-seats" as InquiryNeed,
+    billing: BILLING_OPTIONS[0] as string,
     message: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState("")
 
-  const handleQuerySync = useCallback((plan: PlanKey, seats: string, isEnterprise: boolean) => {
+  const handleQuerySync = useCallback((plan: PlanKey, seats: string) => {
     setFormData((prev) => ({
       ...prev,
-      plan,
       seats,
-      pathway: isEnterprise ? "Invoice / Purchase Order (PO)" : prev.pathway,
+      need: needForPlan(plan),
     }))
   }, [])
 
   const handlePrefillInquiry = (plan: PlanKey, seats: number) => {
     setFormData((prev) => ({
       ...prev,
-      plan,
       seats: seats >= 100 ? "100+" : String(seats),
-      pathway: plan === "enterprise" ? "Invoice / Purchase Order (PO)" : "Self-serve license key",
+      need: needForPlan(plan),
     }))
     const el = document.getElementById("inquiry")
     if (el) {
@@ -226,18 +253,18 @@ export default function EnterpriseClient() {
         },
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
-          subject: `Locksy ${formData.plan.toUpperCase()} Inquiry (${formData.seats} devices) — ${formData.company || formData.name}`,
+          subject: `Locksy Enterprise Inquiry: ${needLabel(formData.need)} (${formData.seats} devices) — ${formData.company || formData.name}`,
           from_name: formData.name,
           email: formData.email,
           message: [
-            "Team & Enterprise Inquiry - Locksy Website",
+            "Enterprise Inquiry - Locksy Website",
             "",
             `Name: ${formData.name}`,
             `Work Email: ${formData.email}`,
             `Company / Organization: ${formData.company || "Not provided"}`,
-            `Selected Plan: ${formData.plan.toUpperCase()}`,
+            `Request Type: ${needLabel(formData.need)}`,
             `Estimated Devices: ${formData.seats}`,
-            `Preferred Pathway: ${formData.pathway}`,
+            `Billing Preference: ${formData.billing}`,
             "",
             "Notes / Deployment Requirements:",
             formData.message || "(No additional notes)",
@@ -262,9 +289,9 @@ export default function EnterpriseClient() {
   }
 
   const mailtoHref = `mailto:support@locksy.dev?subject=${encodeURIComponent(
-    `Locksy ${formData.plan.toUpperCase()} Licensing (${formData.seats} devices)`
+    `Locksy Enterprise Inquiry (${formData.seats || "50+"} devices)`
   )}&body=${encodeURIComponent(
-    `Hi Locksy team,\n\nWe're interested in Locksy ${formData.plan.toUpperCase()} for approximately ${formData.seats} devices.\nOrganization: ${formData.company || ""}\nPreferred billing: ${formData.pathway}\n\nNotes:\n${formData.message || ""}`
+    `Hi Locksy team,\n\nWe're interested in Locksy Enterprise for approximately ${formData.seats || "50+"} devices.\nOrganization: ${formData.company || ""}\nRequest type: ${needLabel(formData.need)}\nPreferred billing: ${formData.billing}\n\nNotes:\n${formData.message || ""}`
   )}`
 
   const inputClass =
@@ -359,7 +386,7 @@ export default function EnterpriseClient() {
                 <span className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
                   {plan.price}
                 </span>
-                <span className="text-sm text-muted-foreground">{plan.billingLabel}</span>
+                <span className="whitespace-nowrap text-sm text-muted-foreground">{plan.billingLabel}</span>
               </p>
 
               <p className="relative mt-2 text-xs font-medium text-highlight">
@@ -559,30 +586,43 @@ export default function EnterpriseClient() {
               Get Started
             </span>
             <h2 className="mt-5 text-3xl font-semibold leading-[1.1] text-foreground md:text-4xl text-balance">
-              Request a Team Key, Invoice, or Custom Quote
+              Request an Enterprise Quote
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Tell us how many devices you&apos;re equipping and how you prefer to purchase. You&apos;ll hear back directly from the developer—typically within 24 hours.
+              For organizations that need more than 50 devices, invoice or PO billing, a security review, or early access to managed policies. You&apos;ll hear back directly from the developer, typically within 24 hours.
             </p>
 
             <div className="mt-7 space-y-3">
               <div className="surface p-5">
                 <div className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
-                  <Zap className="h-4 w-4 text-highlight" aria-hidden="true" />
-                  Self-Serve Pathway (Team 15 &amp; Business 50)
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  Fast one-time checkout via Polar.sh with instant license key delivery and automatic tax/VAT receipt.
-                </p>
-              </div>
-              <div className="surface p-5">
-                <div className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
                   <FileText className="h-4 w-4 text-highlight" aria-hidden="true" />
-                  Sales-Assisted Pathway (50+ / Invoice / PO)
+                  What we can tailor for you
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                   Custom seat limits, annual invoicing, purchase orders, vendor security documentation, and Phase 2 MDM early access.
                 </p>
+              </div>
+              <div className="rounded-xl border border-border px-5 py-4">
+                <div className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  <Zap className="mt-0.5 h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
+                  <span>
+                    Need 15 or 50 devices? Buy{" "}
+                    <a
+                      href={TEAM_CHECKOUT_URL}
+                      className="font-medium text-foreground underline underline-offset-4 hover:text-highlight"
+                    >
+                      Locksy Team
+                    </a>{" "}
+                    or{" "}
+                    <a
+                      href={BUSINESS_CHECKOUT_URL}
+                      className="font-medium text-foreground underline underline-offset-4 hover:text-highlight"
+                    >
+                      Locksy Business
+                    </a>{" "}
+                    instantly. Your license key arrives right after checkout.
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -661,7 +701,7 @@ export default function EnterpriseClient() {
                       <input
                         id="ent-seats"
                         name="seats"
-                        placeholder="e.g. 15, 35, 100+"
+                        placeholder="e.g. 75, 200, 500+"
                         value={formData.seats}
                         onChange={handleChange}
                         required
@@ -672,39 +712,41 @@ export default function EnterpriseClient() {
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <label htmlFor="ent-plan" className={labelClass}>
+                      <label htmlFor="ent-need" className={labelClass}>
                         <KeyRound className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                        Plan Tier
+                        What do you need?
                       </label>
                       <select
-                        id="ent-plan"
-                        name="plan"
-                        value={formData.plan}
+                        id="ent-need"
+                        name="need"
+                        value={formData.need}
                         onChange={handleChange}
                         className={inputClass}
                       >
-                        <option value="team">Locksy Team (15 devices — $12.99)</option>
-                        <option value="business">Locksy Business (50 devices — $29.99)</option>
-                        <option value="enterprise">Locksy Enterprise (50+ / Custom)</option>
-                        <option value="pro">Locksy Pro (5 devices — $4.99)</option>
+                        {INQUIRY_NEEDS.map((n) => (
+                          <option key={n.value} value={n.value}>
+                            {n.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor="ent-pathway" className={labelClass}>
+                      <label htmlFor="ent-billing" className={labelClass}>
                         <FileText className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                        Procurement Preference
+                        Billing Preference
                       </label>
                       <select
-                        id="ent-pathway"
-                        name="pathway"
-                        value={formData.pathway}
+                        id="ent-billing"
+                        name="billing"
+                        value={formData.billing}
                         onChange={handleChange}
                         className={inputClass}
                       >
-                        <option value="Self-serve license key">Self-serve checkout link</option>
-                        <option value="Invoice / Purchase Order (PO)">Invoice / Purchase Order (PO)</option>
-                        <option value="Managed Policy (Phase 2) Early Access">Managed Policy / MDM Early Access</option>
-                        <option value="Security review / general question">Security review / general question</option>
+                        {BILLING_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
@@ -745,7 +787,7 @@ export default function EnterpriseClient() {
                       </>
                     ) : (
                       <>
-                        Send Licensing Request
+                        Request Enterprise Quote
                         <Send className="h-4 w-4" aria-hidden="true" />
                       </>
                     )}
@@ -759,8 +801,8 @@ export default function EnterpriseClient() {
                   icon={CheckCircle2}
                   title={<span className="text-base">Request Received!</span>}
                 >
-                  Thanks for reaching out about Locksy for your team. We&apos;ll reply to{" "}
-                  <strong className="font-medium text-foreground">{formData.email}</strong> within 24 hours with your checkout link, invoice, or deployment details.
+                  Thanks for reaching out about Locksy Enterprise. We&apos;ll reply to{" "}
+                  <strong className="font-medium text-foreground">{formData.email}</strong> within 24 hours with a quote, invoice details, or the security documentation you requested.
                 </Callout>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <button

@@ -326,7 +326,7 @@ export default function Pricing({
                     <span className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
                       {plan.price}
                     </span>
-                    <span className="text-sm text-muted-foreground">{plan.billingLabel}</span>
+                    <span className="whitespace-nowrap text-sm text-muted-foreground">{plan.billingLabel}</span>
                   </p>
 
                   <p className="relative mt-2 text-xs font-medium text-highlight">
