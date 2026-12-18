@@ -301,7 +301,7 @@ const PRICING_FAQ = [
     {
         question: "Does the Team plan sync passwords across all office computers?",
         answer:
-            "Today (v3.7.5), one license key activates all 15–50+ devices while passwords and domain rules remain stored locally per browser profile so unlocking one PC never unlocks another. Encrypted .locksy team config export/import and Managed Policies (Google Workspace, Microsoft Intune, GPO) are next on our Phase 2 Enterprise roadmap.",
+            "From v3.8.0, one license key activates all 15–50+ devices while passwords and domain rules remain stored locally per browser profile so unlocking one PC never unlocks another. Encrypted .locksy team config export/import and Managed Policies (Google Workspace, Microsoft Intune, GPO) are planned for our Phase 2 roadmap.",
     },
     {
         question: "Can I upgrade from Pro to Team or Business later without losing my locked domains?",
@@ -452,11 +452,11 @@ export default function PricingPage() {
                         <>
                             <span className="inline-flex items-center gap-2">
                                 <CreditCard className="h-4 w-4 text-highlight" aria-hidden="true" />
-                                <ProPrice /> Personal · $12.99 Team
+                                One-Time Payment · No Subscriptions
                             </span>
                             <span className="inline-flex items-center gap-2">
                                 <Users className="h-4 w-4 text-highlight" aria-hidden="true" />
-                                5, 15, 50, or 50+ Devices
+                                1 to 50+ Devices
                             </span>
                             <span className="inline-flex items-center gap-2">
                                 <ShieldCheck className="h-4 w-4 text-highlight" aria-hidden="true" />

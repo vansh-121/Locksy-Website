@@ -7,7 +7,7 @@ export const ENTERPRISE_FAQ = [
   {
     question: "Are passwords or locked domains synced across devices today?",
     answer:
-      "Not yet—and we prefer to be completely transparent upfront. Today (v3.7.5), one license key covers all 15–50+ devices while passwords, domain locks, and timers remain stored locally per browser profile. Encrypted .locksy team config export/import and Managed Policies (Google Workspace, Microsoft Intune, GPO) are next on our Phase 2 roadmap.",
+      "Not yet—and we prefer to be completely transparent upfront. From v3.8.0, one license key covers all 15–50+ devices while passwords, domain locks, and timers remain stored locally per browser profile. Encrypted .locksy team config export/import and Managed Policies (Google Workspace, Microsoft Intune, GPO) are planned for our Phase 2 roadmap.",
   },
   {
     question: "If one employee unlocks a tab, does it unlock tabs on other employees' computers?",

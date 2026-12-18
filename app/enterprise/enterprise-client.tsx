@@ -54,7 +54,7 @@ const IT_PILLARS = [
   },
   {
     icon: SlidersHorizontal,
-    title: "Zero Extra Permissions for MDM",
+    title: "No New Permissions for MDM (Planned)",
     body: "Upcoming Managed Policy support (chrome.storage.managed) uses the existing storage permission—no intrusive host permissions and smooth store & IT security review.",
   },
 ]
@@ -83,11 +83,11 @@ const USE_CASES = [
 const ROADMAP_PHASES = [
   {
     phase: "Phase 1",
-    status: "Available Today (v3.7.5)",
+    status: "Available in v3.8.0",
     active: true,
     title: "Multi-Seat Licensing & Device Manager",
     description:
-      "Deploy across 15, 50, or 50+ browsers right now using a single license key and zero extra IT setup.",
+      "Deploy across 15, 50, or 50+ browsers using a single license key and zero extra IT setup.",
     items: [
       "1 license key activates 15 (Team), 50 (Business), or 50+ (Enterprise) devices",
       "Dynamic Device Manager inside the extension showing live seat usage & release",
@@ -97,11 +97,11 @@ const ROADMAP_PHASES = [
   },
   {
     phase: "Phase 2",
-    status: "Early Access Roadmap",
+    status: "Planned · Early access",
     active: false,
     title: "Encrypted Team Config & Managed Policies",
     description:
-      "Standardize passwords and mandatory locked domains across every office machine in minutes.",
+      "Planned tools to roll out the same locked domains and settings across every machine.",
     items: [
       "AES-GCM encrypted .locksy team config export/import for offices without MDM",
       "Managed Policy schema (chrome.storage.managed) for Google Workspace, Intune & GPO",
@@ -111,32 +111,19 @@ const ROADMAP_PHASES = [
   },
   {
     phase: "Phase 3",
-    status: "Planned Scale Stage",
+    status: "Exploring",
     active: false,
     title: "Web Admin Portal & Compliance Alerts",
     description:
-      "Centralized fleet visibility and real-time security notifications for larger organizations.",
+      "Ideas we're exploring with larger organizations. Any cloud feature would be opt-in; tab locking itself stays on-device.",
     items: [
-      "Web Admin Dashboard (locksy.dev/team) with custom device labels",
+      "Web admin dashboard with custom device labels",
       "One-click remote seat revocation for lost laptops or offboarding",
       "Policy versioning synced during the existing 8-hour integrity check",
       "Optional Slack, Microsoft Teams & email webhooks for intruder alerts",
     ],
   },
 ]
-
-const MANAGED_POLICY_SAMPLE = `{
-  "licenseKey": "LOCKSY-TEAM-XXXX-XXXX",
-  "passwordHash": "<salted-pbkdf2-sha256-hash>",
-  "lockedDomains": [
-    "mail.google.com",
-    "payroll.company.com",
-    "web.whatsapp.com"
-  ],
-  "autoLockMinutes": 10,
-  "enforcePrivacyBlur": true,
-  "settingsLocked": true
-}`
 
 const INQUIRY_NEEDS = [
   { value: "custom-seats", label: "Custom seat count (50+ devices)" },
@@ -393,34 +380,32 @@ export default function EnterpriseClient() {
             ))}
           </div>
 
-          {/* Managed Policy Schema Preview */}
-          <div className="mt-8 grid gap-6 rounded-2xl border border-border bg-background p-5 sm:p-6 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-highlight/30 bg-highlight/10 px-2.5 py-0.5 text-[11px] font-medium text-highlight">
+          {/* Managed Policy early access. Deliberately no example schema: the
+              format isn't built yet, and publishing key names reads as a spec. */}
+          <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-border bg-background p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
                 <FileCode2 className="h-3 w-3" aria-hidden="true" />
-                Phase 2 IT Preview · storage.managed
+                Planned · Phase 2 early access
               </span>
               <h3 className="mt-3 text-lg font-semibold text-foreground">
-                Ready for Google Workspace, Microsoft Intune &amp; GPO
+                Planned: managed policies for Google Workspace, Microsoft Intune &amp; GPO
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                IT teams can join our Phase 2 early-access group to push license keys, salted PBKDF2 password hashes, mandatory locked domains, and anti-tamper settings locks via standard browser managed policies—requiring zero additional extension permissions.
+                We&apos;re designing managed-policy support so IT can push license keys, mandatory locked domains and
+                settings locks through standard browser policies, using the storage permission Locksy already has.
+                Join early access to shape the format and test it before release.
               </p>
-              <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
+              <div className="mt-4 flex flex-wrap gap-2 text-xs text-muted-foreground">
                 <span className="rounded-full border border-border bg-card px-2.5 py-1">Google Admin Console</span>
                 <span className="rounded-full border border-border bg-card px-2.5 py-1">Microsoft Intune</span>
                 <span className="rounded-full border border-border bg-card px-2.5 py-1">Windows GPO / macOS Jamf</span>
               </div>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-border bg-muted/60 p-4">
-              <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
-                <span>managed_schema.json (example policy)</span>
-                <span>Zero plaintext passwords</span>
-              </div>
-              <pre className="font-mono text-xs leading-relaxed text-foreground">
-                <code>{MANAGED_POLICY_SAMPLE}</code>
-              </pre>
-            </div>
+            <a href="#inquiry" className="btn-secondary w-full flex-shrink-0 whitespace-nowrap sm:w-auto">
+              <span>Join early access</span>
+              <ArrowRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </PageSection>
@@ -455,8 +440,8 @@ export default function EnterpriseClient() {
       <PageSection id="roadmap">
         <SectionHeading
           eyebrow="Honest Rollout Plan"
-          title="What Ships Today vs. What's Next"
-          description="We build enterprise controls around real customer workflows—no vaporware promises. Here is exactly what you get today and what Team/Enterprise customers unlock next."
+          title="What Ships in v3.8.0 vs. What's Next"
+          description="Phase 1 is what you get with v3.8.0. Phases 2 and 3 are plans, not promises, and early-access customers help decide what ships and when."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {ROADMAP_PHASES.map((step) => (

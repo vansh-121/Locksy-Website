@@ -328,7 +328,7 @@ export default function Pricing({
 
             <div className="mt-8 flex flex-col items-center gap-3 text-center">
               <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
-                <strong className="font-medium text-foreground">Transparent architecture:</strong> Today (v3.7.5), one license key activates all devices on your plan while passwords and rules stay 100% local per device. Encrypted team config export &amp; Managed Policy (Intune / Google Workspace / GPO) are rolling out next.
+                <strong className="font-medium text-foreground">Transparent architecture:</strong> From v3.8.0, one license key activates all devices on your plan while passwords and rules stay 100% local per device. Encrypted team config export &amp; Managed Policy (Intune / Google Workspace / GPO) are planned next.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
                 <Link
