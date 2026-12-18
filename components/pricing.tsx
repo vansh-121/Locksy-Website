@@ -84,12 +84,21 @@ export default function Pricing({
     <section id="pricing" className={className || "relative scroll-mt-24 py-14 md:py-20"}>
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         {!hideHeader && (
-          <SectionHeading
-            eyebrow="Pricing"
-            title="Free forever. Built to scale from 1 browser to whole offices."
-            description="Start free, upgrade to Pro for up to 5 personal devices, or equip 15 to 50+ office machines with one multi-seat license key."
-            className="mb-10"
-          />
+          audience === "personal" ? (
+            <SectionHeading
+              eyebrow="Pricing"
+              title="Free forever. Pro costs less than a coffee."
+              description="The free plan covers everyday tab locking. Pro is a one-time payment with no subscription."
+              className="mb-10"
+            />
+          ) : (
+            <SectionHeading
+              eyebrow="Pricing"
+              title="One license key for your whole office."
+              description="Team covers 15 devices and Business covers 50, both as one-time payments. Enterprise handles 50+ seats on invoice or PO."
+              className="mb-10"
+            />
+          )
         )}
 
         {/* Audience segmented control */}
@@ -111,9 +120,6 @@ export default function Pricing({
               }`}
             >
               Personal
-              <span className={`hidden text-[11px] sm:inline ${audience === "personal" ? "opacity-75" : "text-muted-foreground"}`}>
-                1–5 devices
-              </span>
             </button>
             <button
               type="button"
@@ -128,9 +134,6 @@ export default function Pricing({
             >
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
               Teams &amp; Enterprise
-              <span className={`hidden text-[11px] sm:inline ${audience === "teams" ? "opacity-75" : "text-muted-foreground"}`}>
-                15–50+ devices
-              </span>
             </button>
           </div>
         </div>
