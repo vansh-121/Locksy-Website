@@ -272,8 +272,8 @@ export default function SeatEstimator({ onPrefillInquiry, compact = false }: Sea
             {rec.savingsAmount > 0 && (
               <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-                <span>
-                  Saves ${rec.savingsAmount.toFixed(2)} ({rec.savingsPercent}%) vs. buying {rec.proPacksNeeded}× Pro licenses (${rec.stackedProCost.toFixed(2)})
+                <span className="min-w-0 sm:truncate">
+                  Saves ${rec.savingsAmount.toFixed(2)} ({rec.savingsPercent}%) vs. {rec.proPacksNeeded}× Pro (${rec.stackedProCost.toFixed(2)})
                 </span>
               </div>
             )}

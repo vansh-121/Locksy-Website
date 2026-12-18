@@ -75,7 +75,7 @@ export function ChristmasThemeSection() {
               </ul>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href={PRO_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="btn-primary whitespace-nowrap">
-                  Get Pro, <ProPrice /> lifetime
+                  <span>Get Pro, <ProPrice /> lifetime</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link href="/pricing" className="btn-secondary whitespace-nowrap">

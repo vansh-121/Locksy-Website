@@ -347,7 +347,7 @@ function FreeCell({ type, value }: { type: string; value: string }) {
     }
     if (type === "limit") {
         return (
-            <span className="inline-flex items-center rounded-full border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground">
+            <span className="inline-flex items-center rounded-2xl border border-border bg-background px-2.5 py-1 text-xs leading-snug text-muted-foreground">
                 {value}
             </span>
         )
@@ -374,7 +374,7 @@ function ProCell({ type, value }: { type: string; value: string }) {
     }
     if (type === "highlight") {
         return (
-            <span className="inline-flex items-center rounded-full border border-highlight/25 bg-highlight/10 px-2.5 py-1 text-xs font-medium text-highlight">
+            <span className="inline-flex items-center rounded-2xl border border-highlight/25 bg-highlight/10 px-2.5 py-1 text-xs font-medium leading-snug text-highlight">
                 {value}
             </span>
         )
@@ -507,9 +507,9 @@ export default function PricingPage() {
                             <div className="min-w-[760px] md:min-w-0">
                                 {/* Table Header */}
                                 <div className="grid grid-cols-12 border-b border-border px-6 py-4 text-sm">
-                                    <div className="col-span-5 text-muted-foreground">Features &amp; Capabilities</div>
+                                    <div className="col-span-4 text-muted-foreground">Features &amp; Capabilities</div>
                                     <div className="col-span-2 text-center text-muted-foreground md:text-left">Free Core</div>
-                                    <div className="col-span-2 text-center font-medium text-foreground md:text-left">Pro (5)</div>
+                                    <div className="col-span-3 text-center font-medium text-foreground md:text-left">Pro (5)</div>
                                     <div className="col-span-3 text-center font-medium text-highlight md:text-left">Team &amp; Enterprise</div>
                                 </div>
 
@@ -533,7 +533,7 @@ export default function PricingPage() {
                                                         className="grid grid-cols-12 items-center border-b border-border px-6 py-4"
                                                     >
                                                         {/* Feature Name & Description */}
-                                                        <div className="col-span-5 pr-4">
+                                                        <div className="col-span-4 pr-4">
                                                             <div className="text-sm font-medium text-foreground">{feature.name}</div>
                                                             <div className="mt-0.5 text-xs leading-normal text-muted-foreground">{feature.desc}</div>
                                                         </div>
@@ -544,7 +544,7 @@ export default function PricingPage() {
                                                         </div>
 
                                                         {/* Pro Column */}
-                                                        <div className="col-span-2 flex items-center justify-center md:justify-start">
+                                                        <div className="col-span-3 flex items-center justify-center md:justify-start">
                                                             <ProCell type={feature.proType} value={feature.pro} />
                                                         </div>
 
@@ -657,23 +657,26 @@ export default function PricingPage() {
                                 Protect your banking tabs, confidential client documents, and personal chats in under 30 seconds.
                             </p>
 
-                            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                                <a
-                                    href={PRO_CHECKOUT_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn-primary w-full sm:w-auto"
-                                >
-                                    Get Locksy Pro — <ProPrice /> Lifetime
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                </a>
-                                <Link href="/enterprise" className="btn-secondary w-full sm:w-auto">
-                                    <Building2 className="h-4 w-4" aria-hidden="true" />
-                                    Teams &amp; Enterprise (15–50+)
-                                </Link>
-                                <SmartInstallButton label="Add to {name}, free" variant="secondary" arrow={false} className="w-full sm:w-auto" />
-                            </div>
+                        </div>
 
+                        <div className="relative mx-auto mt-9 flex max-w-4xl flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+                            <a
+                                href={PRO_CHECKOUT_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-primary w-full whitespace-nowrap sm:w-auto"
+                            >
+                                <span>Get Locksy Pro, <ProPrice /> lifetime</span>
+                                <ArrowRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                            </a>
+                            <Link href="/enterprise" className="btn-secondary w-full whitespace-nowrap sm:w-auto">
+                                <Building2 className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                                <span>Teams &amp; Enterprise (15–50+)</span>
+                            </Link>
+                            <SmartInstallButton label="Add to {name}, free" variant="secondary" arrow={false} className="w-full whitespace-nowrap sm:w-auto" />
+                        </div>
+
+                        <div className="relative mx-auto max-w-2xl">
                             <p className="mt-6 text-xs text-muted-foreground">
                                 One-time payment • 5, 15, 50, or 50+ devices • 100% offline encryption
                             </p>
