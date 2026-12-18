@@ -7,6 +7,7 @@ import GettingStarted from "@/components/getting-started"
 import BiometricUnlock from "@/components/biometric-unlock"
 import WhatsNew from "@/components/whats-new"
 import Security from "@/components/security"
+import TeamsPromo from "@/components/teams-promo"
 import Comparison from "@/components/comparison"
 import Testimonials from "@/components/testimonials"
 import Pricing from "@/components/pricing"
@@ -35,6 +36,7 @@ export default function Home() {
         <Features />
         <BiometricUnlock />
         <Security />
+        <TeamsPromo />
         <Comparison />
         <Testimonials />
         <ChristmasThemeSection />

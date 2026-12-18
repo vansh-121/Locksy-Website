@@ -16,6 +16,7 @@ import { Breadcrumbs } from '@/components/page-shell'
 import { slugify } from '@/lib/utils'
 import { MidArticleInstallCta, useDetectedBrowser } from '@/components/browser-install-cta'
 import AdSlot from '@/components/ad-slot'
+import TeamsPromo from '@/components/teams-promo'
 import InstallButtons from '@/components/install-buttons'
 
 interface BlogPostClientProps {
@@ -227,11 +228,12 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                             <AdSlot kind="rail" className="sticky top-28 w-[160px] 2xl:w-[300px]" />
                         </div>
 
-                        {headings.length > 0 && (
-                            <aside className="xl:col-start-3 xl:row-start-1 xl:max-w-[240px]">
-                                <BlogToc headings={headings} />
-                            </aside>
-                        )}
+                        <aside className={`xl:col-start-3 xl:row-start-1 xl:max-w-[240px] ${headings.length > 0 ? "" : "hidden xl:block"}`}>
+                            {/* Office plans, desktop sidebar only (mobile gets the link in the closing CTA).
+                                Sits above the TOC because the TOC is sticky and would cover anything below it. */}
+                            <TeamsPromo variant="compact" className="mb-6 hidden xl:block" />
+                            {headings.length > 0 && <BlogToc headings={headings} />}
+                        </aside>
 
                         <div className="min-w-0 xl:col-start-2 xl:row-start-1">
                             {/* Key Takeaways — scannable bullets for answer engines (AEO).
