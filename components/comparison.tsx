@@ -59,7 +59,7 @@ export default function Comparison() {
 
         <div className="mt-14 grid items-stretch gap-4 lg:grid-cols-2">
           {/* Device lock vs Locksy */}
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
             <div className="surface flex-1 overflow-hidden">
               <div className="grid grid-cols-2 border-b border-border text-xs sm:text-sm">
                 <div className="px-3.5 py-3.5 text-muted-foreground sm:px-5 sm:py-4">Device lock</div>
@@ -91,7 +91,7 @@ export default function Comparison() {
           </div>
 
           {/* Feature table */}
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
             <div className="surface flex-1 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>

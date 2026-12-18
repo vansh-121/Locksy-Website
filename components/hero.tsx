@@ -334,7 +334,8 @@ export default function Hero() {
             </span>
             <span className="truncate">
               <span className="text-foreground">One license key</span>
-              <span className="sm:hidden"> for your whole team</span>
+              <span className="min-[360px]:hidden"> for teams</span>
+              <span className="hidden min-[360px]:inline sm:hidden"> for your whole team</span>
               <span className="hidden sm:inline"> for clinics, schools, agencies &amp; offices</span>
             </span>
             <ArrowRight className="h-3.5 w-3.5 flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
