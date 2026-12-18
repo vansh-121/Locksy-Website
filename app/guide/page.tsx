@@ -5,6 +5,7 @@ import Footer from "@/components/footer"
 import SupportChatCTA from "@/components/support-chat-cta"
 import CTASection from "@/components/cta-section"
 import ProUpgradeCard from "@/components/pro-upgrade-card"
+import TeamsPromo from "@/components/teams-promo"
 import {
   generatePageMetadata,
   generateBreadcrumbSchema,
@@ -132,6 +133,9 @@ export default function GuidePage() {
           eyebrow="You've just read what Pro unlocks"
           className="relative overflow-hidden pt-16 md:pt-20"
         />
+
+        {/* Readers setting Locksy up for colleagues land here after the plans chapter. */}
+        <TeamsPromo className="relative pt-6 md:pt-8" />
 
         {/* Closing CTA — full width, outside the two-column grid.
             Heading is deliberately about the PDF, not "questions": SupportChatCTA

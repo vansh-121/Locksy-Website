@@ -4,10 +4,14 @@
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "scripts": {
+    "blog:sync": "node scripts/sync-posts.mjs",
     "build": "next build",
     "build:guide": "node scripts/generate-guide-pdf.mjs",
-    "blog:sync": "node scripts/sync-posts.mjs",
     "dev": "next dev",
+    "email:exclude": "node scripts/send-campaign.mjs --exclude",
+    "email:list": "node scripts/send-campaign.mjs --list",
+    "email:preview": "node scripts/send-campaign.mjs --preview",
+    "email:send": "node scripts/send-campaign.mjs",
     "guide:pdf": "node scripts/generate-guide-pdf.mjs",
     "lint": "eslint .",
     "start": "next start"

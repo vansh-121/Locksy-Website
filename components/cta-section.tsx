@@ -33,6 +33,16 @@ export default function CTASection() {
               </Link>
             </p>
 
+            <p className="mx-auto mt-8 max-w-xl text-sm text-muted-foreground text-balance">
+              <span className="hidden sm:inline">
+                Rolling Locksy out across a clinic, school, agency or office? One key covers 15, 50 or 50+ devices.
+              </span>
+              <span className="sm:hidden">For a clinic, school or office? One key covers 15–50+ devices.</span>{" "}
+              <Link href="/enterprise" className="whitespace-nowrap font-medium text-foreground underline underline-offset-4">
+                See team plans
+              </Link>
+            </p>
+
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <Link href="/contact" className="hover:text-foreground transition-colors">Contact support</Link>
               <Link href="/privacy-policy" className="hover:text-foreground transition-colors">Privacy policy</Link>

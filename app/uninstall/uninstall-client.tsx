@@ -8,6 +8,7 @@ import {
     ArrowRight,
     BellOff,
     BookOpen,
+    Building2,
     CheckCircle2,
     Download,
     EyeOff,
@@ -31,6 +32,7 @@ import {
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import ProUpgradeCard from "@/components/pro-upgrade-card"
+import TeamsPromo from "@/components/teams-promo"
 import WhatsAppIcon from "@/components/whatsapp-icon"
 import { WHATSAPP_CHANNEL_URL, openWhatsAppChannel } from "@/lib/social-links"
 import { PRO_CHECKOUT_URL } from "@/lib/pro"
@@ -104,10 +106,11 @@ const REASONS = [
         icon: Lock,
         label: "I hit the free limits",
         headline: "Pro lifts every one of them. One payment, once.",
-        body: "Three domain locks becomes unlimited. Five biometric unlocks a day becomes unlimited. Three intruder snapshots becomes unlimited. Plus stealth mode, custom timers and 1-click unlock all. One payment, no subscription, yours forever.",
+        body: "One device becomes five. Three domain locks becomes unlimited. Five biometric unlocks a day becomes unlimited. Three intruder snapshots becomes unlimited. Plus stealth mode, custom timers and 1-click unlock all. One payment, no subscription, yours forever.",
         chapter: "free-vs-pro",
         chapterTitle: "What's free and what's Pro",
         pro: true,
+        teams: true,
     },
     {
         id: "switching",
@@ -456,9 +459,19 @@ export default function UninstallClient({
                                                                     className="inline-flex items-center gap-1.5 text-sm font-medium text-highlight underline underline-offset-4"
                                                                 >
                                                                     <Sparkles className="h-4 w-4 flex-shrink-0" />
-                                                                    Get Pro — <ProPrice /> once
+                                                                    <span>Get Pro, <ProPrice /> once</span>
                                                                     <ArrowRight className="h-3.5 w-3.5 flex-shrink-0" />
                                                                 </a>
+                                                            )}
+                                                            {"teams" in reason && reason.teams && (
+                                                                <Link
+                                                                    href="/enterprise#plans"
+                                                                    className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4"
+                                                                >
+                                                                    <Building2 className="h-4 w-4 flex-shrink-0 text-highlight" />
+                                                                    <span>Need more than 5 devices? Team plans</span>
+                                                                    <ArrowRight className="h-3.5 w-3.5 flex-shrink-0" />
+                                                                </Link>
                                                             )}
                                                         </div>
                                                     </div>
@@ -705,6 +718,13 @@ export default function UninstallClient({
             <ProUpgradeCard
                 eyebrow="If the free limits were the problem"
                 highlighted={showsPro}
+            />
+
+            {/* For people removing Locksy from a shared, school or work PC. */}
+            <TeamsPromo
+                variant="strip"
+                lead="Uninstalling from a shared, school or work PC?"
+                className="mx-auto -mt-4 max-w-6xl px-4 pb-6 md:px-6"
             />
 
             {/* ══ 6. AFTERMATH — the question nobody answers for them ═════ */}

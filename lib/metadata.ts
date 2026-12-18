@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { faqData } from './faq-data'
+import { BUSINESS_PRICE_AMOUNT, TEAM_PRICE_AMOUNT } from './pro'
 
 const siteUrl = 'https://www.locksy.dev' // Update with your actual domain
 const siteName = 'Locksy'
@@ -162,41 +163,48 @@ export const jsonLdSiteNavigation = {
         {
             '@type': 'SiteNavigationElement',
             position: 2,
+            name: 'Teams & Enterprise',
+            description: 'Multi-seat licenses for offices: Team (15 devices), Business (50 devices), and Enterprise (50+ devices, invoice / PO).',
+            url: `${siteUrl}/enterprise`
+        },
+        {
+            '@type': 'SiteNavigationElement',
+            position: 3,
             name: 'Blog',
             description: 'Expert guides on browser tab security, password protection, PBKDF2 encryption, and privacy.',
             url: `${siteUrl}/blog`
         },
         {
             '@type': 'SiteNavigationElement',
-            position: 3,
+            position: 4,
             name: 'User Guide',
             description: 'Complete user guide for locking tabs, keyboard shortcuts, auto-lock timers, and biometric unlock.',
             url: `${siteUrl}/guide`
         },
         {
             '@type': 'SiteNavigationElement',
-            position: 4,
+            position: 5,
             name: 'Security Architecture',
             description: 'Detailed security architecture: PBKDF2 with 600,000 iterations, WebAuthn, and local isolation.',
             url: `${siteUrl}/security`
         },
         {
             '@type': 'SiteNavigationElement',
-            position: 5,
+            position: 6,
             name: 'Free Security Tools',
             description: 'Free browser privacy score, password strength analyzer, and breach lookup tools.',
             url: `${siteUrl}/tools`
         },
         {
             '@type': 'SiteNavigationElement',
-            position: 6,
+            position: 7,
             name: 'Privacy Policy',
             description: 'Zero data collection policy and complete offline operation guarantees.',
             url: `${siteUrl}/privacy-policy`
         },
         {
             '@type': 'SiteNavigationElement',
-            position: 7,
+            position: 8,
             name: 'Terms of Service',
             description: 'Usage terms, licensing, and policies for the Locksy browser extension.',
             url: `${siteUrl}/terms-of-service`
@@ -230,6 +238,50 @@ export const jsonLdOrganization = {
         'https://addons.mozilla.org/en-US/firefox/addon/locksy/',
     ]
 }
+
+// Self-serve multi-seat licenses (prices from lib/pro.ts). Shared by the
+// SoftwareApplication and Product schemas below so both list every paid plan.
+const multiSeatOffer = (name: string, price: string, description: string) => ({
+    '@type': 'Offer',
+    name,
+    price,
+    priceCurrency: 'USD',
+    validFrom: '2026-01-01',
+    priceValidUntil: '2030-12-31',
+    availability: 'https://schema.org/InStock',
+    url: `${siteUrl}/enterprise`,
+    description,
+    shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+        deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+            transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+        },
+    },
+    hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'US',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+        merchantReturnDays: 0,
+        url: `${siteUrl}/refund-policy`,
+    },
+})
+
+const multiSeatOffers = [
+    multiSeatOffer(
+        'Locksy Team (15 devices)',
+        TEAM_PRICE_AMOUNT.toFixed(2),
+        'One-time license key that activates every Pro feature on up to 15 devices, for small teams, clinics, school labs and agencies.'
+    ),
+    multiSeatOffer(
+        'Locksy Business (50 devices)',
+        BUSINESS_PRICE_AMOUNT.toFixed(2),
+        'One-time license key that activates every Pro feature on up to 50 devices, for growing businesses, clinics and schools.'
+    ),
+]
 
 export const jsonLdSoftwareApplication = {
     '@context': 'https://schema.org',
@@ -341,7 +393,8 @@ export const jsonLdSoftwareApplication = {
                 merchantReturnDays: 0,
                 url: `${siteUrl}/refund-policy`,
             },
-        }
+        },
+        ...multiSeatOffers,
     ],
     featureList: [
         'Auto-lock timer with smart activity detection',
@@ -366,7 +419,8 @@ export const jsonLdSoftwareApplication = {
         'Custom lock screen warning messages',
         'Real-time intruder alerts',
         '1-Click Unlock All Tabs simultaneously',
-        'Free core with Pro upgrade option'
+        'Free core with Pro upgrade option',
+        'Multi-seat Team (15), Business (50) and Enterprise (50+) licenses for teams, clinics and schools'
     ]
 }
 
@@ -489,7 +543,8 @@ export const jsonLdProduct = {
                 merchantReturnDays: 0,
                 url: `${siteUrl}/refund-policy`,
             },
-        }
+        },
+        ...multiSeatOffers,
     ]
 }
 

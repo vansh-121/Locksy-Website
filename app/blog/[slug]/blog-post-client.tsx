@@ -16,6 +16,7 @@ import { Breadcrumbs } from '@/components/page-shell'
 import { slugify } from '@/lib/utils'
 import { MidArticleInstallCta, useDetectedBrowser } from '@/components/browser-install-cta'
 import AdSlot from '@/components/ad-slot'
+import TeamsPromo from '@/components/teams-promo'
 import InstallButtons from '@/components/install-buttons'
 
 interface BlogPostClientProps {
@@ -59,6 +60,17 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
         if (words > 2000 && h2s.length >= 6) picks.push(Math.floor(h2s.length * 0.8))
         return new Set(picks.map((i) => h2s[i]).filter((id) => id && id !== midH2Id))
     }, [headings, midH2Id, post.content])
+    // "Locksy for teams" callout: before an H2 about two-thirds of the way in,
+    // moved forward if that heading already carries the install box or an ad.
+    const teamsH2Id = useMemo(() => {
+        const h2s = headings.filter((h) => h.level === 2).map((h) => h.id)
+        if (h2s.length < 4) return null
+        for (let i = Math.floor(h2s.length * 0.66); i < h2s.length; i++) {
+            const id = h2s[i]
+            if (id !== midH2Id && !adH2Ids.has(id)) return id
+        }
+        return null
+    }, [headings, midH2Id, adH2Ids])
 
     // In-article store links are rewritten to the visitor's own store.
     const detected = useDetectedBrowser()
@@ -227,11 +239,12 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                             <AdSlot kind="rail" className="sticky top-28 w-[160px] 2xl:w-[300px]" />
                         </div>
 
-                        {headings.length > 0 && (
-                            <aside className="xl:col-start-3 xl:row-start-1 xl:max-w-[240px]">
-                                <BlogToc headings={headings} />
-                            </aside>
-                        )}
+                        <aside className={`xl:col-start-3 xl:row-start-1 xl:max-w-[240px] ${headings.length > 0 ? "" : "hidden xl:block"}`}>
+                            {/* Team plans, desktop sidebar only (mobile gets the link in the closing CTA).
+                                Sits above the TOC because the TOC is sticky and would cover anything below it. */}
+                            <TeamsPromo variant="compact" className="mb-6 hidden xl:block" />
+                            {headings.length > 0 && <BlogToc headings={headings} />}
+                        </aside>
 
                         <div className="min-w-0 xl:col-start-2 xl:row-start-1">
                             {/* Key Takeaways — scannable bullets for answer engines (AEO).
@@ -270,6 +283,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                                                 <>
                                                     {adH2Ids.has(headingId) && <AdSlot kind="in-article" className="my-12" />}
                                                     {isMidArticle && <MidArticleInstallCta />}
+                                                    {teamsH2Id === headingId && <TeamsPromo variant="inline" />}
                                                     <h2 id={headingId} className="mt-14 mb-4 scroll-mt-28 text-2xl font-semibold leading-tight text-foreground md:text-3xl text-balance">
                                                         {children}
                                                     </h2>
@@ -486,12 +500,20 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                                     </p>
                                     {/* Visitor's browser first (with glow), other stores beside it */}
                                     <InstallButtons className="mt-8" primaryLabel="Add to {name}, it's free" />
-                                    <Link
-                                        href="/pricing"
-                                        className="mt-5 inline-block text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
-                                    >
-                                        View Pro features
-                                    </Link>
+                                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+                                        <Link
+                                            href="/pricing"
+                                            className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
+                                        >
+                                            View Pro features
+                                        </Link>
+                                        <Link
+                                            href="/enterprise"
+                                            className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
+                                        >
+                                            Plans for teams, clinics &amp; schools (15–50+ devices)
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </div>

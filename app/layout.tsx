@@ -20,6 +20,7 @@ import AdsenseLoader from "@/components/adsense-loader"
 import SocialProofToast from "@/components/social-proof-toast"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from "@vercel/analytics/next"
+import PublicSiteOnly from "@/components/public-site-only"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" })
@@ -105,14 +106,17 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           {children}
-          {/* Google AdSense on every page; personalised only after "Accept all". */}
-          <AdsenseLoader />
-          <SocialProofToast />
-          <WhatsAppFloat />
-          <WhatsAppDialog />
-          <ChatSupport />
-          <CookieConsent />
-          <Analytics />
+          {/* Public-site widgets; hidden on /admin, which shows customer data. */}
+          <PublicSiteOnly>
+            {/* Google AdSense on every page; personalised only after "Accept all". */}
+            <AdsenseLoader />
+            <SocialProofToast />
+            <WhatsAppFloat />
+            <WhatsAppDialog />
+            <ChatSupport />
+            <CookieConsent />
+            <Analytics />
+          </PublicSiteOnly>
         </ThemeProvider>
       </body>
     </html>

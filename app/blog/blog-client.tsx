@@ -8,6 +8,7 @@ import Header from '@/components/header'
 import Footer from '@/components/footer'
 import { PageHero } from '@/components/page-shell'
 import AdSlot from '@/components/ad-slot'
+import TeamsPromo from '@/components/teams-promo'
 
 interface BlogClientProps {
     posts: (BlogPost | BlogPostSummary)[]
@@ -344,6 +345,8 @@ export function BlogClient({ posts, categories, tags }: BlogClientProps) {
                             )}
                         </>
                     )}
+
+                    <TeamsPromo className="relative -mx-4 mt-20 md:-mx-6" />
 
                     {/* Newsletter CTA Section */}
                     <div className="surface relative mx-auto mt-20 max-w-3xl overflow-hidden px-6 py-12 text-center md:px-10">

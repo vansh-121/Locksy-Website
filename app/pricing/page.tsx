@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import {
     ArrowRight,
+    Building2,
     Check,
     CheckCircle2,
     CreditCard,
@@ -13,31 +14,34 @@ import {
     Plus,
     Shield,
     ShieldCheck,
+    Users,
     Zap,
 } from "lucide-react"
 
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import Pricing from "@/components/pricing"
+import SeatEstimator from "@/components/seat-estimator"
 import SupportChatCTA from "@/components/support-chat-cta"
 import SectionHeading from "@/components/section-heading"
 import { IconTile, PageHero, PageSection } from "@/components/page-shell"
 import { generatePageMetadata, generateBreadcrumbSchema, generateFAQSchema } from "@/lib/metadata"
-import { PRO_CHECKOUT_URL, PRO_PRICE } from "@/lib/pro"
-import { OfferNote, OfferPrice, ProPrice } from "@/components/offer-banner"
+import { PRO_CHECKOUT_URL } from "@/lib/pro"
+import { ProPrice } from "@/components/offer-banner"
 
 export const metadata: Metadata = generatePageMetadata(
-    "Pricing — Free Core & $4.99 Lifetime Pro",
-    "Locksy pricing: a free tier with core tab locking, biometric unlock and offline encryption, or a one-time $4.99 lifetime Pro licence that lifts every limit across 5 devices. No subscription, no account.",
+    "Pricing — Free Core, $4.99 Pro & Multi-Seat Team Plans",
+    "Locksy pricing: a free tier with core tab locking and offline encryption, $4.99 lifetime Pro (5 devices), Team ($12.99 / 15 devices), Business ($29.99 / 50 devices), and custom Enterprise plans.",
     "/pricing",
     [
         "locksy pricing",
         "locksy pro price",
+        "locksy team plan",
+        "locksy enterprise pricing",
         "tab locker extension price",
-        "browser tab locker free vs paid",
+        "multi-seat browser extension license",
         "one time payment tab locker",
         "lifetime licence browser extension",
-        "chrome tab lock extension price",
     ]
 )
 
@@ -193,16 +197,18 @@ const FEATURE_CATEGORIES = [
         ],
     },
     {
-        name: "Licensing & Devices",
-        description: "Coverage, activation limits, and update guarantees",
+        name: "Licensing, Devices & Teams",
+        description: "Coverage, activation limits, team rollout, and update guarantees",
         features: [
             {
                 name: "Simultaneous Device Activations",
-                desc: "Active browser installations covered under one license",
+                desc: "Active browser installations covered under one license key",
                 free: "1 browser/device",
                 freeType: "limit",
                 pro: "Up to 5 devices",
                 proType: "highlight",
+                team: "15, 50, or 50+ devices",
+                teamType: "highlight",
             },
             {
                 name: "Built-in Device Manager",
@@ -211,22 +217,38 @@ const FEATURE_CATEGORIES = [
                 freeType: "cross",
                 pro: "Included",
                 proType: "check",
+                team: "Included (all seats)",
+                teamType: "check",
             },
             {
-                name: "Payment Model",
-                desc: "Recurring subscription vs. one-off ownership",
+                name: "Payment Model & Procurement",
+                desc: "One-time ownership for individuals & offices, or annual PO for 50+ seats",
                 free: "Free Forever ($0)",
                 freeType: "badge",
-                pro: "One-time lifetime payment",
+                pro: "One-time lifetime",
                 proType: "highlight",
+                team: "One-time or Invoice / PO",
+                teamType: "highlight",
+            },
+            {
+                name: "Managed Policy & Team Config Roadmap",
+                desc: "Early access to encrypted .locksy export/import and chrome.storage.managed (Intune / Workspace / GPO)",
+                free: "Not included",
+                freeType: "cross",
+                pro: "Not included",
+                proType: "cross",
+                team: "Early access included",
+                teamType: "highlight",
             },
             {
                 name: "Future Updates & Support",
                 desc: "Continuous browser compatibility, security patches, and new features",
                 free: "Included",
                 freeType: "check",
-                pro: "All Pro updates included",
+                pro: "All Pro updates",
                 proType: "check",
+                team: "Priority team support",
+                teamType: "check",
             },
         ],
     },
@@ -269,7 +291,22 @@ const PRICING_FAQ = [
     {
         question: "What happens if I switch to a new laptop or reinstall my browser?",
         answer:
-            "You can easily activate your license on your new device using your original license key. If you reach the 5-device limit, the extension's Device Manager lets you release your old device with a single click to free up a slot.",
+            "You can easily activate your license on your new device using your original license key. If you reach your device limit, the extension's Device Manager lets you release your old device with a single click to free up a slot.",
+    },
+    {
+        question: "Do you offer multi-seat plans for offices, teams, or schools?",
+        answer:
+            "Yes. Locksy Team ($12.99 one-time) covers up to 15 devices under one license key, Locksy Business ($29.99 one-time) covers up to 50 devices, and Locksy Enterprise provides custom 50+ seat volume licensing with annual invoices and purchase orders.",
+    },
+    {
+        question: "Does the Team plan sync passwords across all office computers?",
+        answer:
+            "From v3.8.0, one license key activates all 15–50+ devices while passwords and domain rules remain stored locally per browser profile so unlocking one PC never unlocks another. Encrypted .locksy team config export/import and Managed Policies (Google Workspace, Microsoft Intune, GPO) are planned for our Phase 2 roadmap.",
+    },
+    {
+        question: "Can I upgrade from Pro to Team or Business later without losing my locked domains?",
+        answer:
+            "Yes. Inside the Locksy popup's active license tab, open Scale or switch plan → Switch key and paste your new Team, Business, or Enterprise license key. Locksy upgrades your license in place without resetting domains, timers, or themes, and frees your old device slot automatically.",
     },
 ]
 
@@ -310,7 +347,7 @@ function FreeCell({ type, value }: { type: string; value: string }) {
     }
     if (type === "limit") {
         return (
-            <span className="inline-flex items-center rounded-full border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground">
+            <span className="inline-flex items-center rounded-2xl border border-border bg-background px-2.5 py-1 text-xs leading-snug text-muted-foreground">
                 {value}
             </span>
         )
@@ -327,9 +364,17 @@ function FreeCell({ type, value }: { type: string; value: string }) {
 }
 
 function ProCell({ type, value }: { type: string; value: string }) {
+    if (type === "cross") {
+        return (
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/70 sm:text-sm">
+                <Minus className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                <span>Not included</span>
+            </span>
+        )
+    }
     if (type === "highlight") {
         return (
-            <span className="inline-flex items-center rounded-full border border-highlight/25 bg-highlight/10 px-2.5 py-1 text-xs font-medium text-highlight">
+            <span className="inline-flex items-center rounded-2xl border border-highlight/25 bg-highlight/10 px-2.5 py-1 text-xs font-medium leading-snug text-highlight">
                 {value}
             </span>
         )
@@ -390,7 +435,7 @@ export default function PricingPage() {
                 {/* ── Page Hero ─────────────────────────────────────────────── */}
                 <PageHero
                     breadcrumbs={[{ label: "Home", href: "/" }, { label: "Pricing" }]}
-                    eyebrow="Zero Subscription Fatigue • Lifetime License"
+                    eyebrow="Personal, Team & Enterprise Licensing"
                     title={
                         <>
                             Simple, Honest Pricing. <br />
@@ -399,20 +444,19 @@ export default function PricingPage() {
                     }
                     description={
                         <>
-                            Get zero-knowledge tab protection with offline biometric unlock free forever.
-                            Upgrade to Pro for just <strong className="font-medium text-foreground"><ProPrice /> once</strong> to lift every cap across up to 5 devices.
-                            No subscriptions, no accounts, and zero tracking.
+                            Start free forever, upgrade to Pro for <strong className="font-medium text-foreground"><ProPrice /> once</strong> (up to 5 devices),
+                            or protect 15 to 50+ office browsers under a single multi-seat key. No subscriptions, no accounts, and zero tracking.
                         </>
                     }
                     meta={
                         <>
                             <span className="inline-flex items-center gap-2">
                                 <CreditCard className="h-4 w-4 text-highlight" aria-hidden="true" />
-                                <ProPrice /> One-Time Payment
+                                One-Time Payment · No Subscriptions
                             </span>
                             <span className="inline-flex items-center gap-2">
-                                <Laptop className="h-4 w-4 text-highlight" aria-hidden="true" />
-                                Up to 5 Devices Included
+                                <Users className="h-4 w-4 text-highlight" aria-hidden="true" />
+                                1 to 50+ Devices
                             </span>
                             <span className="inline-flex items-center gap-2">
                                 <ShieldCheck className="h-4 w-4 text-highlight" aria-hidden="true" />
@@ -438,12 +482,17 @@ export default function PricingPage() {
                     </div>
                 </PageSection>
 
+                {/* ── Interactive Seat & Pricing Estimator ──────────────────── */}
+                <PageSection id="estimator">
+                    <SeatEstimator />
+                </PageSection>
+
                 {/* ── Feature Comparison Matrix ─────────────────────────────── */}
                 <PageSection id="compare">
                     <SectionHeading
                         eyebrow="Side-by-Side Comparison"
-                        title="Compare Free Core vs. Locksy Pro"
-                        description="Free is not a crippled demo — it uses identical cryptography and provides permanent tab locking. Here is the exact breakdown of features and caps."
+                        title="Compare Free Core, Pro &amp; Team Plans"
+                        description="Every tier runs on the identical zero-knowledge cryptography. Upgrade to lift limits across 5 personal devices or 15–50+ office workstations."
                     />
 
                     <div className="surface mt-12 overflow-hidden md:mt-14">
@@ -455,12 +504,13 @@ export default function PricingPage() {
 
                         {/* Scrollable Container on Mobile */}
                         <div className="overflow-x-auto">
-                            <div className="min-w-[620px] md:min-w-0">
+                            <div className="min-w-[760px] md:min-w-0">
                                 {/* Table Header */}
                                 <div className="grid grid-cols-12 border-b border-border px-6 py-4 text-sm">
-                                    <div className="col-span-6 text-muted-foreground">Features &amp; Capabilities</div>
-                                    <div className="col-span-3 text-center text-muted-foreground md:text-left">Free Core</div>
-                                    <div className="col-span-3 text-center font-medium text-foreground md:text-left">Locksy Pro</div>
+                                    <div className="col-span-4 text-muted-foreground">Features &amp; Capabilities</div>
+                                    <div className="col-span-2 text-center text-muted-foreground md:text-left">Free Core</div>
+                                    <div className="col-span-3 text-center font-medium text-foreground md:text-left">Pro (5)</div>
+                                    <div className="col-span-3 text-center font-medium text-highlight md:text-left">Team &amp; Enterprise</div>
                                 </div>
 
                                 {/* Table Body Groups */}
@@ -474,28 +524,37 @@ export default function PricingPage() {
                                             </div>
 
                                             {/* Category Rows */}
-                                            {category.features.map((feature) => (
-                                                <div
-                                                    key={feature.name}
-                                                    className="grid grid-cols-12 items-center border-b border-border px-6 py-4"
-                                                >
-                                                    {/* Feature Name & Description */}
-                                                    <div className="col-span-6 pr-4">
-                                                        <div className="text-sm font-medium text-foreground">{feature.name}</div>
-                                                        <div className="mt-0.5 text-xs leading-normal text-muted-foreground">{feature.desc}</div>
-                                                    </div>
+                                            {category.features.map((feature) => {
+                                                const teamValue = "team" in feature && feature.team ? feature.team : feature.pro
+                                                const teamType = "teamType" in feature && feature.teamType ? feature.teamType : feature.proType
+                                                return (
+                                                    <div
+                                                        key={feature.name}
+                                                        className="grid grid-cols-12 items-center border-b border-border px-6 py-4"
+                                                    >
+                                                        {/* Feature Name & Description */}
+                                                        <div className="col-span-4 pr-4">
+                                                            <div className="text-sm font-medium text-foreground">{feature.name}</div>
+                                                            <div className="mt-0.5 text-xs leading-normal text-muted-foreground">{feature.desc}</div>
+                                                        </div>
 
-                                                    {/* Free Column */}
-                                                    <div className="col-span-3 flex items-center justify-center md:justify-start">
-                                                        <FreeCell type={feature.freeType} value={feature.free} />
-                                                    </div>
+                                                        {/* Free Column */}
+                                                        <div className="col-span-2 flex items-center justify-center md:justify-start">
+                                                            <FreeCell type={feature.freeType} value={feature.free} />
+                                                        </div>
 
-                                                    {/* Pro Column */}
-                                                    <div className="col-span-3 flex items-center justify-center md:justify-start">
-                                                        <ProCell type={feature.proType} value={feature.pro} />
+                                                        {/* Pro Column */}
+                                                        <div className="col-span-3 flex items-center justify-center md:justify-start">
+                                                            <ProCell type={feature.proType} value={feature.pro} />
+                                                        </div>
+
+                                                        {/* Team / Business / Enterprise Column */}
+                                                        <div className="col-span-3 flex items-center justify-center md:justify-start">
+                                                            <ProCell type={teamType} value={teamValue} />
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            ))}
+                                                )
+                                            })}
                                         </div>
                                     ))}
                                 </div>
@@ -598,21 +657,28 @@ export default function PricingPage() {
                                 Protect your banking tabs, confidential client documents, and personal chats in under 30 seconds.
                             </p>
 
-                            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                                <a
-                                    href={PRO_CHECKOUT_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn-primary w-full sm:w-auto"
-                                >
-                                    Get Locksy Pro — <ProPrice /> Lifetime
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                </a>
-                                <SmartInstallButton label="Add to {name}, free" variant="secondary" arrow={false} className="w-full sm:w-auto" />
-                            </div>
+                        </div>
 
+                        <div className="relative mx-auto mt-9 flex max-w-4xl flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+                            <a
+                                href={PRO_CHECKOUT_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-primary w-full whitespace-nowrap sm:w-auto"
+                            >
+                                <span>Get Locksy Pro, <ProPrice /> lifetime</span>
+                                <ArrowRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                            </a>
+                            <Link href="/enterprise" className="btn-secondary w-full whitespace-nowrap sm:w-auto">
+                                <Building2 className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                                <span>Teams &amp; Enterprise (15–50+)</span>
+                            </Link>
+                            <SmartInstallButton label="Add to {name}, free" variant="secondary" arrow={false} className="w-full whitespace-nowrap sm:w-auto" />
+                        </div>
+
+                        <div className="relative mx-auto max-w-2xl">
                             <p className="mt-6 text-xs text-muted-foreground">
-                                One-time payment • Up to 5 devices included • 100% offline encryption
+                                One-time payment • 5, 15, 50, or 50+ devices • 100% offline encryption
                             </p>
                         </div>
                     </div>

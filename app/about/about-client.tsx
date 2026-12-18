@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Shield, Lock, Github, Heart, Code2, Globe, Zap } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import TeamsPromo from "@/components/teams-promo"
 import { PageHero, PageSection, IconTile } from "@/components/page-shell"
 import SectionHeading from "@/components/section-heading"
 
@@ -369,6 +370,9 @@ export default function AboutClient({ guideCount }: { guideCount: number }) {
                             </p>
                         </div>
                     </PageSection>
+
+                    {/* Team plans */}
+                    <TeamsPromo variant="strip" lead="Using Locksy at work, school or a clinic? Cover every computer" className="mx-auto max-w-5xl px-4 md:px-6" />
 
                     {/* CTA */}
                     <PageSection className="pb-20 md:pb-28">

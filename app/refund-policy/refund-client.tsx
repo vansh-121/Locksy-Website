@@ -173,6 +173,9 @@ export default function RefundPolicyClient() {
                             Locksy Pro is an intangible, digital software product delivered immediately upon payment completion via Polar.sh and Stripe. Once a license key has been generated and dispatched, the digital good is deemed fully delivered and consumed.
                         </p>
                         <p>
+                            This policy applies equally to the multi-seat Locksy Team (15 devices) and Locksy Business (50 devices) license keys. Locksy Enterprise agreements (50+ devices, invoice or purchase order) follow the terms stated on the signed quote or invoice. See <Link href="/enterprise">Teams &amp; Enterprise</Link> for plan details.
+                        </p>
+                        <p>
                             Consequently, <strong>all sales are final and non-refundable</strong>. We do not provide refunds, exchanges, or returns for change of mind, perceived lack of features, or failure to review product documentation prior to checkout.
                         </p>
                     </DocSection>
