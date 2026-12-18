@@ -33,6 +33,7 @@ import {
   loadState,
   normalizeCustomers,
   selectAudience,
+  SendInProgressError,
   sendCampaignBatch,
   sendTestEmail,
   setupChecklist,
@@ -194,20 +195,28 @@ async function cmdSend() {
   log(`\nSending ${batch.length} emails in 5 seconds. Ctrl+C to cancel.`)
   await new Promise((r) => setTimeout(r, 5000))
   let sent = 0
+  let skipped = 0
   for (let i = 0; i < batch.length; i += 100) {
     try {
+      // `batch` was computed once up front; sendCampaignBatch re-checks it under a
+      // lock and skips anyone the admin panel reached in the meantime.
       const res = await sendCampaignBatch({ campaign, recipients: batch.slice(i, i + 100), cfg, source: "cli" })
       sent += res.sent
-      log(`  ✔ ${sent}/${batch.length}`)
+      skipped += res.skipped
+      log(`  ✔ ${sent}/${batch.length}${skipped ? `  (${skipped} already sent elsewhere, skipped)` : ""}`)
     } catch (err) {
       if (err instanceof DailyQuotaError) {
         log(`\n⏸ Resend daily quota reached. Run again tomorrow to continue.`)
         break
       }
+      if (err instanceof SendInProgressError) {
+        log(`\n⏸ ${err.message}`)
+        break
+      }
       throw err
     }
   }
-  log(`\nDone. Sent ${sent}. Still to send: ${recipients.length - sent}.\n`)
+  log(`\nDone. Sent ${sent}. Still to send: ${Math.max(0, recipients.length - sent - skipped)}.\n`)
 }
 
 try {

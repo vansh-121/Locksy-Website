@@ -109,7 +109,9 @@ export async function sendTest(campaignId: string, to: string): Promise<Result> 
  * Sends the next batch (up to `max`, never more than 100) of a campaign.
  * The client calls this repeatedly until remaining is 0, the run cap is
  * reached or Resend's daily quota is hit. Recipients are recomputed on every
- * call, so a retried or double-clicked batch never re-sends anyone.
+ * call, and sendCampaignBatch holds a per-campaign lock and re-checks the sent
+ * records before sending, so a double click, a second tab or a CLI run at the
+ * same time can't email anyone twice.
  */
 export async function sendNextBatch(
   campaignId: string,
@@ -127,8 +129,8 @@ export async function sendNextBatch(
     const { recipients } = await audienceFor(campaignId, audience)
     const size = Math.max(1, Math.min(MAX_PER_CALL, Math.floor(max) || MAX_PER_CALL))
     try {
-      const { sent } = await sendCampaignBatch({ campaign, recipients: recipients.slice(0, size), cfg })
-      return { ok: true, sent, remaining: recipients.length - sent, quotaReached: false }
+      const { sent, skipped } = await sendCampaignBatch({ campaign, recipients: recipients.slice(0, size), cfg })
+      return { ok: true, sent, remaining: Math.max(0, recipients.length - sent - skipped), quotaReached: false }
     } catch (err) {
       if (err instanceof DailyQuotaError) return { ok: true, sent: 0, remaining: recipients.length, quotaReached: true }
       throw err
