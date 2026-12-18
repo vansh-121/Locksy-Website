@@ -32,7 +32,8 @@ import {
 import { Callout, IconTile, PageHero, PageSection, RelatedLinks } from "@/components/page-shell"
 import SectionHeading from "@/components/section-heading"
 import SeatEstimator from "@/components/seat-estimator"
-import { BUSINESS_CHECKOUT_URL, TEAM_CHECKOUT_URL, TEAM_PLANS, type PlanKey } from "@/lib/pro"
+import TeamPlanCards from "@/components/team-plan-cards"
+import { BUSINESS_CHECKOUT_URL, TEAM_CHECKOUT_URL, type PlanKey } from "@/lib/pro"
 import { ENTERPRISE_FAQ } from "@/lib/enterprise-data"
 
 const IT_PILLARS = [
@@ -353,87 +354,10 @@ export default function EnterpriseClient() {
           description="Skip per-user monthly SaaS bills. Choose a fixed device pack for small and mid-size teams, or request a custom annual PO for 50+ workstations."
         />
 
-        <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-3">
-          {TEAM_PLANS.map((plan) => (
-            <div
-              key={plan.key}
-              className={`surface relative flex flex-col overflow-hidden p-7 md:p-8 ${
-                plan.highlighted ? "ring-1 ring-highlight/40" : ""
-              }`}
-            >
-              {plan.highlighted && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 -top-24 h-56"
-                  style={{ background: "radial-gradient(60% 60% at 50% 0%, var(--glow), transparent 70%)" }}
-                />
-              )}
-
-              <div className="relative flex items-center justify-between gap-2">
-                <p className="text-sm font-medium text-foreground">{plan.name}</p>
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                    plan.highlighted
-                      ? "border-highlight/30 bg-highlight/10 text-highlight"
-                      : "border-border bg-muted text-muted-foreground"
-                  }`}
-                >
-                  {plan.badge}
-                </span>
-              </div>
-
-              <p className="relative mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                  {plan.price}
-                </span>
-                <span className="whitespace-nowrap text-sm text-muted-foreground">{plan.billingLabel}</span>
-              </p>
-
-              <p className="relative mt-2 text-xs font-medium text-highlight">
-                {plan.deviceLabel} · {plan.targetAudience}
-              </p>
-              <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">
-                {plan.description}
-              </p>
-
-              {plan.isExternalCheckout ? (
-                <a
-                  href={plan.ctaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${plan.highlighted ? "btn-primary" : "btn-secondary"} relative mt-7 w-full`}
-                >
-                  {plan.ctaLabel}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() =>
-                    handlePrefillInquiry(
-                      plan.key,
-                      plan.deviceLimit ?? 100
-                    )
-                  }
-                  className={`${plan.highlighted ? "btn-primary" : "btn-secondary"} relative mt-7 w-full`}
-                >
-                  {plan.ctaLabel}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-
-              <div className="relative my-7 h-px bg-border" />
-              <ul className="relative flex-1 space-y-3">
-                {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-sm text-foreground">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <TeamPlanCards
+          className="mt-12"
+          onContactSales={(plan) => handlePrefillInquiry(plan.key, plan.deviceLimit ?? 100)}
+        />
 
         <div className="mt-6 text-center text-sm text-muted-foreground">
           Only need protection for 1–5 personal devices?{" "}

@@ -88,6 +88,77 @@ export interface TeamPlanSpec {
     features: string[]
 }
 
+/** One cell of the Team / Business / Enterprise comparison. */
+export interface TeamComparisonCell {
+    text: string
+    /** full = included, limit = included at a lower level (dash), none = not included (cross). */
+    type: "full" | "limit" | "none"
+}
+
+/**
+ * Head-to-head rows for the three multi-seat plans, rendered row-aligned across
+ * the plan cards on /pricing (Teams tab) and /enterprise. Ordered by how much the
+ * difference matters to buyers; shared guarantees sit at the bottom. Every cell
+ * traces to TEAM_PLANS[].features above or lib/enterprise-data.ts.
+ */
+export const TEAM_COMPARISON: Record<"team" | "business" | "enterprise", TeamComparisonCell>[] = [
+    {
+        team: { text: "1 key activates up to 15 devices", type: "full" },
+        business: { text: "1 key activates up to 50 devices", type: "full" },
+        enterprise: { text: "Custom cap: 50, 100, 500+ devices", type: "full" },
+    },
+    {
+        team: { text: "Every Pro feature on every seat", type: "full" },
+        business: { text: "Every Pro feature on every seat", type: "full" },
+        enterprise: { text: "Every Pro feature on every seat", type: "full" },
+    },
+    {
+        team: { text: "Standard email support", type: "limit" },
+        business: { text: "Priority onboarding & deployment support", type: "full" },
+        enterprise: { text: "Dedicated setup call & developer support", type: "full" },
+    },
+    {
+        team: { text: "Managed Policy (Intune / Workspace / GPO)", type: "none" },
+        business: { text: "Early access to Managed Policy", type: "full" },
+        enterprise: { text: "Priority Managed Policy beta access", type: "full" },
+    },
+    {
+        team: { text: "One-time payment, tax receipt", type: "full" },
+        business: { text: "One-time payment, receipt or invoice", type: "full" },
+        enterprise: { text: "Annual invoice & purchase order", type: "full" },
+    },
+    {
+        team: { text: "Vendor security questionnaire", type: "none" },
+        business: { text: "Vendor security questionnaire", type: "none" },
+        enterprise: { text: "Vendor security questionnaire", type: "full" },
+    },
+    {
+        team: { text: "Input on Admin Portal & audit webhooks", type: "none" },
+        business: { text: "Input on Admin Portal & audit webhooks", type: "none" },
+        enterprise: { text: "Input on Admin Portal & audit webhooks", type: "full" },
+    },
+    {
+        team: { text: "Built-in Device Manager (view & release seats)", type: "full" },
+        business: { text: "Built-in Device Manager (view & release seats)", type: "full" },
+        enterprise: { text: "Built-in Device Manager (view & release seats)", type: "full" },
+    },
+    {
+        team: { text: "Early access to encrypted .locksy config export", type: "full" },
+        business: { text: "Early access to encrypted .locksy config export", type: "full" },
+        enterprise: { text: "Early access to encrypted .locksy config export", type: "full" },
+    },
+    {
+        team: { text: "Same store extension, no private build", type: "full" },
+        business: { text: "Same store extension, no private build", type: "full" },
+        enterprise: { text: "Same store extension, no private build", type: "full" },
+    },
+    {
+        team: { text: "100% offline encryption (PBKDF2 600k)", type: "full" },
+        business: { text: "100% offline encryption (PBKDF2 600k)", type: "full" },
+        enterprise: { text: "100% offline encryption (PBKDF2 600k)", type: "full" },
+    },
+]
+
 export const TEAM_PLANS: TeamPlanSpec[] = [
     {
         key: "team",
