@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import TeamsPromo from "@/components/teams-promo"
 import { IconTile, PageHero, PageSection } from "@/components/page-shell"
 import {
     CheckCircle2,
@@ -372,6 +373,14 @@ export default function SuccessClient() {
                         </div>
                     </div>
                 </PageSection>
+
+                {/* Upgrade path for buyers who need more than Pro's 5 devices
+                    (popup: Scale or switch plan → Switch key keeps all settings). */}
+                <TeamsPromo
+                    variant="strip"
+                    lead="Need Locksy on more than 5 devices? Switch to an office key anytime, settings kept"
+                    className="mx-auto max-w-5xl px-4 pt-4 md:px-6"
+                />
 
                 {/* Support & Community CTA */}
                 <PageSection>

@@ -19,10 +19,83 @@ const OFFICE_POINTS = [
 export default function TeamsPromo({
   variant = "section",
   className,
+  lead,
 }: {
-  variant?: "section" | "compact"
+  variant?: "section" | "compact" | "inline" | "strip"
   className?: string
+  /** strip only: overrides the lead sentence. */
+  lead?: string
 }) {
+  if (variant === "strip") {
+    return (
+      <div className={className ?? "mx-auto max-w-5xl px-4 md:px-6"}>
+        <div className="surface flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center sm:px-7">
+          <div className="flex items-start gap-3.5 sm:items-center">
+            <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-border bg-muted">
+              <Building2 className="h-5 w-5 text-highlight" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-foreground">{lead ?? "Locksy for offices, clinics & schools"}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+                {TEAM_PLANS.map((p) => `${p.deviceLabel.replace("Up to ", "")} (${p.price})`).join(" · ")}, one license key.
+              </p>
+            </div>
+          </div>
+          <Link href="/enterprise#plans" className="btn-secondary h-10 w-full flex-shrink-0 whitespace-nowrap px-4 text-sm sm:w-auto">
+            <span>See office plans</span>
+            <ArrowRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  if (variant === "inline") {
+    // In-article callout: sits between blog sections, sized to the 720px text column.
+    return (
+      <aside
+        aria-label="Locksy for offices"
+        className={`surface not-prose relative overflow-hidden p-6 md:p-7 ${className ?? "my-12"}`}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full blur-3xl"
+          style={{ background: "var(--glow)" }}
+        />
+        <div className="relative">
+          <p className="flex items-center gap-2 text-xs font-medium text-highlight">
+            <Building2 className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
+            Locksy for offices
+          </p>
+          <p className="mt-3 text-lg font-semibold leading-snug text-foreground md:text-xl text-balance">
+            Rolling this out for a team? Cover every workstation with one license key.
+          </p>
+          <div className="mt-5 grid gap-2 sm:grid-cols-3">
+            {TEAM_PLANS.map((plan) => (
+              <div
+                key={plan.key}
+                className={`rounded-xl border bg-background/60 px-4 py-3 ${plan.highlighted ? "border-highlight/40" : "border-border"}`}
+              >
+                <p className="text-xs text-muted-foreground">{plan.name.replace("Locksy ", "")}</p>
+                <p className="mt-0.5 text-base font-semibold text-foreground">{plan.price}</p>
+                <p className="text-[11px] text-muted-foreground">{plan.deviceLabel}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <Link href="/enterprise#plans" className="inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 hover:underline">
+              See Team &amp; Enterprise plans
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link href="/enterprise#estimator" className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+              Estimate your seats
+            </Link>
+          </div>
+        </div>
+      </aside>
+    )
+  }
+
   if (variant === "compact") {
     return (
       <div className={`surface p-5 ${className ?? ""}`}>

@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ArrowRight, Play, Star, Check } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Building2, Play, Star, Check } from "lucide-react"
 import { ALL_BROWSERS, PRIMARY_BROWSERS } from "@/lib/browsers"
 import { useVisitorBrowser, StoreNote, BrowserIcon, BrowserName, storeHref } from "@/components/install-buttons"
 import { ChristmasBanner } from "@/components/christmas-season"
@@ -321,6 +322,23 @@ export default function Hero() {
               </li>
             ))}
           </ul>
+
+          {/* Office strip: routes team buyers to the multi-seat plans */}
+          <Link
+            href="/enterprise"
+            className="group mt-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-card/70 py-1.5 pl-1.5 pr-4 text-xs text-muted-foreground backdrop-blur transition-colors hover:border-foreground/20 hover:text-foreground sm:text-sm"
+          >
+            <span className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-highlight/10 px-2.5 py-1 text-[11px] font-medium text-highlight">
+              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">For offices</span>
+            </span>
+            <span className="truncate">
+              <span className="text-foreground">One license key</span>
+              <span className="sm:hidden"> for your whole office</span>
+              <span className="hidden sm:inline"> for 15, 50 or 50+ workstations</span>
+            </span>
+            <ArrowRight className="h-3.5 w-3.5 flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
         </div>
 
         <DemoVideo />

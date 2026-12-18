@@ -60,6 +60,17 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
         if (words > 2000 && h2s.length >= 6) picks.push(Math.floor(h2s.length * 0.8))
         return new Set(picks.map((i) => h2s[i]).filter((id) => id && id !== midH2Id))
     }, [headings, midH2Id, post.content])
+    // "Locksy for offices" callout: before an H2 about two-thirds of the way in,
+    // moved forward if that heading already carries the install box or an ad.
+    const teamsH2Id = useMemo(() => {
+        const h2s = headings.filter((h) => h.level === 2).map((h) => h.id)
+        if (h2s.length < 4) return null
+        for (let i = Math.floor(h2s.length * 0.66); i < h2s.length; i++) {
+            const id = h2s[i]
+            if (id !== midH2Id && !adH2Ids.has(id)) return id
+        }
+        return null
+    }, [headings, midH2Id, adH2Ids])
 
     // In-article store links are rewritten to the visitor's own store.
     const detected = useDetectedBrowser()
@@ -272,6 +283,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                                                 <>
                                                     {adH2Ids.has(headingId) && <AdSlot kind="in-article" className="my-12" />}
                                                     {isMidArticle && <MidArticleInstallCta />}
+                                                    {teamsH2Id === headingId && <TeamsPromo variant="inline" />}
                                                     <h2 id={headingId} className="mt-14 mb-4 scroll-mt-28 text-2xl font-semibold leading-tight text-foreground md:text-3xl text-balance">
                                                         {children}
                                                     </h2>
