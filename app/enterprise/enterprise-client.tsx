@@ -306,7 +306,7 @@ export default function EnterpriseClient() {
           <>
             <span className="inline-flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-highlight" aria-hidden="true" />
-              1 Key Covers 15–50+ Devices
+              One Key · 15 to 50+ Devices
             </span>
             <span className="inline-flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-highlight" aria-hidden="true" />
