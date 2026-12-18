@@ -1,6 +1,20 @@
 import Link from "next/link"
 import { ArrowRight, Building2, Calculator, Check } from "lucide-react"
-import { TEAM_PLANS } from "@/lib/pro"
+import { TEAM_PLANS, type TeamPlanSpec } from "@/lib/pro"
+
+/** A plan tile/row: Team and Business open their Polar checkout, Enterprise the inquiry form. */
+function PlanLink({ plan, className, children }: { plan: TeamPlanSpec; className: string; children: React.ReactNode }) {
+  const label = `${plan.ctaLabel}: ${plan.price}, ${plan.deviceLabel}`
+  return plan.isExternalCheckout ? (
+    <a href={plan.ctaHref} target="_blank" rel="noopener noreferrer" aria-label={label} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={plan.ctaHref} aria-label={label} className={className}>
+      {children}
+    </Link>
+  )
+}
 
 const OFFICE_POINTS = [
   "One license key activates every seat",
@@ -72,14 +86,23 @@ export default function TeamsPromo({
           </p>
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
             {TEAM_PLANS.map((plan) => (
-              <div
+              <PlanLink
                 key={plan.key}
-                className={`rounded-xl border bg-background/60 px-4 py-3 ${plan.highlighted ? "border-highlight/40" : "border-border"}`}
+                plan={plan}
+                className={`group block rounded-xl border bg-background/60 px-4 py-3 transition-colors hover:border-foreground/30 hover:bg-background ${
+                  plan.highlighted ? "border-highlight/40" : "border-border"
+                }`}
               >
-                <p className="text-xs text-muted-foreground">{plan.name.replace("Locksy ", "")}</p>
+                <p className="flex items-center justify-between text-xs text-muted-foreground">
+                  {plan.name.replace("Locksy ", "")}
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
+                </p>
                 <p className="mt-0.5 text-base font-semibold text-foreground">{plan.price}</p>
                 <p className="text-[11px] text-muted-foreground">{plan.deviceLabel}</p>
-              </div>
+              </PlanLink>
             ))}
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -108,12 +131,17 @@ export default function TeamsPromo({
         </p>
         <ul className="mt-4 space-y-2">
           {TEAM_PLANS.map((plan) => (
-            <li key={plan.key} className="flex items-baseline justify-between gap-3 text-xs">
-              <span className="min-w-0">
-                <span className="block font-medium text-foreground">{plan.name.replace("Locksy ", "")}</span>
-                <span className="block text-[11px] text-muted-foreground">{plan.deviceLabel}</span>
-              </span>
-              <span className="flex-shrink-0 font-medium text-foreground">{plan.price}</span>
+            <li key={plan.key}>
+              <PlanLink
+                plan={plan}
+                className="-mx-2 flex items-baseline justify-between gap-3 rounded-lg px-2 py-1 text-xs transition-colors hover:bg-muted"
+              >
+                <span className="min-w-0">
+                  <span className="block font-medium text-foreground">{plan.name.replace("Locksy ", "")}</span>
+                  <span className="block text-[11px] text-muted-foreground">{plan.deviceLabel}</span>
+                </span>
+                <span className="flex-shrink-0 font-medium text-foreground">{plan.price}</span>
+              </PlanLink>
             </li>
           ))}
         </ul>
