@@ -10,22 +10,29 @@ export const POLAR_CHECKOUT_URL =
     "https://buy.polar.sh/polar_cl_h8dabKldTUY7gf2g9MfFicCSIn0Ghc34SadGc3xl1cI"
 
 /**
- * Optional direct Polar.sh checkout URLs for multi-seat Team & Business tiers.
- * Set NEXT_PUBLIC_POLAR_TEAM_CHECKOUT_URL / NEXT_PUBLIC_POLAR_BUSINESS_CHECKOUT_URL
- * in your environment once the Polar products are live. Until configured,
- * /checkout?plan=team and /checkout?plan=business fall back cleanly to the
- * pre-filled inquiry flow on /enterprise#inquiry.
+ * Direct Polar.sh checkout URLs for multi-seat Team & Business tiers.
+ * Configured via Vercel / environment variables:
+ *   - NEXT_PUBLIC_POLAR_TEAM_CHECKOUT_URL (or server-only POLAR_TEAM_CHECKOUT_URL)
+ *   - NEXT_PUBLIC_POLAR_BUSINESS_CHECKOUT_URL (or server-only POLAR_BUSINESS_CHECKOUT_URL)
+ *
+ * All on-site and extension Team/Business buttons link to /checkout?plan=team
+ * and /checkout?plan=business (matching Pro's /checkout), which redirect
+ * straight to Polar on the server.
  */
 export const POLAR_TEAM_CHECKOUT_URL =
-    process.env.NEXT_PUBLIC_POLAR_TEAM_CHECKOUT_URL ?? ""
+    process.env.NEXT_PUBLIC_POLAR_TEAM_CHECKOUT_URL ||
+    process.env.POLAR_TEAM_CHECKOUT_URL ||
+    ""
 
 export const POLAR_BUSINESS_CHECKOUT_URL =
-    process.env.NEXT_PUBLIC_POLAR_BUSINESS_CHECKOUT_URL ?? ""
+    process.env.NEXT_PUBLIC_POLAR_BUSINESS_CHECKOUT_URL ||
+    process.env.POLAR_BUSINESS_CHECKOUT_URL ||
+    ""
 
 /**
  * Public branded checkout routes.
- * All on-site buttons link to these clean URLs, which redirect to Polar (or
- * /enterprise#inquiry if a multi-seat Polar link is not yet configured).
+ * All on-site and extension purchase buttons link to these clean URLs,
+ * which redirect directly to Polar.sh.
  */
 export const PRO_CHECKOUT_URL = "/checkout"
 export const TEAM_CHECKOUT_URL = "/checkout?plan=team"
@@ -93,9 +100,9 @@ export const TEAM_PLANS: TeamPlanSpec[] = [
         deviceLabel: "Up to 15 devices",
         targetAudience: "Small offices (6–15 PCs)",
         description: "One license key covers your entire small office — saves vs. buying 3× Pro.",
-        ctaLabel: POLAR_TEAM_CHECKOUT_URL ? "Get Locksy Team" : "Request Team License",
+        ctaLabel: "Get Locksy Team",
         ctaHref: TEAM_CHECKOUT_URL,
-        isExternalCheckout: Boolean(POLAR_TEAM_CHECKOUT_URL),
+        isExternalCheckout: true,
         highlighted: true,
         features: [
             "1 license key activates up to 15 devices",
@@ -117,9 +124,9 @@ export const TEAM_PLANS: TeamPlanSpec[] = [
         deviceLabel: "Up to 50 devices",
         targetAudience: "Mid-size offices (16–50 PCs)",
         description: "Roll out local-first tab locking across departments for $0.60 per device.",
-        ctaLabel: POLAR_BUSINESS_CHECKOUT_URL ? "Get Locksy Business" : "Request Business License",
+        ctaLabel: "Get Locksy Business",
         ctaHref: BUSINESS_CHECKOUT_URL,
-        isExternalCheckout: Boolean(POLAR_BUSINESS_CHECKOUT_URL),
+        isExternalCheckout: true,
         features: [
             "1 license key activates up to 50 devices",
             "Every Locksy Pro feature unlocked on all seats",

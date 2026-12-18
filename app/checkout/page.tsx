@@ -1,9 +1,5 @@
 import { redirect } from "next/navigation"
-import {
-    POLAR_BUSINESS_CHECKOUT_URL,
-    POLAR_CHECKOUT_URL,
-    POLAR_TEAM_CHECKOUT_URL,
-} from "@/lib/pro"
+import { POLAR_CHECKOUT_URL } from "@/lib/pro"
 import { activeOffer, checkoutUrlWithOffer } from "@/lib/offers"
 import type { Metadata } from "next"
 
@@ -16,7 +12,7 @@ export const metadata: Metadata = {
     },
 }
 
-// Evaluated per request, so an offer starts and ends on its own dates.
+// Evaluated per request, so offers and runtime Vercel env vars take effect immediately.
 export const dynamic = "force-dynamic"
 
 export default async function CheckoutPage({
@@ -27,16 +23,28 @@ export default async function CheckoutPage({
     const { plan } = await searchParams
     const normalized = (plan ?? "pro").toLowerCase()
 
+    // Read at request time so both NEXT_PUBLIC_* and server-only Vercel env vars work.
+    const teamCheckoutUrl = (
+        process.env.NEXT_PUBLIC_POLAR_TEAM_CHECKOUT_URL ||
+        process.env.POLAR_TEAM_CHECKOUT_URL ||
+        ""
+    ).trim()
+    const businessCheckoutUrl = (
+        process.env.NEXT_PUBLIC_POLAR_BUSINESS_CHECKOUT_URL ||
+        process.env.POLAR_BUSINESS_CHECKOUT_URL ||
+        ""
+    ).trim()
+
     if (normalized === "team") {
-        if (POLAR_TEAM_CHECKOUT_URL) {
-            redirect(POLAR_TEAM_CHECKOUT_URL)
+        if (teamCheckoutUrl) {
+            redirect(teamCheckoutUrl)
         }
         redirect("/enterprise?plan=team&seats=15#inquiry")
     }
 
     if (normalized === "business") {
-        if (POLAR_BUSINESS_CHECKOUT_URL) {
-            redirect(POLAR_BUSINESS_CHECKOUT_URL)
+        if (businessCheckoutUrl) {
+            redirect(businessCheckoutUrl)
         }
         redirect("/enterprise?plan=business&seats=50#inquiry")
     }

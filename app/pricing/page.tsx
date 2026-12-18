@@ -303,6 +303,11 @@ const PRICING_FAQ = [
         answer:
             "Today (v3.7.5), one license key activates all 15–50+ devices while passwords and domain rules remain stored locally per browser profile so unlocking one PC never unlocks another. Encrypted .locksy team config export/import and Managed Policies (Google Workspace, Microsoft Intune, GPO) are next on our Phase 2 Enterprise roadmap.",
     },
+    {
+        question: "Can I upgrade from Pro to Team or Business later without losing my locked domains?",
+        answer:
+            "Yes. Inside the Locksy popup's active license tab, open Scale or switch plan → Switch key and paste your new Team, Business, or Enterprise license key. Locksy upgrades your license in place without resetting domains, timers, or themes, and frees your old device slot automatically.",
+    },
 ]
 
 /** Identical on both tiers — foundational guarantees. */

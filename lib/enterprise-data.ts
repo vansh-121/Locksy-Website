@@ -29,4 +29,9 @@ export const ENTERPRISE_FAQ = [
     answer:
       "Open the Locksy popup → Settings → Pro → Device Manager on any licensed browser to release the old machine's seat immediately, then activate the replacement laptop with the same license key.",
   },
+  {
+    question: "Can I upgrade from Pro (5 devices) to Team (15) or Business (50) later without losing my settings?",
+    answer:
+      "Yes. Open the Locksy popup → Pro/Team tab → Scale or switch plan → Switch key, paste your new Team, Business, or Enterprise key, and click Switch. Locksy activates the new key in place, keeps all your locked domains, themes, and schedules intact, and automatically releases your old device slot.",
+  },
 ]
