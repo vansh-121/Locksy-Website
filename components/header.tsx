@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDown, Menu, X, ArrowUpRight, Wrench, BookOpen, LifeBuoy, History, Info, HelpCircle } from "lucide-react"
+import { ChevronDown, Menu, X, ArrowUpRight, Wrench, BookOpen, LifeBuoy, History, Info, HelpCircle, Scale } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { TopAnnouncementBanner } from "@/components/top-announcement-banner"
 import { PRO_CHECKOUT_URL } from "@/lib/pro"
@@ -16,12 +16,12 @@ const NAV_LINKS = [
   { label: "Security", href: "/security" },
   { label: "Pricing", href: "/pricing" },
   { label: "Teams", href: "/enterprise" },
-  { label: "Compare", href: "/compare" },
   { label: "Blog", href: "/blog" },
 ]
 
 const RESOURCE_LINKS = [
   { label: "Tools", href: "/tools", description: "Password & privacy utilities", icon: Wrench },
+  { label: "Compare", href: "/compare", description: "How Locksy stacks up", icon: Scale },
   { label: "Guide", href: "/guide", description: "Setup & feature walkthrough", icon: BookOpen },
   { label: "Changelog", href: "/changelog", description: "Release notes & what's new", icon: History },
   { label: "About", href: "/about", description: "Story, mission & open source", icon: Info },
@@ -31,6 +31,7 @@ const RESOURCE_LINKS = [
 
 const MOBILE_LINKS = [
   ...NAV_LINKS,
+  { label: "Compare", href: "/compare" },
   { label: "Tools", href: "/tools" },
   { label: "Guide", href: "/guide" },
   { label: "Changelog", href: "/changelog" },
