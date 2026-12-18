@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
-import { Check, Minus, ChevronDown, ArrowUpRight, ArrowRight, ShieldCheck, Users, Building2 } from "lucide-react"
+import { Check, Minus, X, ChevronDown, ArrowUpRight, ArrowRight, ShieldCheck, Users, Building2 } from "lucide-react"
 import { PRO_CHECKOUT_URL, TEAM_PLANS } from "@/lib/pro"
 import { OfferNote, OfferPrice } from "@/components/offer-banner"
 import { CHRISTMAS_THEME_RELEASED, THEME_COUNT } from "@/lib/seasonal"
@@ -18,41 +18,52 @@ interface PricingProps {
 
 const INITIAL_VISIBLE_COUNT = 7
 
-const FREE_FEATURES: { title: string; included: boolean }[] = [
-  { title: "Lock any tab with a password", included: true },
-  { title: "Auto-lock up to 3 websites", included: true },
-  { title: "5 biometric unlocks per day", included: true },
-  { title: "1 device / browser", included: true },
-  { title: "Auto re-lock after 10 minutes", included: true },
-  { title: "Lock All Tabs (3 total uses)", included: true },
-  { title: "Basic Privacy Blur Shield", included: true },
-  { title: "Manual Screen Share Shield", included: true },
-  { title: "Up to 3 stored intruder photos", included: true },
-  { title: "Classic Light & Dark themes", included: true },
-  { title: "Scheduled locking", included: false },
-  { title: "Startup session lock", included: false },
-  { title: "Stealth mode disguise", included: false },
-  { title: "Weekly privacy reports", included: false },
-  { title: "Custom lock screen messages", included: false },
+/**
+ * Head-to-head Free vs Pro rows. Both cards render the same rows in the same
+ * order, so each Free row sits directly beside its Pro row. Ordered by how much
+ * each difference matters to buyers; the first INITIAL_VISIBLE_COUNT rows show
+ * before "Compare all features".
+ *   full  = identical on both plans
+ *   limit = Free has a capped version (shown with a dash)
+ *   none  = Pro only (shown with a cross on Free)
+ */
+const COMPARISON: { free: string; freeType: "full" | "limit" | "none"; pro: string }[] = [
+  { free: "Auto-lock up to 3 websites", freeType: "limit", pro: "Unlimited website auto-locks" },
+  { free: "Stealth mode disguise", freeType: "none", pro: "Stealth mode disguise" },
+  { free: "1 device / browser", freeType: "limit", pro: "Use on up to 5 devices" },
+  { free: "Scheduled locking", freeType: "none", pro: "Scheduled locking" },
+  { free: "5 biometric unlocks per day", freeType: "limit", pro: "Unlimited biometric unlocks" },
+  { free: "Startup session lock", freeType: "none", pro: "Startup session lock" },
+  { free: "Fixed 10-minute auto re-lock", freeType: "limit", pro: "Custom auto-lock timers up to 8 hours" },
+  { free: "Lock All Tabs (3 total uses)", freeType: "limit", pro: "Unlimited Lock All + 1-click Unlock All" },
+  { free: "Up to 3 stored intruder photos", freeType: "limit", pro: "Unlimited intruder photos" },
+  { free: "Weekly privacy reports", freeType: "none", pro: "Weekly privacy reports" },
+  { free: "Basic Privacy Blur Shield", freeType: "limit", pro: "Full Privacy Blur manager with whitelists" },
+  { free: "Manual Screen Share Shield", freeType: "limit", pro: "Automatic Screen Share Shield" },
+  { free: "Custom lock screen messages", freeType: "none", pro: "Custom lock screen messages" },
+  { free: "Classic Light & Dark themes", freeType: "limit", pro: `All ${THEME_COUNT} themes` },
+  ...(CHRISTMAS_THEME_RELEASED
+    ? [{ free: "Seasonal Christmas theme", freeType: "none" as const, pro: "New: seasonal Christmas theme" }]
+    : []),
+  { free: "Lock any tab with a password", freeType: "full", pro: "Lock any tab with a password" },
 ]
 
-const PRO_FEATURES = [
-  "Unlimited website auto-locks",
-  "Unlimited biometric unlocks",
-  "Use on up to 5 devices",
-  "Custom auto-lock timers up to 8 hours",
-  "Unlimited Lock All + 1-click Unlock All",
-  "Full Privacy Blur manager with whitelists",
-  "Automatic Screen Share Shield",
-  "Unlimited intruder photos",
-  "Scheduled locking",
-  "Startup session lock",
-  "Stealth mode disguise",
-  "Weekly privacy reports",
-  "Custom lock screen messages",
-  `All ${THEME_COUNT} themes`,
-  ...(CHRISTMAS_THEME_RELEASED ? ["New: seasonal Christmas theme"] : []),
-]
+/** Last row of each comparison card: expands / collapses the full feature list in place. */
+function FeatureToggle({ showAll, hiddenCount, onToggle }: { showAll: boolean; hiddenCount: number; onToggle: () => void }) {
+  return (
+    <div className="mt-3 border-t border-border pt-4 md:mt-2">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={showAll}
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+      >
+        {showAll ? "Show fewer features" : `Compare all features (+${hiddenCount} more)`}
+        <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
 
 export default function Pricing({
   hideHeader = false,
@@ -77,8 +88,9 @@ export default function Pricing({
     return () => document.removeEventListener("mousedown", onDown)
   }, [showInstallMenu])
 
-  const free = showAll ? FREE_FEATURES : FREE_FEATURES.slice(0, INITIAL_VISIBLE_COUNT)
-  const pro = showAll ? PRO_FEATURES : PRO_FEATURES.slice(0, INITIAL_VISIBLE_COUNT)
+  const rows = showAll ? COMPARISON : COMPARISON.slice(0, INITIAL_VISIBLE_COUNT)
+  // Header row + one grid row per feature + the toggle row; both cards share these rows via subgrid (md+).
+  const gridRows = { "--rows": rows.length + 2 } as React.CSSProperties
 
   return (
     <section id="pricing" className={className || "relative scroll-mt-24 py-14 md:py-20"}>
@@ -140,9 +152,15 @@ export default function Pricing({
 
         {audience === "personal" ? (
           <>
-            <div className="mx-auto grid max-w-5xl items-stretch gap-4 md:grid-cols-2">
+            {/* Both cards span the same grid rows (header + one per feature) through
+                subgrid on md+, so every Free row lines up with its Pro row. */}
+            <div
+              style={gridRows}
+              className="mx-auto grid max-w-5xl items-stretch gap-4 md:grid-cols-2 md:gap-y-0 md:[grid-template-rows:repeat(var(--rows),auto)]"
+            >
               {/* Free */}
-              <div className="surface flex flex-col p-7 md:p-9">
+              <div className="surface flex flex-col p-7 md:grid md:grid-rows-subgrid md:p-9 md:[grid-row:span_var(--rows)]">
+                <div className="flex flex-col">
                 <p className="text-sm font-medium text-muted-foreground">Free</p>
                 <p className="mt-4 flex items-baseline gap-2">
                   <span className="font-display text-5xl font-semibold tracking-tight text-foreground">$0</span>
@@ -182,31 +200,44 @@ export default function Pricing({
                   )}
                 </div>
 
-                <div className="my-8 h-px bg-border" />
-                <ul className="space-y-3.5">
-                  {free.map((f) => (
-                    <li key={f.title} className={`flex items-start gap-3 text-sm ${f.included ? "text-foreground" : "text-muted-foreground"}`}>
-                      {f.included ? (
+                <div className="mt-auto pb-5 pt-8">
+                  <div className="h-px bg-border" />
+                </div>
+                </div>
+                <ul className="md:contents">
+                  {rows.map((r) => (
+                    <li
+                      key={r.pro}
+                      className={`flex items-start gap-3 py-[7px] text-sm ${
+                        r.freeType === "none" ? "text-muted-foreground/80" : r.freeType === "limit" ? "text-foreground/85" : "text-foreground"
+                      }`}
+                    >
+                      {r.freeType === "full" ? (
                         <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-foreground/70" aria-hidden="true" />
+                      ) : r.freeType === "limit" ? (
+                        <Minus className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" aria-hidden="true" />
                       ) : (
-                        <Minus className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
+                        <X className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground/70" aria-hidden="true" />
                       )}
                       <span>
-                        {f.title}
-                        {!f.included && <span className="sr-only"> (not included)</span>}
+                        {r.free}
+                        {r.freeType === "none" && <span className="sr-only"> (not included in Free)</span>}
+                        {r.freeType === "limit" && <span className="sr-only"> (limited in Free)</span>}
                       </span>
                     </li>
                   ))}
                 </ul>
+                <FeatureToggle showAll={showAll} hiddenCount={COMPARISON.length - INITIAL_VISIBLE_COUNT} onToggle={() => setShowAll((v) => !v)} />
               </div>
 
               {/* Pro */}
-              <div className="surface relative flex flex-col overflow-hidden p-7 md:p-9 ring-1 ring-highlight/40">
+              <div className="surface relative flex flex-col overflow-hidden p-7 ring-1 ring-highlight/40 md:grid md:grid-rows-subgrid md:p-9 md:[grid-row:span_var(--rows)]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 -top-24 h-64"
                   style={{ background: "radial-gradient(60% 60% at 50% 0%, var(--glow), transparent 70%)" }}
                 />
+                <div className="relative flex flex-col">
                 <div className="relative flex items-center justify-between">
                   <p className="text-sm font-medium text-foreground">Locksy Pro</p>
                   <span className="rounded-full border border-highlight/30 bg-highlight/10 px-2.5 py-0.5 text-[11px] font-medium text-highlight">
@@ -229,15 +260,19 @@ export default function Pricing({
                   Get Locksy Pro
                 </a>
 
-                <div className="relative my-8 h-px bg-border" />
-                <ul className="relative space-y-3.5">
-                  {pro.map((f) => (
-                    <li key={f} className="flex items-start gap-3 text-sm text-foreground">
+                <div className="mt-auto pb-5 pt-8">
+                  <div className="h-px bg-border" />
+                </div>
+                </div>
+                <ul className="md:contents">
+                  {rows.map((r) => (
+                    <li key={r.pro} className="relative flex items-start gap-3 py-[7px] text-sm text-foreground">
                       <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-highlight" aria-hidden="true" />
-                      {f}
+                      <span className={r.freeType === "full" ? "" : "font-medium"}>{r.pro}</span>
                     </li>
                   ))}
                 </ul>
+                <FeatureToggle showAll={showAll} hiddenCount={COMPARISON.length - INITIAL_VISIBLE_COUNT} onToggle={() => setShowAll((v) => !v)} />
               </div>
             </div>
 
@@ -277,15 +312,6 @@ export default function Pricing({
             </div>
 
             <div className="mt-8 flex flex-col items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setShowAll((v) => !v)}
-                aria-expanded={showAll}
-                className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {showAll ? "Show fewer features" : "Compare all features"}
-                <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
-              </button>
               <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-muted-foreground">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 Secure checkout via Polar.sh · See our{" "}
