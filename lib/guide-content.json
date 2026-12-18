@@ -1,6 +1,6 @@
 {
-  "version": "3.7.6",
-  "updated": "2026-12-05",
+  "version": "3.8.0",
+  "updated": "2026-12-18",
   "title": "Locksy User Guide",
   "tagline": "Everything Locksy does, in plain English — from installing it to locking your first tab to catching someone who tries to snoop.",
   "chapters": [
@@ -129,7 +129,7 @@
       "num": 3,
       "title": "Keyboard shortcuts",
       "icon": "⌨️",
-      "summary": "Four shortcuts cover everything Locksy does day to day. All of them can be changed.",
+      "summary": "Four default shortcuts cover everything Locksy does day to day, plus two optional ones you can bind. All of them can be changed.",
       "blocks": [
         {
           "type": "table",
@@ -139,7 +139,9 @@
             ["Alt + Shift + 9", "Option + Shift + 9", "Lock the tab you're looking at"],
             ["Alt + Shift + 0", "Option + Shift + 0", "Open the lock manager"],
             ["Alt + Shift + 8", "Option + Shift + 8", "Lock every open tab (3 free uses, then Pro)"],
-            ["Alt + Shift + 7", "Option + Shift + 7", "Turn Stealth Mode on or off"]
+            ["Alt + Shift + 6", "Option + Shift + 6", "Unlock all tabs (Pro; asks for your password or biometric first)"],
+            ["Unassigned", "Unassigned", "Turn Stealth Mode on or off (set your own key below)"],
+            ["Unassigned", "Unassigned", "Toggle Screen Share Shield (set your own key below)"]
           ]
         },
         {
@@ -234,7 +236,7 @@
             },
             {
               "title": "Choose how wide the rule should be",
-              "body": "Type just the address to cover that one site, or put *. in front of it to cover every subdomain as well. The table below shows what each pattern catches."
+              "body": "Type just the address to cover that one site, or put *. in front of it to cover every subdomain as well. When subdomains are on, the Subdomain Picker lets you uncheck specific subdomains to leave open — or switch to \"Lock only checked\" to pick just the ones you want."
             },
             {
               "title": "Set what happens when you unlock",
@@ -321,7 +323,7 @@
           "items": [
             {
               "title": "Turn it on or off",
-              "body": "Use whichever you prefer: the toggle in the Locksy popup, Alt+Shift+7 (Option+Shift+7 on a Mac), or right-click → Locksy → Toggle Stealth Mode."
+              "body": "Use whichever you prefer: the toggle in the Locksy popup, right-click → Locksy → Toggle Stealth Mode, or assign your own key in chrome://extensions/shortcuts (Firefox: about:addons → Manage Extension Shortcuts)."
             },
             {
               "title": "Get back into a disguised tab",

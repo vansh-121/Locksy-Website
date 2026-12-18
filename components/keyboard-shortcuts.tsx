@@ -47,13 +47,13 @@ const SHORTCUTS = [
     tier: "3 free, then Pro",
   },
   {
-    winKeys: ["Alt", "Shift", "7"],
-    macKeys: ["⌥ Option", "⇧ Shift", "7"],
-    action: "Toggle Stealth Mode",
-    description: "Hides Locksy completely — badge, alerts, and lock screen.",
-    icon: "🕵️",
+    winKeys: ["Alt", "Shift", "6"],
+    macKeys: ["⌥ Option", "⇧ Shift", "6"],
+    action: "Unlock all tabs",
+    description: "Opens the Unlock All prompt — asks for your password or biometric first.",
+    icon: "🔓",
     gradient: "from-emerald-500 to-teal-600",
-    tier: null,
+    tier: "Pro",
   },
 ]
 
@@ -116,8 +116,9 @@ export default function KeyboardShortcuts() {
           </div>
           <h2 className="section-title">Lock a Tab Without Touching Your Mouse</h2>
           <p className="section-subtitle">
-            Four shortcuts cover everything. They work the moment you install Locksy, and you can
-            change any of them in your browser's extension settings.
+            Four default shortcuts cover the essentials the moment you install Locksy. Browsers allow
+            only four pre-assigned keys, so Stealth Mode and Screen Share Shield start unassigned and
+            can be bound in your browser&apos;s extension shortcut settings.
           </p>
         </div>
 

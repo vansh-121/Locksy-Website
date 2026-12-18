@@ -43,6 +43,22 @@ const RELEASE_3_7_5: Release = {
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: "3.8.0",
+    date: "2026-12-18",
+    title: "Subdomain Picker, Unlock All Shortcut & Team Plans",
+    summary: "Pick which subdomains to lock or leave open, unlock all tabs from the keyboard, and deploy Locksy across teams and offices.",
+    changes: [
+      { kind: "new", text: "Subdomain Picker: lock a whole platform like *.google.com while unchecking subdomains you want left open, or choose Lock only checked." },
+      { kind: "new", text: "Unlock All Tabs shortcut (Alt+Shift+6): jumps straight to unlocking all tabs with your password or biometric check. Stealth Mode and Screen Share Shield now start unassigned due to the browser 4-shortcut limit.", pro: true },
+      { kind: "new", text: "Team (15 devices), Business (50 devices) and Enterprise (50+) lifetime plans with live plan badges." },
+      { kind: "improved", text: "Domain rules and subdomain exclusions sync immediately across normal and incognito windows." },
+      { kind: "improved", text: "Auto-Lock now detects activity and video playback inside visible iframes without waking idle background frames." },
+      { kind: "fixed", text: "Biometric unlock flows resume cleanly when the popup closes and reopens during a Touch ID, Face ID or Windows Hello scan." },
+      { kind: "fixed", text: "Switching license keys now ignores outdated background checks, and Privacy Blur reduces false positives on phone numbers, dates and timestamps." },
+      { kind: "security", text: "Persisted wrong-password rate limiting across restarts, tightened lock-screen CSP compliance, and stopped webcam tracks reliably after intruder capture." },
+    ],
+  },
   ...(CHRISTMAS_THEME_RELEASED ? [RELEASE_3_7_5] : []),
   {
     version: "3.7.0",

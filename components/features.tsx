@@ -153,9 +153,9 @@ export default function Features() {
             <dl className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {[
                 { keys: ["Alt", "Shift", "9"], label: "Lock this tab" },
-                { keys: ["Alt", "Shift", "0"], label: "Open the manager" },
+                { keys: ["Alt", "Shift", "0"], label: "Open manager" },
                 { keys: ["Alt", "Shift", "8"], label: "Lock all tabs" },
-                { keys: ["Alt", "Shift", "7"], label: "Toggle stealth" },
+                { keys: ["Alt", "Shift", "6"], label: "Unlock all tabs" },
               ].map((s) => (
                 <div key={s.label} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2">
                   <dt className="text-xs text-muted-foreground">{s.label}</dt>
