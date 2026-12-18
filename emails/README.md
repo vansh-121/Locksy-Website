@@ -1,77 +1,85 @@
-# Locksy email campaigns
+# Locksy customers & email
 
-Send product updates to Locksy Pro customers exported from Polar, through [Resend](https://resend.com).
+Email Locksy customers from Polar through [Resend](https://resend.com), from the **admin panel** at `/admin` or from the command line. Both share the same engine and the same history in Upstash, so nobody gets the same campaign twice.
 
 ```
-emails/
-  campaigns/*.mjs        one file per email (committed)
-  polar-customers.csv    optional Polar export, fallback when POLAR_ACCESS_TOKEN isn't set (git-ignored, PII)
-  excluded.txt           addresses never to email, e.g. your own test accounts (git-ignored)
-  unsubscribed.txt       manual opt-outs, one per line (git-ignored)
-  .sent/<id>.jsonl       who received each campaign, used to resume (git-ignored)
-  .preview/<id>.html     rendered previews (git-ignored)
-scripts/send-campaign.mjs   the CLI
-scripts/email/              Polar API client, CSV parser, layout, Resend client, unsubscribe signing
+app/admin/                  admin panel (password login)
+lib/admin-auth.ts           login, session cookie, rate limiting
+lib/email/engine.mjs        customers, segments, rendering, sending (shared)
+lib/email/store.mjs         Upstash state: sent history, unsubscribes, exclusions, templates, activity
+lib/email/polar.mjs         Polar customers + orders API
+lib/email/layout.mjs        email HTML/text layout
+lib/email/markdown.mjs      text format for templates written in the panel
+emails/campaigns/*.mjs      built-in emails (index.mjs lists them)
+scripts/send-campaign.mjs   CLI
 ```
 
-## One-time setup
+## Setup
 
-1. **Resend:** create an account, add and verify the `locksy.dev` domain (SPF + DKIM DNS records), then create an API key.
-2. **Secret:** generate one and use the same value locally and on Vercel:
-   ```
-   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
-   ```
-3. **`.env.local`:**
-   ```
-   RESEND_API_KEY=re_...
-   EMAIL_FROM="Vansh from Locksy <updates@locksy.dev>"
-   EMAIL_REPLY_TO=support@locksy.dev
-   UNSUBSCRIBE_SECRET=<secret>
-   EMAIL_POSTAL_ADDRESS="Locksy, <street>, <city> <postcode>, India"
-   ```
-   `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (already used for blog views) store unsubscribes.
+`.env.local` (and the same values on Vercel → Settings → Environment Variables):
 
-   **Live customer list (recommended):** in Polar go to Settings > Developers, create an Organization Access Token with only the `customers:read` scope, and add it:
-   ```
-   POLAR_ACCESS_TOKEN=polar_oat_...
-   ```
-   Every command then fetches the current customers from the Polar API, so new buyers are included automatically. Without the token, the newest CSV in `emails/` is used. Pass `--csv` to force the CSV even when a token is set.
-4. **Vercel:** add `UNSUBSCRIBE_SECRET` and deploy, so `/unsubscribe` links verify. Upstash vars must be set there too.
+| Variable | What it is |
+| --- | --- |
+| `ADMIN_PASSWORD` | Panel password, 12+ chars. `/admin` returns 404 until this and the next one are set. |
+| `ADMIN_SESSION_SECRET` | 32+ random chars, signs the login cookie. Changing it signs everyone out. |
+| `POLAR_ACCESS_TOKEN` | Polar → Settings → Developers → Organization Access Token. `customers:read`; add `orders:read` to see products, revenue and refunds. |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | Already used for blog views. Stores all campaign state. |
+| `UNSUBSCRIBE_SECRET` | 32+ random chars. **Must be identical locally and on Vercel**, or unsubscribe links break. |
+| `RESEND_API_KEY` | resend.com API key, with `locksy.dev` verified (SPF + DKIM). |
+| `EMAIL_FROM` | e.g. `"Vansh from Locksy <updates@locksy.dev>"` |
+| `EMAIL_REPLY_TO` | Optional, defaults to `support@locksy.dev` |
+| `EMAIL_POSTAL_ADDRESS` | Footer address, required by CAN-SPAM for US recipients. |
 
-## Sending a campaign
+Generate secrets with:
+```
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+## Admin panel (`/admin`)
+
+- **Overview:** setup checklist, customer counts, new customers per month, how far each campaign has reached, and a shortcut to welcome new customers who haven't had the welcome email.
+- **Customers:** live list from Polar with search, filters (new / older / never emailed / unsubscribed / excluded / refunded), what each person has received, bulk exclude or unsubscribe, **Email selected**, and CSV export.
+- **Send:** pick a campaign and audience (segment, "new" window in days, product, or hand-picked customers). It shows exactly how many will receive it and why others are skipped, previews the email, sends a test, then sends after you type the count to confirm. Sends go out in batches of up to 100 with a per-run cap.
+- **Templates:** write new emails in a simple text format with a live preview, or copy a built-in email to edit it. Mark one as a draft to block sending.
+- **Suppression:** excluded addresses (your own and test accounts) and unsubscribes.
+- **Activity:** every send, test and template change, from the panel or the CLI.
+
+"New customer" means joined in the last 30 days by default (`NEW_CUSTOMER_DAYS` in `lib/email/engine.mjs`).
+
+## CLI
 
 ```powershell
-# 1. Only if POLAR_ACCESS_TOKEN isn't set: put the latest Polar export in emails/
-# Copy-Item "$env:USERPROFILE\Downloads\polar-customers.csv" emails\polar-customers.csv
-
-# 2. See campaigns and audience counts
-npm run email:list
-
-# 3. Render previews into emails/.preview/ and open them in a browser
-npm run email:preview
-
-# 4. Send yourself a test
-npm run email:send -- --campaign whats-new-3-7-5 --test you@gmail.com
-
-# 5. Dry run: shows who would get it, sends nothing
-npm run email:send -- --campaign whats-new-3-7-5
-
-# 6. Send for real
-npm run email:send -- --campaign whats-new-3-7-5 --confirm
+npm run email:list                                              # setup check, campaigns, audience
+npm run email:preview                                           # HTML previews into emails/.preview/
+npm run email:send -- --campaign welcome --segment new          # dry run
+npm run email:send -- --campaign welcome --test you@gmail.com   # one test email
+npm run email:send -- --campaign welcome --segment new --confirm
+npm run email:exclude                                           # push emails/excluded.txt to Upstash
 ```
 
-Each run sends at most `--limit` emails (default 100, the Resend free daily cap). If the limit or the daily quota is hit, run the same command the next day. Addresses already in `.sent/<id>.jsonl` are skipped, and the Resend idempotency key stops duplicates if a request is retried.
+Segments: `all`, `new`, `older`, `never-emailed` (`--days 14` changes the "new" window). `--csv` uses a Polar export instead of the API.
 
-The sender refuses to `--confirm` when it can't read the Upstash unsubscribe list, and when the campaign is `ready: false` (unless `--allow-draft`).
+## Writing emails
 
-## Writing a new campaign
+**In the panel (Templates tab)**, the body uses:
 
-Copy an existing file in `campaigns/` and change `id`, `subject`, `preheader` and `blocks`. Block types are documented at the top of `scripts/email/layout.mjs`. Text supports `**bold**` and `[label](https://...)`; locksy.dev links get UTM tags automatically.
+```
+{{greeting}}                     → "Hi Alex," or "Hi there,"
+## Heading
+### Card title [Pro]             → card; next paragraph is its text, [Pro] is a badge
+- list item
+[[Button label]](https://www.locksy.dev/...)
+> small grey note
+---                              → divider
+**bold** and [link](https://...)
+```
 
-Before writing feature claims, check them against the released extension (`D:\Locksy Extension`, `main` branch: `README.md` and `docs/CHANGELOG.md`). Don't announce anything that's only on an unreleased branch.
+**Built-in emails** are files in `emails/campaigns/`; add new ones to `index.mjs`.
+
+Check feature claims against the released extension (`D:\Locksy Extension`, `main` branch: `README.md`, `docs/CHANGELOG.md`). Don't announce anything that's only on an unreleased branch; `teams-business` stays a draft until 3.8.0 ships.
 
 ## Unsubscribes
 
-- Footer link → `/unsubscribe` page → **Confirm** button stores the address in the Upstash set `email:unsubscribed`. Opening the page alone changes nothing, so link scanners can't unsubscribe people.
-- Gmail/Yahoo "Unsubscribe" button → RFC 8058 one-click `POST /api/unsubscribe`.
-- People who reply asking to stop: add them to `emails/unsubscribed.txt`.
+- Footer link → `/unsubscribe` → **Confirm** stores the address in Upstash. Opening the page alone changes nothing, so email link scanners can't unsubscribe people.
+- Gmail/Yahoo's built-in Unsubscribe button → one-click `POST /api/unsubscribe` (RFC 8058).
+- If someone replies asking to stop, add them in the Suppression tab.

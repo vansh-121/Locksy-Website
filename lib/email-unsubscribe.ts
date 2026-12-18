@@ -4,7 +4,7 @@ import { Redis } from "@upstash/redis"
 /**
  * Unsubscribe handling for Locksy product-update emails.
  *
- * The sender script (scripts/email/unsubscribe.mjs) signs links with the same
+ * The sender (lib/email/unsubscribe.mjs) signs links with the same
  * HMAC scheme, so UNSUBSCRIBE_SECRET must be identical locally and on Vercel.
  * Unsubscribed addresses go into the Upstash set below; the sender reads it
  * before every run.
