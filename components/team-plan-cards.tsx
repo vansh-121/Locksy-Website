@@ -97,7 +97,8 @@ export default function TeamPlanCards({
               <p className="mt-2 text-xs font-medium text-highlight">
                 {plan.deviceLabel} · {plan.targetAudience}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{plan.description}</p>
+              {/* flex-1 absorbs uneven description lengths so every CTA lines up. */}
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{plan.description}</p>
 
               {plan.isExternalCheckout ? (
                 <a href={plan.ctaHref} target="_blank" rel="noopener noreferrer" className={ctaClass}>
@@ -116,8 +117,7 @@ export default function TeamPlanCards({
                 </Link>
               )}
 
-              {/* Pushed to the bottom of the shared header row so dividers line up. */}
-              <div className="mt-auto pb-5 pt-7">
+              <div className="pb-5 pt-7">
                 <div className="h-px bg-border" />
               </div>
             </div>

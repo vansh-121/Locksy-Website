@@ -371,8 +371,8 @@ export default function AboutClient({ guideCount }: { guideCount: number }) {
                         </div>
                     </PageSection>
 
-                    {/* Office plans */}
-                    <TeamsPromo variant="strip" lead="Using Locksy at work? Cover the whole office" className="mx-auto max-w-5xl px-4 md:px-6" />
+                    {/* Team plans */}
+                    <TeamsPromo variant="strip" lead="Using Locksy at work, school or a clinic? Cover every computer" className="mx-auto max-w-5xl px-4 md:px-6" />
 
                     {/* CTA */}
                     <PageSection className="pb-20 md:pb-28">

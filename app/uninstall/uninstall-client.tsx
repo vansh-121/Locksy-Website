@@ -469,7 +469,7 @@ export default function UninstallClient({
                                                                     className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4"
                                                                 >
                                                                     <Building2 className="h-4 w-4 flex-shrink-0 text-highlight" />
-                                                                    <span>Need more than 5 devices? Office plans</span>
+                                                                    <span>Need more than 5 devices? Team plans</span>
                                                                     <ArrowRight className="h-3.5 w-3.5 flex-shrink-0" />
                                                                 </Link>
                                                             )}
@@ -720,10 +720,10 @@ export default function UninstallClient({
                 highlighted={showsPro}
             />
 
-            {/* For people removing Locksy from a shared or office PC. */}
+            {/* For people removing Locksy from a shared, school or work PC. */}
             <TeamsPromo
                 variant="strip"
-                lead="Uninstalling from a shared or office PC?"
+                lead="Uninstalling from a shared, school or work PC?"
                 className="mx-auto -mt-4 max-w-6xl px-4 pb-6 md:px-6"
             />
 

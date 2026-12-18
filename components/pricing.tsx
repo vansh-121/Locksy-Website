@@ -107,7 +107,7 @@ export default function Pricing({
           ) : (
             <SectionHeading
               eyebrow="Pricing"
-              title="One license key for your whole office."
+              title="One license key for your whole team."
               description="Team covers 15 devices and Business covers 50, both as one-time payments. Enterprise handles 50+ seats on invoice or PO."
               className="mb-10"
             />
@@ -286,7 +286,7 @@ export default function Pricing({
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-foreground">
-                      Equipping an office, clinic, or team (6–50+ devices)?
+                      Equipping a clinic, school, agency, or office (6–50+ devices)?
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
                       One license key covers 15 devices ($12.99), 50 devices ($29.99), or 50+ custom seats — same offline extension.

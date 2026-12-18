@@ -274,12 +274,12 @@ const multiSeatOffers = [
     multiSeatOffer(
         'Locksy Team (15 devices)',
         TEAM_PRICE_AMOUNT.toFixed(2),
-        'One-time license key that activates every Pro feature on up to 15 devices, for small offices.'
+        'One-time license key that activates every Pro feature on up to 15 devices, for small teams, clinics, school labs and agencies.'
     ),
     multiSeatOffer(
         'Locksy Business (50 devices)',
         BUSINESS_PRICE_AMOUNT.toFixed(2),
-        'One-time license key that activates every Pro feature on up to 50 devices, for mid-size offices.'
+        'One-time license key that activates every Pro feature on up to 50 devices, for growing businesses, clinics and schools.'
     ),
 ]
 
@@ -420,7 +420,7 @@ export const jsonLdSoftwareApplication = {
         'Real-time intruder alerts',
         '1-Click Unlock All Tabs simultaneously',
         'Free core with Pro upgrade option',
-        'Multi-seat Team (15), Business (50) and Enterprise (50+) licenses for offices'
+        'Multi-seat Team (15), Business (50) and Enterprise (50+) licenses for teams, clinics and schools'
     ]
 }
 

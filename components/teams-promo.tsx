@@ -24,7 +24,7 @@ const OFFICE_POINTS = [
 ]
 
 /**
- * "Locksy for offices" promotion for Team, Business and Enterprise. Prices and
+ * "Locksy for teams" promotion for Team, Business and Enterprise. Prices and
  * seat counts come from TEAM_PLANS in lib/pro.ts.
  *
  * - `section`: full-width band for the homepage, guide and blog index.
@@ -49,14 +49,14 @@ export default function TeamsPromo({
               <Building2 className="h-5 w-5 text-highlight" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-foreground">{lead ?? "Locksy for offices, clinics & schools"}</p>
+              <p className="text-sm font-semibold text-foreground">{lead ?? "Locksy for teams: clinics, schools, agencies & offices"}</p>
               <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
                 {TEAM_PLANS.map((p) => `${p.deviceLabel.replace("Up to ", "")} (${p.price})`).join(" · ")}, one license key.
               </p>
             </div>
           </div>
           <Link href="/enterprise#plans" className="btn-secondary h-10 w-full flex-shrink-0 whitespace-nowrap px-4 text-sm sm:w-auto">
-            <span>See office plans</span>
+            <span>See team plans</span>
             <ArrowRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
           </Link>
         </div>
@@ -68,7 +68,7 @@ export default function TeamsPromo({
     // In-article callout: sits between blog sections, sized to the 720px text column.
     return (
       <aside
-        aria-label="Locksy for offices"
+        aria-label="Locksy for teams"
         className={`surface not-prose relative overflow-hidden p-6 md:p-7 ${className ?? "my-12"}`}
       >
         <div
@@ -82,7 +82,7 @@ export default function TeamsPromo({
             Locksy for offices
           </p>
           <p className="mt-3 text-lg font-semibold leading-snug text-foreground md:text-xl text-balance">
-            Rolling this out for a team? Cover every workstation with one license key.
+            Setting this up for a clinic, school, agency or office? Cover every computer with one license key.
           </p>
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
             {TEAM_PLANS.map((plan) => (
@@ -127,7 +127,7 @@ export default function TeamsPromo({
           Locksy for offices
         </p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          Lock tabs on every workstation with one license key. No subscription.
+          Clinics, schools, agencies and offices: one license key for every computer. No subscription.
         </p>
         <ul className="mt-4 space-y-2">
           {TEAM_PLANS.map((plan) => (
@@ -149,7 +149,7 @@ export default function TeamsPromo({
           href="/enterprise#plans"
           className="mt-4 inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-foreground underline-offset-4 hover:underline"
         >
-          See office plans
+          See team plans
           <ArrowRight className="h-3 w-3" aria-hidden="true" />
         </Link>
       </div>
@@ -170,14 +170,14 @@ export default function TeamsPromo({
             <div>
               <span className="eyebrow">
                 <Building2 className="h-3.5 w-3.5 text-highlight" aria-hidden="true" />
-                Locksy for offices, clinics &amp; schools
+                Locksy for teams
               </span>
               <h2 className="mt-5 text-3xl font-semibold leading-[1.1] text-foreground md:text-4xl text-balance">
-                Protect every workstation with one license key
+                Protect every shared computer with one license key
               </h2>
               <p className="mt-4 max-w-xl text-muted-foreground">
-                Shared desks, front counters and open-plan offices are where tabs get seen. Cover 15, 50 or 50+
-                browsers with a one-time key instead of a per-user subscription.
+                Reception desks, classrooms and labs, client teams and open-plan floors are where tabs get seen.
+                Cover 15, 50 or 50+ browsers with a one-time key instead of a per-user subscription.
               </p>
 
               <ul className="mt-7 space-y-3">

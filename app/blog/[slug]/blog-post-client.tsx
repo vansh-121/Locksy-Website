@@ -60,7 +60,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
         if (words > 2000 && h2s.length >= 6) picks.push(Math.floor(h2s.length * 0.8))
         return new Set(picks.map((i) => h2s[i]).filter((id) => id && id !== midH2Id))
     }, [headings, midH2Id, post.content])
-    // "Locksy for offices" callout: before an H2 about two-thirds of the way in,
+    // "Locksy for teams" callout: before an H2 about two-thirds of the way in,
     // moved forward if that heading already carries the install box or an ad.
     const teamsH2Id = useMemo(() => {
         const h2s = headings.filter((h) => h.level === 2).map((h) => h.id)
@@ -240,7 +240,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                         </div>
 
                         <aside className={`xl:col-start-3 xl:row-start-1 xl:max-w-[240px] ${headings.length > 0 ? "" : "hidden xl:block"}`}>
-                            {/* Office plans, desktop sidebar only (mobile gets the link in the closing CTA).
+                            {/* Team plans, desktop sidebar only (mobile gets the link in the closing CTA).
                                 Sits above the TOC because the TOC is sticky and would cover anything below it. */}
                             <TeamsPromo variant="compact" className="mb-6 hidden xl:block" />
                             {headings.length > 0 && <BlogToc headings={headings} />}
@@ -511,7 +511,7 @@ export function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
                                             href="/enterprise"
                                             className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
                                         >
-                                            Plans for offices &amp; teams (15–50+ devices)
+                                            Plans for teams, clinics &amp; schools (15–50+ devices)
                                         </Link>
                                     </div>
                                 </div>

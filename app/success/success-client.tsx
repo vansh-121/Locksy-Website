@@ -378,7 +378,7 @@ export default function SuccessClient() {
                     (popup: Scale or switch plan → Switch key keeps all settings). */}
                 <TeamsPromo
                     variant="strip"
-                    lead="Need Locksy on more than 5 devices? Switch to an office key anytime, settings kept"
+                    lead="Need Locksy on more than 5 devices? Switch to a team key anytime, settings kept"
                     className="mx-auto max-w-5xl px-4 pt-4 md:px-6"
                 />
 

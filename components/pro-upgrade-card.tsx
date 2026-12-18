@@ -111,7 +111,7 @@ export default function ProUpgradeCard({
               <div className="mt-5 border-t border-border pt-4 text-left">
                 <p className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                   <Building2 className="h-3.5 w-3.5 flex-shrink-0 text-highlight" aria-hidden="true" />
-                  Buying for an office?
+                  Buying for a team?
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   One key for 15 devices ({TEAM_PRICE}), 50 devices ({BUSINESS_PRICE}), or 50+ on invoice.
